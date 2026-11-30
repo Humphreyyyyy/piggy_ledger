@@ -415,7 +415,9 @@
   .daily-top-grid .card { margin-bottom: 0; display: flex; flex-direction: column; }
   .stats-grid { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 16px; align-items: start; }
   .equal-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
-  @media (max-width: 980px) { .daily-top-grid, .stats-grid, .equal-2 { grid-template-columns: 1fr; } }
+  @media (max-width: 1023px) { .daily-top-grid, .stats-grid, .equal-2 { grid-template-columns: 1fr; } }
+  tr.acc-row.archived { opacity: 0.56; }
+  .cal-backdate-btn { display:none; padding:2px 8px; font-size:11px; border-radius:999px; background:var(--primary-soft); color:var(--primary); border:1px solid var(--primary); font-weight:600; cursor:pointer; }
 
   /* Quick Entry Panel */
   .seg-switch { display: flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 3px; margin-bottom: 11px; gap: 2px; }
@@ -614,7 +616,7 @@
         <img class="sb-logo-img" src="data:image/jpeg;base64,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" alt="猪猪拾光" />
         <div class="sb-brand-text">
           <h1>猪猪拾光账本</h1>
-          <span>iPad & PC 云同步 · v2.0</span>
+          <span>iPad & PC 云同步 · v2.1</span>
         </div>
       </div>
       <div class="sb-ver"><span class="sb-dot"></span><span id="saveStatus">本地已保存</span></div>
@@ -752,7 +754,7 @@
 
             <div class="amount-input-row">
               <span class="amount-prefix">¥</span>
-              <input type="number" inputmode="decimal" id="entryAmount" class="amount-big" placeholder="0.00" step="0.01" oninput="updateAmortPreview()" onkeydown="if(event.key==='Enter') submitEntry()" />
+              <input type="number" inputmode="decimal" id="entryAmount" class="amount-big" placeholder="0.00" step="0.01" oninput="updateAmortPreview()" onkeydown="if(!event.isComposing && event.keyCode!==229 && event.key==='Enter') submitEntry()" />
             </div>
 
             <div id="amortBox" class="amort-box" style="display:none;">
@@ -777,8 +779,8 @@
 
             <div id="entryNormalAccRow" class="form-row-3">
               <div>
-                <label class="field-label" id="entryDateLabel">日期</label>
-                <input type="date" id="entryDate" class="field-input" onchange="updateAmortPreview()" />
+                <label class="field-label" id="entryDateLabel">日期 <span id="entryDateBackBadge" style="display:none; color:var(--caramel); font-weight:600;">(非今日)</span></label>
+                <input type="date" id="entryDate" class="field-input" onchange="updateAmortPreview(); updateEntryDateBadge();" />
               </div>
               <div>
                 <label class="field-label" id="entryAccLabel">付款账户</label>
@@ -786,7 +788,7 @@
               </div>
               <div>
                 <label class="field-label">备注（可选）</label>
-                <input type="text" id="entryNote" class="field-input" placeholder="如：霸王茶姬 / B站年度会员" onkeydown="if(event.key==='Enter') submitEntry()" />
+                <input type="text" id="entryNote" class="field-input" placeholder="如：霸王茶姬 / B站年度会员" onkeydown="if(!event.isComposing && event.keyCode!==229 && event.key==='Enter') submitEntry()" />
               </div>
             </div>
 
@@ -808,7 +810,7 @@
                 </div>
                 <div>
                   <label class="field-label">备注</label>
-                  <input type="text" id="moveNote" class="field-input" placeholder="如：还招行信用卡 / 转支付宝" onkeydown="if(event.key==='Enter') submitEntry()" />
+                  <input type="text" id="moveNote" class="field-input" placeholder="如：还招行信用卡 / 转支付宝" onkeydown="if(!event.isComposing && event.keyCode!==229 && event.key==='Enter') submitEntry()" />
                 </div>
               </div>
             </div>
@@ -831,8 +833,11 @@
             </div>
             <div class="cal-weekdays"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
             <div class="cal-grid" id="calGrid"></div>
-            <div style="margin-top:10px; font-size:11.5px; color:var(--text-muted); display:flex; justify-content:space-between;">
-              <span id="calSelectedHint">当前显示：2026年11月 全部明细</span>
+            <div style="margin-top:10px; font-size:11.5px; color:var(--text-muted); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
+              <span style="display:inline-flex; align-items:center; gap:7px;">
+                <span id="calSelectedHint">当前显示：2026年11月 全部明细</span>
+                <button type="button" id="calBackdateBtn" class="cal-backdate-btn" onclick="applySelectedDayToEntry()">记到这一天</button>
+              </span>
               <span>红字为当日支出 · 绿点为有入账</span>
             </div>
           </div>
@@ -1094,7 +1099,7 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <div class="card-title">进行中的均摊订阅（防忘关自动续费）</div>
+              <div class="card-title">未摊完的均摊支出</div>
               <div class="card-subtitle">汇总所有分期均摊中的年费会员、季卡或大额分摊账单</div>
             </div>
             <span style="font-size:12px; color:var(--caramel); font-weight:600;" id="amortActiveSummary">--</span>
@@ -1207,7 +1212,7 @@
       </div>
       <div style="margin-bottom:14px;">
         <label class="field-label">备注</label>
-        <input type="text" id="editRecNote" class="field-input" onkeydown="if(event.key==='Enter') saveEditRecord()" />
+        <input type="text" id="editRecNote" class="field-input" onkeydown="if(!event.isComposing && event.keyCode!==229 && event.key==='Enter') saveEditRecord()" />
       </div>
       <div style="display:flex; justify-content:flex-end; gap:8px;">
         <button onclick="closeEditRecModal()">取消</button>
@@ -1260,7 +1265,7 @@
       <div style="margin-bottom:10px; font-size:12px; color:var(--text-muted);" id="renameCatHint"></div>
       <div style="margin-bottom:14px;">
         <label class="field-label">新分类名称</label>
-        <input type="text" id="renameCatNew" class="field-input" onkeydown="if(event.key==='Enter') saveRenameCategory()" />
+        <input type="text" id="renameCatNew" class="field-input" onkeydown="if(!event.isComposing && event.keyCode!==229 && event.key==='Enter') saveRenameCategory()" />
       </div>
       <div style="display:flex; justify-content:flex-end; gap:8px;">
         <button onclick="closeRenameCatModal()">取消</button>
@@ -1393,6 +1398,41 @@
   </div>
 </div>
 
+<!-- ==================== LOCAL JSON IMPORT PREVIEW MODAL ==================== -->
+<div class="modal-backdrop" id="importPreviewModal" onclick="if(event.target===this) closeImportPreviewModal()">
+  <div class="modal-box" style="max-width:480px;">
+    <div class="modal-head">
+      <h3>📥 核对本地 JSON 备份</h3>
+      <button class="del-btn" style="font-size:15px;" onclick="closeImportPreviewModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="impAlert" style="font-size:12px; font-weight:600; padding:7px 10px; border-radius:8px; margin-bottom:8px; background:var(--sage-soft); color:var(--sage);">
+        备份格式校验通过。确认覆盖前会自动留存一份当前账本的回滚备份。
+      </div>
+      <div class="sync-compare-grid">
+        <div class="sync-box cloud">
+          <div class="sync-box-title"><span>📄 待导入备份</span></div>
+          <div class="sync-box-line">保存时间：<strong id="impFileTime">--</strong></div>
+          <div class="sync-box-line">规模：<strong id="impFileCount">--</strong></div>
+          <div class="sync-box-line">日期范围：<strong id="impFileRange">--</strong></div>
+          <div class="sync-box-line">净资产：<strong id="impFileNet" class="sensitive">--</strong></div>
+        </div>
+        <div class="sync-box">
+          <div class="sync-box-title"><span>📱 本机当前</span></div>
+          <div class="sync-box-line">保存时间：<strong id="impLocalTime">--</strong></div>
+          <div class="sync-box-line">规模：<strong id="impLocalCount">--</strong></div>
+          <div class="sync-box-line">日期范围：<strong id="impLocalRange">--</strong></div>
+          <div class="sync-box-line">净资产：<strong id="impLocalNet" class="sensitive">--</strong></div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button onclick="closeImportPreviewModal()">取消</button>
+        <button class="btn-primary" style="background:var(--sage); border-color:var(--sage);" onclick="confirmImportJSON()">确认导入并覆盖（自动留备份）</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast">已保存</div>
 
 <script>
@@ -1492,6 +1532,8 @@ function buildSampleAmortized(startId, groupId, startDate, cat, accId, total, mo
 
 const DEFAULT_STATE = {
   savedAt: 0,
+  nextAccId: 1,
+  nextRecId: 1,
   theme: 'light',
   accent: 'rose',
   monthlyBudget: 0,
@@ -1538,6 +1580,7 @@ function mergeDefaults(raw) {
   }
   merged.accounts.forEach(a => {
     if (a.group === 'hkd') a.group = 'cash';
+    if (typeof a.archived !== 'boolean') a.archived = false;
     delete a.curr;
   });
   merged.records.forEach(r => {
@@ -1547,6 +1590,10 @@ function mergeDefaults(raw) {
       r.cat = '消费退款';
     }
   });
+  const maxAccId = merged.accounts.reduce((m, a) => Math.max(m, Number(a.id) || 0), 0);
+  const maxRecId = merged.records.reduce((m, r) => Math.max(m, Number(r.id) || 0), 0);
+  merged.nextAccId = Math.max(Number(raw.nextAccId) || 1, maxAccId + 1);
+  merged.nextRecId = Math.max(Number(raw.nextRecId) || 1, maxRecId + 1);
   return merged;
 }
 
@@ -1563,28 +1610,81 @@ function loadState() {
   return structuredClone(DEFAULT_STATE);
 }
 
-function pushUndo() {
-  undoStack.push(structuredClone({
-    accounts: state.accounts, records: state.records,
-    expCats: state.expCats, incCats: state.incCats, quickTags: state.quickTags
-  }));
+let _isSubmitting = false;
+let currentView = 'daily';
+const viewScrollPos = { daily: 0, stats: 0, wallet: 0 };
+const dirtyViews = { daily: true, stats: true, wallet: true };
+
+function makeUndoSnap(src = state) {
+  return structuredClone({
+    nextAccId: src.nextAccId, nextRecId: src.nextRecId,
+    accounts: src.accounts, records: src.records,
+    expCats: src.expCats, incCats: src.incCats, quickTags: src.quickTags
+  });
+}
+function pushUndo(snap = null) {
+  undoStack.push(snap || makeUndoSnap(state));
   if (undoStack.length > 25) undoStack.shift();
+}
+function persistStateToDisk(targetState) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(targetState));
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+function saveState(msg) {
+  const prevSavedAt = state.savedAt;
+  state.savedAt = Date.now();
+  if (!persistStateToDisk(state)) {
+    state.savedAt = prevSavedAt;
+    showToast('本地保存失败（存储空间不足或无痕模式受限），请重试或导出 JSON 备份', true);
+    return false;
+  }
+  const stEl = document.getElementById('saveStatus');
+  if (stEl) stEl.textContent = '已保存 ' + new Date().toLocaleTimeString('zh-CN', { hour12: false });
+  if (msg) showToast(msg);
+  return true;
+}
+function commitAtomicChange(mutatorFn, successMsg, recordUndo = true) {
+  const snap = recordUndo ? makeUndoSnap(state) : null;
+  const candidate = structuredClone(state);
+  const err = mutatorFn(candidate);
+  if (typeof err === 'string' && err) {
+    showToast(err, true);
+    return false;
+  }
+  candidate.savedAt = Date.now();
+  if (!persistStateToDisk(candidate)) {
+    showToast('本地写入失败，本次操作未生效，请保留内容重试或导出备份', true);
+    return false;
+  }
+  if (recordUndo && snap) pushUndo(snap);
+  state = candidate;
+  const stEl = document.getElementById('saveStatus');
+  if (stEl) stEl.textContent = '已保存 ' + new Date().toLocaleTimeString('zh-CN', { hour12: false });
+  if (successMsg) showToast(successMsg);
+  return true;
 }
 function undoLastAction() {
   if (!undoStack.length) return showToast('没有可撤销的操作');
-  const prev = undoStack.pop();
-  state.accounts = prev.accounts; state.records = prev.records;
-  state.expCats = prev.expCats; state.incCats = prev.incCats; state.quickTags = prev.quickTags;
-  saveState('已撤销上一步操作'); renderAll();
-}
-
-function saveState(msg) {
-  state.savedAt = Date.now();
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    document.getElementById('saveStatus').textContent = '已保存 ' + new Date().toLocaleTimeString('zh-CN', { hour12: false });
-    if (msg) showToast(msg);
-  } catch (e) {}
+  const prev = undoStack[undoStack.length - 1];
+  const candidate = structuredClone(state);
+  candidate.nextAccId = Math.max(candidate.nextAccId || 1, prev.nextAccId || 1);
+  candidate.nextRecId = Math.max(candidate.nextRecId || 1, prev.nextRecId || 1);
+  candidate.accounts = prev.accounts; candidate.records = prev.records;
+  candidate.expCats = prev.expCats; candidate.incCats = prev.incCats; candidate.quickTags = prev.quickTags;
+  candidate.savedAt = Date.now();
+  if (!persistStateToDisk(candidate)) {
+    return showToast('撤销保存失败，请稍后重试', true);
+  }
+  undoStack.pop();
+  state = candidate;
+  const stEl = document.getElementById('saveStatus');
+  if (stEl) stEl.textContent = '已保存 ' + new Date().toLocaleTimeString('zh-CN', { hour12: false });
+  showToast('已撤销上一步操作');
+  renderAll();
 }
 
 function showToast(msg, isErr = false) {
@@ -1649,16 +1749,26 @@ const VIEW_META = {
   stats:  ['消费统计 & 周期总账', '月度、季度、年度一键拉总账，支持勾选多个分类合并计算并联动趋势图'],
   wallet: ['我的钱包 & 分类管理', '清晰掌握总资产与待还欠款，管理均摊订阅与自定义分类']
 };
+let _switchSeq = 0;
 function switchView(name, btn) {
+  if (!VIEW_META[name]) return;
+  if (currentView && currentView !== name) {
+    viewScrollPos[currentView] = window.scrollY || document.documentElement.scrollTop || 0;
+  }
+  currentView = name;
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-item, .dock-btn').forEach(b => b.classList.toggle('active', b.dataset.view === name));
   document.getElementById('view-' + name).classList.add('active');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
   const [h, d] = VIEW_META[name] || ['', ''];
   document.getElementById('viewHeading').textContent = h;
   document.getElementById('viewDesc').textContent = d;
-  if (name === 'stats') renderStats();
-  if (name === 'wallet') renderWallet();
+  renderActiveViewIfDirty();
+  const seq = ++_switchSeq;
+  const targetY = viewScrollPos[name] || 0;
+  requestAnimationFrame(() => {
+    if (seq !== _switchSeq) return;
+    window.scrollTo(0, targetY);
+  });
 }
 
 function cycleHerAvatar() {
@@ -1776,10 +1886,11 @@ function useQuickTag(id) {
 }
 
 function renderAccountSelects() {
-  const opts = state.accounts.length
-    ? state.accounts.map(a => `<option value="${a.id}">${escapeHtml(a.name)}</option>`).join('')
+  const activeAccs = state.accounts.filter(a => !a.archived);
+  const opts = activeAccs.length
+    ? activeAccs.map(a => `<option value="${a.id}">${escapeHtml(a.name)}</option>`).join('')
     : '<option value="">请先到「我的钱包」添加账户</option>';
-  const assetsOnly = state.accounts.filter(a => a.group !== 'debt');
+  const assetsOnly = activeAccs.filter(a => a.group !== 'debt');
   const assetOpts = assetsOnly.length
     ? assetsOnly.map(a => `<option value="${a.id}">${escapeHtml(a.name)}</option>`).join('')
     : '<option value="">请先到「我的钱包」添加资产账户</option>';
@@ -1788,91 +1899,111 @@ function renderAccountSelects() {
   const prevE = eAcc.value;
   eAcc.innerHTML = opts;
   const preferredId = entryType === 'inc' ? state.lastIncAccId : state.lastOutAccId;
-  if (preferredId && state.accounts.some(a => a.id === preferredId)) eAcc.value = String(preferredId);
-  else if (prevE && state.accounts.some(a => String(a.id) === prevE)) eAcc.value = prevE;
+  if (preferredId && activeAccs.some(a => a.id === preferredId)) eAcc.value = String(preferredId);
+  else if (prevE && activeAccs.some(a => String(a.id) === prevE)) eAcc.value = prevE;
 
   const mTo = document.getElementById('moveToAcc'), prevT = mTo.value;
   mTo.innerHTML = opts;
-  if (prevT && state.accounts.some(a => String(a.id) === prevT)) mTo.value = prevT;
+  if (prevT && activeAccs.some(a => String(a.id) === prevT)) mTo.value = prevT;
 
   const mFrom = document.getElementById('moveFromAcc'), prevF = mFrom.value;
   mFrom.innerHTML = assetOpts;
-  if (prevF && state.accounts.some(a => String(a.id) === prevF)) mFrom.value = prevF;
+  if (prevF && assetsOnly.some(a => String(a.id) === prevF)) mFrom.value = prevF;
 }
 
-function applyAccountDelta(acc, deltaCents) {
-  if (!acc) return;
-  const nextVal = fromCents(toCents(acc.amount) + deltaCents);
-  acc.amount = acc.group === 'debt' ? nextVal : Math.max(0, nextVal);
+function applyAccountDelta(acc, deltaCents, allowNegativeAsset = false) {
+  if (!acc) return null;
+  const nextC = toCents(acc.amount) + deltaCents;
+  if (acc.group !== 'debt' && nextC < 0 && !allowNegativeAsset) {
+    return `账户「${acc.name}」余额不足（当前 ${fmtMoney(acc.amount)}），无法扣减`;
+  }
+  acc.amount = acc.group === 'debt' ? fromCents(nextC) : Math.max(0, fromCents(nextC));
+  return null;
 }
 
 function submitEntry() {
+  if (_isSubmitting) return;
   const amtC = toCents(document.getElementById('entryAmount').value);
   if (amtC <= 0) return showToast('请输入大于 0 的金额', true);
 
-  pushUndo();
-  let nextId = state.records.reduce((m, r) => Math.max(m, r.id), 0) + 1;
+  _isSubmitting = true;
+  try {
+    let ok = false;
+    let jumpDate = null;
 
-  if (entryType === 'move') {
-    const fromId = parseInt(document.getElementById('moveFromAcc').value, 10);
-    const toId = parseInt(document.getElementById('moveToAcc').value, 10);
-    const date = document.getElementById('moveDate').value || todayStr();
-    const note = document.getElementById('moveNote').value.trim();
-    if (fromId === toId) return showToast('转出和转入不能是同一个账户', true);
-    const fromAcc = getAccById(fromId), toAcc = getAccById(toId);
-    if (!fromAcc || !toAcc) return showToast('请选择有效账户', true);
-
-    applyAccountDelta(fromAcc, -amtC);
-    if (toAcc.group === 'debt') applyAccountDelta(toAcc, -amtC);
-    else applyAccountDelta(toAcc, amtC);
-
-    state.records.push({ id: nextId, date, type: 'move', cat: toAcc.group === 'debt' ? '还欠款' : '账户互转', accId: fromId, toAccId: toId, amount: fromCents(amtC), note });
-    document.getElementById('moveNote').value = '';
-    saveState(toAcc.group === 'debt' ? '还款已记账（双边联动）' : '转账已完成');
-  } else if (entryType === 'amort') {
-    const accId = parseInt(document.getElementById('entryAcc').value, 10);
-    const date = document.getElementById('entryDate').value || todayStr();
-    const note = document.getElementById('entryNote').value.trim() || `${selectedEntryCat}均摊`;
-    const months = Math.max(2, Math.min(60, parseInt(document.getElementById('amortMonths').value, 10) || 12));
-    const acc = getAccById(accId);
-    if (!acc) return showToast('请先添加账户', true);
-
-    state.lastOutAccId = accId;
-    applyAccountDelta(acc, acc.group === 'debt' ? amtC : -amtC);
-    const groupId = 'am_' + Date.now().toString(36);
-    const slices = buildSampleAmortized(nextId, groupId, date, selectedEntryCat, accId, fromCents(amtC), months, note);
-    state.records.push(...slices);
-    document.getElementById('entryNote').value = '';
-    const [yy, mm] = date.split('-').map(Number);
-    calYear = yy; calMonth = mm;
-    if (ledgerScope === 'day' && selectedCalDate !== date) { selectedCalDate = null; ledgerScope = 'month'; }
-    saveState(`已生成 ${months} 期均摊消费（账户已扣全款 ${fmtMoney(fromCents(amtC))}）`);
-  } else {
-    const accId = parseInt(document.getElementById('entryAcc').value, 10);
-    const date = document.getElementById('entryDate').value || todayStr();
-    const note = document.getElementById('entryNote').value.trim();
-    const acc = getAccById(accId);
-    if (!acc) return showToast('请先添加账户', true);
-
-    const isDebt = acc.group === 'debt';
-    if (entryType === 'out') {
-      state.lastOutAccId = accId;
-      applyAccountDelta(acc, isDebt ? amtC : -amtC);
-    } else if (entryType === 'inc') {
-      state.lastIncAccId = accId;
-      applyAccountDelta(acc, isDebt ? -amtC : amtC);
+    if (entryType === 'move') {
+      const fromId = parseInt(document.getElementById('moveFromAcc').value, 10);
+      const toId = parseInt(document.getElementById('moveToAcc').value, 10);
+      const date = document.getElementById('moveDate').value || todayStr();
+      const note = document.getElementById('moveNote').value.trim();
+      if (!fromId || !toId) { showToast('请选择有效账户', true); return; }
+      if (fromId === toId) { showToast('转出和转入不能是同一个账户', true); return; }
+      const targetTo = getAccById(toId);
+      const msg = (targetTo && targetTo.group === 'debt') ? '还款已记账（双边联动）' : '转账已完成';
+      ok = commitAtomicChange(cand => {
+        const fromAcc = cand.accounts.find(a => a.id === fromId);
+        const toAcc = cand.accounts.find(a => a.id === toId);
+        if (!fromAcc || !toAcc) return '请选择有效账户';
+        const err = applyAccountDelta(fromAcc, -amtC);
+        if (err) return err;
+        applyAccountDelta(toAcc, toAcc.group === 'debt' ? -amtC : amtC);
+        const recId = cand.nextRecId++;
+        cand.records.push({ id: recId, date, type: 'move', cat: toAcc.group === 'debt' ? '还欠款' : '账户互转', accId: fromId, toAccId: toId, amount: fromCents(amtC), note });
+      }, msg);
+      if (ok) document.getElementById('moveNote').value = '';
+    } else if (entryType === 'amort') {
+      const accId = parseInt(document.getElementById('entryAcc').value, 10);
+      const date = document.getElementById('entryDate').value || todayStr();
+      const note = document.getElementById('entryNote').value.trim() || `${selectedEntryCat}均摊`;
+      const months = Math.max(2, Math.min(60, parseInt(document.getElementById('amortMonths').value, 10) || 12));
+      ok = commitAtomicChange(cand => {
+        const acc = cand.accounts.find(a => a.id === accId);
+        if (!acc) return '请先到「我的钱包」添加账户';
+        const err = applyAccountDelta(acc, acc.group === 'debt' ? amtC : -amtC);
+        if (err) return err;
+        cand.lastOutAccId = accId;
+        const startId = cand.nextRecId;
+        cand.nextRecId += months;
+        const groupId = 'am_' + Date.now().toString(36);
+        const slices = buildSampleAmortized(startId, groupId, date, selectedEntryCat, accId, fromCents(amtC), months, note);
+        cand.records.push(...slices);
+      }, `已生成 ${months} 期均摊消费（账户已扣全款 ${fmtMoney(fromCents(amtC))}）`);
+      if (ok) { document.getElementById('entryNote').value = ''; jumpDate = date; }
+    } else {
+      const accId = parseInt(document.getElementById('entryAcc').value, 10);
+      const date = document.getElementById('entryDate').value || todayStr();
+      const note = document.getElementById('entryNote').value.trim();
+      ok = commitAtomicChange(cand => {
+        const acc = cand.accounts.find(a => a.id === accId);
+        if (!acc) return '请先到「我的钱包」添加账户';
+        const isDebt = acc.group === 'debt';
+        if (entryType === 'out') {
+          const err = applyAccountDelta(acc, isDebt ? amtC : -amtC);
+          if (err) return err;
+          cand.lastOutAccId = accId;
+        } else if (entryType === 'inc') {
+          applyAccountDelta(acc, isDebt ? -amtC : amtC);
+          cand.lastIncAccId = accId;
+        }
+        const recId = cand.nextRecId++;
+        cand.records.push({ id: recId, date, type: entryType, cat: selectedEntryCat, accId, amount: fromCents(amtC), note });
+      }, '已记入账本');
+      if (ok) { document.getElementById('entryNote').value = ''; jumpDate = date; }
     }
 
-    state.records.push({ id: nextId, date, type: entryType, cat: selectedEntryCat, accId, amount: fromCents(amtC), note });
-    document.getElementById('entryNote').value = '';
-    const [yy, mm] = date.split('-').map(Number);
-    calYear = yy; calMonth = mm;
-    if (ledgerScope === 'day' && selectedCalDate !== date) { selectedCalDate = null; ledgerScope = 'month'; }
-    saveState('已记入账本');
+    if (ok) {
+      document.getElementById('entryAmount').value = '';
+      if (jumpDate) {
+        const [yy, mm] = jumpDate.split('-').map(Number);
+        calYear = yy; calMonth = mm;
+        if (ledgerScope === 'day' && selectedCalDate !== jumpDate) { selectedCalDate = null; ledgerScope = 'month'; }
+      }
+      updateAmortPreview();
+      renderAll();
+    }
+  } finally {
+    _isSubmitting = false;
   }
-  document.getElementById('entryAmount').value = '';
-  updateAmortPreview();
-  renderAll();
 }
 
 /* ==================== SINGLE RECORD EDIT & DELETE ==================== */
@@ -1920,55 +2051,60 @@ function closeEditRecModal() { document.getElementById('editRecModal').classList
 
 function saveEditRecord() {
   const id = parseInt(document.getElementById('editRecId').value, 10);
-  const rec = state.records.find(r => r.id === id); if (!rec) return;
   const newDate = document.getElementById('editRecDate').value;
   const newAmtC = toCents(document.getElementById('editRecAmt').value);
   const newNote = document.getElementById('editRecNote').value.trim();
   if (!newDate || newAmtC <= 0) return showToast('请填写有效日期和大于 0 的金额', true);
 
-  pushUndo();
-  const oldAmtC = toCents(rec.amount);
+  const ok = commitAtomicChange(cand => {
+    const rec = cand.records.find(r => r.id === id);
+    if (!rec) return '未找到该笔流水';
+    const oldAmtC = toCents(rec.amount);
 
-  if (rec.type === 'move') {
-    const newFromId = parseInt(document.getElementById('editRecFromAcc').value, 10);
-    const newToId = parseInt(document.getElementById('editRecToAcc').value, 10);
-    if (newFromId === newToId) return showToast('转出和转入不能是同一个账户', true);
-    // Revert old move
-    const oldFrom = getAccById(rec.accId), oldTo = getAccById(rec.toAccId);
-    if (oldFrom) applyAccountDelta(oldFrom, oldAmtC);
-    if (oldTo) applyAccountDelta(oldTo, oldTo.group === 'debt' ? oldAmtC : -oldAmtC);
-    // Apply new move
-    const nFrom = getAccById(newFromId), nTo = getAccById(newToId);
-    if (nFrom) applyAccountDelta(nFrom, -newAmtC);
-    if (nTo) applyAccountDelta(nTo, nTo.group === 'debt' ? -newAmtC : newAmtC);
+    if (rec.type === 'move') {
+      const newFromId = parseInt(document.getElementById('editRecFromAcc').value, 10);
+      const newToId = parseInt(document.getElementById('editRecToAcc').value, 10);
+      if (newFromId === newToId) return '转出和转入不能是同一个账户';
+      const oldFrom = cand.accounts.find(a => a.id === rec.accId);
+      const oldTo = cand.accounts.find(a => a.id === rec.toAccId);
+      if (oldFrom) applyAccountDelta(oldFrom, oldAmtC, true);
+      if (oldTo) applyAccountDelta(oldTo, oldTo.group === 'debt' ? oldAmtC : -oldAmtC, true);
+      const nFrom = cand.accounts.find(a => a.id === newFromId);
+      const nTo = cand.accounts.find(a => a.id === newToId);
+      if (!nFrom || !nTo) return '请选择有效账户';
+      const err1 = applyAccountDelta(nFrom, -newAmtC);
+      if (err1) return err1;
+      const err2 = applyAccountDelta(nTo, nTo.group === 'debt' ? -newAmtC : newAmtC);
+      if (err2) return err2;
+      rec.date = newDate; rec.accId = newFromId; rec.toAccId = newToId;
+      rec.cat = nTo.group === 'debt' ? '还欠款' : '账户互转';
+      rec.amount = fromCents(newAmtC); rec.note = newNote;
+    } else {
+      const newCat = document.getElementById('editRecCat').value;
+      const newAccId = parseInt(document.getElementById('editRecAcc').value, 10);
+      const oldAcc = cand.accounts.find(a => a.id === rec.accId);
+      if (oldAcc) {
+        const isDebt = oldAcc.group === 'debt';
+        if (rec.type === 'out') applyAccountDelta(oldAcc, isDebt ? -oldAmtC : oldAmtC, true);
+        else applyAccountDelta(oldAcc, isDebt ? oldAmtC : -oldAmtC, true);
+      }
+      const newAcc = cand.accounts.find(a => a.id === newAccId);
+      if (newAcc) {
+        const isDebt = newAcc.group === 'debt';
+        const err = rec.type === 'out'
+          ? applyAccountDelta(newAcc, isDebt ? newAmtC : -newAmtC)
+          : applyAccountDelta(newAcc, isDebt ? -newAmtC : newAmtC);
+        if (err) return err;
+      }
+      rec.date = newDate; rec.cat = newCat; rec.accId = newAccId;
+      rec.amount = fromCents(newAmtC); rec.note = newNote;
+    }
+  }, '流水已修改并同步账户余额');
 
-    rec.date = newDate; rec.accId = newFromId; rec.toAccId = newToId;
-    rec.cat = (nTo && nTo.group === 'debt') ? '还欠款' : '账户互转';
-    rec.amount = fromCents(newAmtC); rec.note = newNote;
-  } else {
-    const newCat = document.getElementById('editRecCat').value;
-    const newAccId = parseInt(document.getElementById('editRecAcc').value, 10);
-    // Revert old effect
-    const oldAcc = getAccById(rec.accId);
-    if (oldAcc) {
-      const isDebt = oldAcc.group === 'debt';
-      if (rec.type === 'out') applyAccountDelta(oldAcc, isDebt ? -oldAmtC : oldAmtC);
-      else applyAccountDelta(oldAcc, isDebt ? oldAmtC : -oldAmtC);
-    }
-    // Apply new effect
-    const newAcc = getAccById(newAccId);
-    if (newAcc) {
-      const isDebt = newAcc.group === 'debt';
-      if (rec.type === 'out') applyAccountDelta(newAcc, isDebt ? newAmtC : -newAmtC);
-      else applyAccountDelta(newAcc, isDebt ? -newAmtC : newAmtC);
-    }
-    rec.date = newDate; rec.cat = newCat; rec.accId = newAccId;
-    rec.amount = fromCents(newAmtC); rec.note = newNote;
+  if (ok) {
+    closeEditRecModal();
+    renderAll();
   }
-
-  closeEditRecModal();
-  saveState('流水已修改并同步账户余额');
-  renderAll();
 }
 
 function deleteRecord(id) {
@@ -2026,30 +2162,41 @@ function shiftCalMonth(delta) {
   if (ledgerScope === 'day') ledgerScope = 'month';
   renderCalendar(); renderLedgerList();
 }
+function updateEntryDateBadge() {
+  const el = document.getElementById('entryDate');
+  const badge = document.getElementById('entryDateBackBadge');
+  if (!el || !badge) return;
+  badge.style.display = (el.value && el.value !== todayStr()) ? 'inline' : 'none';
+}
+function applySelectedDayToEntry() {
+  if (!selectedCalDate) return;
+  document.getElementById('entryDate').value = selectedCalDate;
+  document.getElementById('moveDate').value = selectedCalDate;
+  updateEntryDateBadge();
+  updateAmortPreview();
+  showToast(`已将记账日期设为 ${selectedCalDate}`);
+  document.getElementById('entryAmount').focus();
+}
 function jumpCalToday() {
   const d = new Date();
   calYear = d.getFullYear(); calMonth = d.getMonth() + 1;
   selectedCalDate = todayStr();
   ledgerScope = 'day';
-  document.getElementById('entryDate').value = selectedCalDate;
   renderCalendar(); renderLedgerList();
 }
 function selectCalDay(dateStr) {
   if (selectedCalDate === dateStr) {
     selectedCalDate = null;
     ledgerScope = 'month';
-    document.getElementById('entryDate').value = todayStr();
   } else {
     selectedCalDate = dateStr;
     ledgerScope = 'day';
-    document.getElementById('entryDate').value = selectedCalDate;
   }
   renderCalendar(); renderLedgerList();
 }
 function clearCalDaySelection() {
   selectedCalDate = null;
   ledgerScope = 'month';
-  document.getElementById('entryDate').value = todayStr(); // Reset entry date back to today to prevent mis-entry
   renderCalendar(); renderLedgerList();
 }
 
@@ -2088,6 +2235,8 @@ function renderCalendar() {
   document.getElementById('calSelectedHint').textContent = selectedCalDate
     ? `已选日期：${selectedCalDate}`
     : `当前月份：${calYear}年${calMonth}月`;
+  const bdBtn = document.getElementById('calBackdateBtn');
+  if (bdBtn) bdBtn.style.display = selectedCalDate ? 'inline-flex' : 'none';
 }
 
 /* ==================== CONTEXTUAL CAPSULES & GLOBAL LEDGER SEARCH ==================== */
@@ -2699,18 +2848,20 @@ function renderWallet() {
       const netColor = netImpact < 0 ? 'var(--danger)' : (isOverpay ? 'var(--sage)' : 'var(--text)');
       const netPrefix = isOverpay ? '+' : '';
       const overpayBadge = isOverpay ? '<span class="badge" style="background:var(--sage-soft);color:var(--sage);margin-left:6px;">溢缴款</span>' : '';
-      return `<tr class="acc-row" data-acc-id="${a.id}">
+      const archBadge = a.archived ? '<span class="badge" style="background:var(--surface-2);color:var(--text-muted);border:1px solid var(--border);margin-left:6px;">已停用</span>' : '';
+      return `<tr class="acc-row ${a.archived ? 'archived' : ''}" data-acc-id="${a.id}">
         <td style="text-align:center; white-space:nowrap;">
           <span class="drag-handle" onpointerdown="startAccPointerDrag(event, ${a.id})" title="按住上下拖拽排序（支持 iPad 触控）">⋮⋮</span>
         </td>
         <td><span class="badge" style="background:${g.soft}; color:${g.color};">${g.label}</span></td>
-        <td style="font-weight:600;">${escapeHtml(a.name)}${overpayBadge}</td>
+        <td style="font-weight:600;">${escapeHtml(a.name)}${overpayBadge}${archBadge}</td>
         <td class="num"><input type="number" step="0.01" class="table-input sensitive" value="${a.amount}" onchange="calibrateAccount(${a.id}, this.value)" title="${a.group==='debt'?'正数为欠款，负数为提前多还的溢缴款':'点击直接修改余额校准'}" /></td>
         <td class="num sensitive" style="font-weight:700; color:${netColor};">${netPrefix}${fmtMoney(netImpact)}</td>
         <td class="num" style="white-space:nowrap;">
           <button class="sort-btn" ${idx===0?'disabled':''} onclick="moveAccount(${a.id}, -1)" title="上移">↑</button>
           <button class="sort-btn" ${idx===totalAcc-1?'disabled':''} onclick="moveAccount(${a.id}, 1)" title="下移">↓</button>
           <button class="act-link" onclick="openEditAccModal(${a.id})">编辑</button>
+          <button class="act-link" onclick="toggleArchiveAccount(${a.id})">${a.archived ? '启用' : '停用'}</button>
           <button class="del-btn" onclick="deleteAccount(${a.id})">删除</button>
         </td>
       </tr>`;
@@ -2780,13 +2931,26 @@ function cancelFutureAmort(gid) {
   const futureRecs = state.records.filter(r => r.amortGroupId === gid && r.date > td);
   if (!futureRecs.length) return;
   const refundC = futureRecs.reduce((s, r) => s + toCents(r.amount), 0);
-  openConfirmModal('终止后续均摊', `确定取消「${futureRecs[0].note}」未来未到期的 ${futureRecs.length} 期均摊，并将剩余 ${fmtMoney(fromCents(refundC))} 退回原扣款账户吗？`, () => {
-    pushUndo();
-    const acc = getAccById(futureRecs[0].accId);
-    if (acc) applyAccountDelta(acc, acc.group === 'debt' ? -refundC : refundC);
-    state.records = state.records.filter(r => !(r.amortGroupId === gid && r.date > td));
-    saveState(`已终止后续 ${futureRecs.length} 期均摊并退回余额`); renderAll();
-  }, '确认终止');
+  openConfirmModal(
+    '终止后续均摊',
+    `「${futureRecs[0].note}」还剩 ${futureRecs.length} 期未摊销（合计 ${fmtMoney(fromCents(refundC))}）。请选择处理口径：\n• 仅停摊销（不退钱）：清理未来账单，原账户余额不变（适合取消自动续费或放弃追摊）；\n• 退订并退款：清理未来账单，并将剩余金额退回原扣款账户。`,
+    () => {
+      const ok = commitAtomicChange(cand => {
+        const acc = cand.accounts.find(a => a.id === futureRecs[0].accId);
+        if (acc) applyAccountDelta(acc, acc.group === 'debt' ? -refundC : refundC, true);
+        cand.records = cand.records.filter(r => !(r.amortGroupId === gid && r.date > td));
+      }, `已退订后续 ${futureRecs.length} 期并退回 ${fmtMoney(fromCents(refundC))}`);
+      if (ok) renderAll();
+    },
+    '退订并退回余额',
+    '仅停摊销（不退钱）',
+    () => {
+      const ok = commitAtomicChange(cand => {
+        cand.records = cand.records.filter(r => !(r.amortGroupId === gid && r.date > td));
+      }, `已停止后续 ${futureRecs.length} 期摊销（账户余额未变动）`);
+      if (ok) renderAll();
+    }
+  );
 }
 
 function openRenameCatModal(kind, oldName) {
@@ -2899,11 +3063,24 @@ function calibrateAccount(id, val) {
 function addAccount() {
   const group = document.getElementById('newAccGroup').value, name = document.getElementById('newAccName').value.trim(), amt = parseFloat(document.getElementById('newAccAmt').value);
   if (!name || isNaN(amt) || (group !== 'debt' && amt < 0)) return showToast('请填写账户名称与有效余额（仅信用卡/负债允许负数）', true);
-  pushUndo();
-  const nextId = state.accounts.reduce((m, a) => Math.max(m, a.id), 0) + 1;
-  state.accounts.push({ id: nextId, group, name, amount: fromCents(toCents(amt)) });
-  document.getElementById('newAccName').value = ''; document.getElementById('newAccAmt').value = '';
-  saveState('新账户已添加'); renderAll();
+  const ok = commitAtomicChange(cand => {
+    const id = cand.nextAccId++;
+    cand.accounts.push({ id, group, name, amount: fromCents(toCents(amt)), archived: false });
+  }, '新账户已添加');
+  if (ok) {
+    document.getElementById('newAccName').value = '';
+    document.getElementById('newAccAmt').value = '';
+    renderAll();
+  }
+}
+function toggleArchiveAccount(id) {
+  const acc = getAccById(id); if (!acc) return;
+  const nextArch = !acc.archived;
+  const ok = commitAtomicChange(cand => {
+    const t = cand.accounts.find(a => a.id === id);
+    if (t) t.archived = nextArch;
+  }, nextArch ? `已停用「${acc.name}」（记账下拉隐藏，历史流水完好保留）` : `已重新启用「${acc.name}」`);
+  if (ok) renderAll();
 }
 function openEditAccModal(id) {
   const acc = getAccById(id); if (!acc) return;
@@ -2922,9 +3099,24 @@ function saveEditAccount() {
 }
 function deleteAccount(id) {
   const acc = getAccById(id); if (!acc) return;
+  const refCnt = state.records.filter(r => r.accId === id || r.toAccId === id).length;
+  if (refCnt > 0) {
+    openConfirmModal(
+      '删除或停用账户',
+      `「${acc.name}」关联了 ${refCnt} 笔历史流水。建议选「归档停用」以保留历史账单中的账户名；若彻底删除，历史流水将显示为“已删除账户”。`,
+      () => {
+        const ok = commitAtomicChange(cand => { cand.accounts = cand.accounts.filter(a => a.id !== id); }, '账户已彻底删除');
+        if (ok) renderAll();
+      },
+      '彻底删除',
+      '归档停用（推荐）',
+      () => { toggleArchiveAccount(id); }
+    );
+    return;
+  }
   openConfirmModal('删除账户', `确定删除「${acc.name}」吗？删除后仍可点撤销恢复。`, () => {
-    pushUndo(); state.accounts = state.accounts.filter(a => a.id !== id);
-    saveState('账户已删除'); renderAll();
+    const ok = commitAtomicChange(cand => { cand.accounts = cand.accounts.filter(a => a.id !== id); }, '账户已删除');
+    if (ok) renderAll();
   }, '确认删除');
 }
 function addQuickTag() {
@@ -3014,18 +3206,79 @@ function exportJSON() {
   a.download = `猪猪拾光账本_备份_${todayStr()}.json`;
   a.click();
 }
+let _pendingImportState = null;
+
+function validateBackupData(data) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return '文件内容不是有效的 JSON 对象';
+  if (!Array.isArray(data.accounts)) return '备份缺少账户列表 (accounts)，已拦截以防覆盖现有账户';
+  if (!Array.isArray(data.records)) return '备份缺少流水列表 (records)';
+  for (const a of data.accounts) {
+    if (!a || typeof a.name !== 'string' || typeof a.amount !== 'number' || !isFinite(a.amount)) {
+      return '账户数据格式异常，已拦截导入';
+    }
+  }
+  for (const r of data.records) {
+    if (!r || typeof r.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(r.date) || typeof r.amount !== 'number' || !isFinite(r.amount) || r.amount < 0) {
+      return '流水记录日期或金额格式异常，已拦截导入';
+    }
+  }
+  return null;
+}
+
+function getDateRangeText(recs) {
+  if (!recs || !recs.length) return '无流水';
+  let minD = recs[0].date, maxD = recs[0].date;
+  for (const r of recs) {
+    if (r.date < minD) minD = r.date;
+    if (r.date > maxD) maxD = r.date;
+  }
+  return minD === maxD ? minD : `${minD} ~ ${maxD}`;
+}
+
 function importJSON(ev) {
   const f = ev.target.files[0]; if (!f) return;
   const r = new FileReader();
   r.onload = e => {
     try {
       const data = JSON.parse(e.target.result);
-      if (!Array.isArray(data.records)) throw new Error();
-      state = mergeDefaults(data);
-      saveState('备份数据已恢复'); applyTheme(); applyAccent(); applyAvatars(); renderAll();
-    } catch { showToast('导入失败：请选择猪猪拾光账本导出的 .json 文件', true); }
+      const err = validateBackupData(data);
+      if (err) { showToast('导入失败：' + err, true); return; }
+      _pendingImportState = mergeDefaults(data);
+
+      document.getElementById('impFileTime').textContent = fmtSyncTime(_pendingImportState.savedAt);
+      document.getElementById('impFileCount').textContent = `${_pendingImportState.accounts.length} 账户 · ${_pendingImportState.records.length} 流水`;
+      document.getElementById('impFileRange').textContent = getDateRangeText(_pendingImportState.records);
+      document.getElementById('impFileNet').textContent = fmtMoney(getNetWorthSummary(_pendingImportState));
+
+      document.getElementById('impLocalTime').textContent = fmtSyncTime(state.savedAt);
+      document.getElementById('impLocalCount').textContent = `${state.accounts.length} 账户 · ${state.records.length} 流水`;
+      document.getElementById('impLocalRange').textContent = getDateRangeText(state.records);
+      document.getElementById('impLocalNet').textContent = fmtMoney(getNetWorthSummary(state));
+
+      document.getElementById('importPreviewModal').classList.add('open');
+    } catch { showToast('导入失败：文件无法解析，请选择猪猪拾光账本导出的 .json 文件', true); }
   };
   r.readAsText(f); ev.target.value = '';
+}
+
+function closeImportPreviewModal() {
+  document.getElementById('importPreviewModal').classList.remove('open');
+  _pendingImportState = null;
+}
+
+function confirmImportJSON() {
+  if (!_pendingImportState) return;
+  try { localStorage.setItem(SYNC_BACKUP_KEY, JSON.stringify(state)); } catch (e) {}
+  const nextSt = structuredClone(_pendingImportState);
+  nextSt.savedAt = nextSt.savedAt || Date.now();
+  if (!persistStateToDisk(nextSt)) {
+    return showToast('本地写入失败，原账本未受影响', true);
+  }
+  state = nextSt;
+  undoStack = [];
+  closeImportPreviewModal();
+  applyTheme(); applyAccent(); applyAvatars(); renderAll();
+  showToast('本地备份已导入（原账本已自动留存回滚备份，可在云同步弹窗还原）');
 }
 function resetDefault() {
   openConfirmModal('清空全部数据', '确定清空所有账户与流水记录并从零开始吗？建议先导出 JSON 备份。', () => {
@@ -3330,7 +3583,8 @@ async function previewFromGist() {
     }
     const rawTxt = await readGistFileContent(existing);
     const parsed = JSON.parse(rawTxt);
-    if (!Array.isArray(parsed.records)) throw new Error('云端文件格式异常');
+    const vErr = validateBackupData(parsed);
+    if (vErr) throw new Error(vErr);
     _pendingCloudState = mergeDefaults(parsed);
 
     const cTs = _pendingCloudState.savedAt || 0;
@@ -3377,12 +3631,16 @@ function cancelSyncPreview() {
 function applyCloudSnapshot() {
   if (!_pendingCloudState) return;
   try { localStorage.setItem(SYNC_BACKUP_KEY, JSON.stringify(state)); } catch (e) {}
-  state = structuredClone(_pendingCloudState);
+  const nextSt = structuredClone(_pendingCloudState);
+  if (!persistStateToDisk(nextSt)) {
+    return showToast('本地写入失败，原账本未被覆盖', true);
+  }
+  state = nextSt;
   _pendingCloudState = null;
+  undoStack = [];
   const cfg = loadSyncCfg();
   cfg.lastSyncAt = Date.now();
   saveSyncCfg(cfg);
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
   applyTheme(); applyAccent(); applyAvatars(); renderAll();
   closeSyncModal();
   showToast('☁️ 已同步云端账本（原数据已自动留存回滚备份）');
@@ -3402,7 +3660,7 @@ function restoreRollbackBackup() {
 }
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeEditRecModal(); closeEditAccModal(); closeRenameCatModal(); closeDelCatModal(); closeConfirmModal(); closeSyncModal(); closeFullscreenChart(); closeQuickPopover(); }
+  if (e.key === 'Escape') { closeEditRecModal(); closeEditAccModal(); closeRenameCatModal(); closeDelCatModal(); closeConfirmModal(); closeSyncModal(); closeImportPreviewModal(); closeFullscreenChart(); closeQuickPopover(); }
   if (e.altKey && (e.key === 'p' || e.key === 'P')) { e.preventDefault(); togglePrivacy(); }
   if (e.altKey && (e.key === 'z' || e.key === 'Z')) { e.preventDefault(); undoLastAction(); }
   if (e.altKey && (e.key === 'n' || e.key === 'N')) {
@@ -3418,16 +3676,32 @@ document.addEventListener('keydown', e => {
   }
 });
 
+function renderActiveViewIfDirty() {
+  if (!dirtyViews[currentView]) return;
+  if (currentView === 'daily') {
+    renderQuickChips();
+    renderEntryCats();
+    renderAccountSelects();
+    renderCalendar();
+    renderLedgerList();
+    updateEntryDateBadge();
+  } else if (currentView === 'stats') {
+    renderStats();
+  } else if (currentView === 'wallet') {
+    renderWallet();
+  }
+  dirtyViews[currentView] = false;
+}
+
 function renderAll() {
   applyAvatars();
   updateLiveClock();
-  renderQuickChips();
-  renderEntryCats();
-  renderAccountSelects();
-  renderCalendar();
-  renderLedgerList();
-  renderStats();
-  renderWallet();
+  const nrc = document.getElementById('navRecCount'); if (nrc) nrc.textContent = `${state.records.length}笔`;
+  const drc = document.getElementById('dockRecCount'); if (drc) drc.textContent = String(state.records.length);
+  dirtyViews.daily = true;
+  dirtyViews.stats = true;
+  dirtyViews.wallet = true;
+  renderActiveViewIfDirty();
 }
 
 document.getElementById('entryDate').value = todayStr();
