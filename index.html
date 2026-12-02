@@ -1472,6 +1472,39 @@
   }
 
 
+  /* ==================== v3.8.4 UX POLISH & PAGINATION ==================== */
+  .date-back-btn {
+    display: none; align-items: center; gap: 3px;
+    padding: 0 7px; margin-left: 4px; height: 18px; min-height: 18px;
+    border-radius: 999px; font-size: 10.5px; font-weight: 600;
+    background: var(--caramel-soft); color: var(--caramel);
+    border: 1px solid rgba(185, 131, 89, 0.35); cursor: pointer; vertical-align: middle;
+  }
+  .date-back-btn:hover { background: var(--caramel); color: #fff; border-color: var(--caramel); }
+  .date-back-btn.show { display: inline-flex; }
+
+  .ledger-search-hint {
+    display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    padding: 8px 12px; margin-bottom: 10px; border-radius: 10px;
+    background: var(--primary-soft); border: 1px solid color-mix(in srgb, var(--primary) 26%, transparent);
+    font-size: 12px; color: var(--text);
+  }
+  .ledger-search-hint.show { display: flex; }
+
+  .ledger-load-more {
+    display: none; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px;
+    margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);
+    font-size: 12px; color: var(--text-muted);
+  }
+  .ledger-load-more.show { display: flex; }
+
+  .add-form.has-repay { grid-template-columns: 140px 1fr 120px 132px auto; }
+  @media (max-width: 720px) { .add-form.has-repay { grid-template-columns: 1fr 1fr; } }
+
+  .tag-edit-chip { cursor: pointer; }
+  .tag-edit-chip .tag-edit-ico { opacity: 0.52; font-size: 10.5px; margin-left: 1px; }
+  .tag-edit-chip:hover .tag-edit-ico { opacity: 1; color: var(--primary); }
+
 </style>
 </head>
 <body>
@@ -1483,7 +1516,7 @@
         <img class="sb-logo-img" data-brand-logo="1" src="" alt="猪猪拾光" />
         <div class="sb-brand-text">
           <h1>猪猪拾光</h1>
-          <span>v3.8.3 · iPadOS</span>
+          <span>v3.8.4 · iPadOS</span>
         </div>
       </div>
       <button type="button" class="sb-toggle-btn" id="sbToggleBtn" onclick="toggleSidebarCollapse()" title="收起 / 展开侧栏" aria-label="收起或展开侧栏">
@@ -1497,7 +1530,7 @@
         <span class="nav-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
         <span class="nav-txt">今日记账</span>
       </span>
-      <span class="nav-tag" id="navRecCount">0</span>
+      <span class="nav-tag" id="navRecCount" style="display:none;">0</span>
     </button>
     <button type="button" class="nav-item" data-view="stats" onclick="switchView('stats', this)" title="消费统计">
       <span class="nav-left">
@@ -1667,8 +1700,8 @@
 
             <div id="entryNormalAccRow" class="form-row-3">
               <div>
-                <label class="field-label" id="entryDateLabel"><span id="entryDateLabelText">日期</span> <span id="entryDateBackBadge" style="display:none; color:var(--caramel); font-weight:600;">(非今日)</span></label>
-                <input type="date" id="entryDate" class="field-input" onchange="updateAmortPreview(); updateEntryDateBadge(); renderWarmConvertHint();" />
+                <label class="field-label" id="entryDateLabel"><span id="entryDateLabelText">日期</span><button type="button" id="entryDateBackBadge" class="date-back-btn" onclick="resetEntryDatesToToday()" title="点一下切回今天">非今日 · 回今天</button></label>
+                <input type="date" id="entryDate" class="field-input" onchange="syncEntryDates('entry')" />
               </div>
               <div>
                 <label class="field-label" id="entryAccLabel">付款账户</label>
@@ -1704,8 +1737,8 @@
               </div>
               <div class="form-row-2">
                 <div>
-                  <label class="field-label">日期</label>
-                  <input type="date" id="moveDate" class="field-input" />
+                  <label class="field-label">日期<button type="button" id="moveDateBackBadge" class="date-back-btn" onclick="resetEntryDatesToToday()" title="点一下切回今天">非今日 · 回今天</button></label>
+                  <input type="date" id="moveDate" class="field-input" onchange="syncEntryDates('move')" />
                 </div>
                 <div>
                   <label class="field-label">备注</label>
@@ -1769,16 +1802,16 @@
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:7px;">
               <div class="amt-range-box" title="按金额区间快速定位大额消费">
                 <span style="color:var(--text-muted);">金额 ¥</span>
-                <input type="number" id="filterMinAmt" placeholder="最小" step="10" oninput="renderLedgerList()" />
+                <input type="number" id="filterMinAmt" placeholder="最小" step="10" oninput="onLedgerFilterInput()" />
                 <span style="color:var(--text-muted);">~</span>
-                <input type="number" id="filterMaxAmt" placeholder="最大" step="10" oninput="renderLedgerList()" />
+                <input type="number" id="filterMaxAmt" placeholder="最大" step="10" oninput="onLedgerFilterInput()" />
               </div>
-              <select id="filterSort" class="field-select" style="width:128px;" onchange="renderLedgerList()">
+              <select id="filterSort" class="field-select" style="width:128px;" onchange="onLedgerFilterInput()">
                 <option value="date_desc">按日期最新</option>
                 <option value="amt_desc">按金额从高到低</option>
                 <option value="amt_asc">按金额从低到高</option>
               </select>
-              <input type="search" enterkeyhint="search" id="filterSearch" class="field-input" style="width:175px;" placeholder="搜备注、分类、账户..." oninput="renderLedgerList()" />
+              <input type="search" enterkeyhint="search" id="filterSearch" class="field-input" style="width:175px;" placeholder="搜备注、分类、账户..." oninput="onLedgerFilterInput()" />
             </div>
           </div>
 
@@ -1806,6 +1839,7 @@
             <div class="filter-row" id="ledgerMultiCatBar"></div>
           </div>
 
+          <div id="ledgerSearchHint" class="ledger-search-hint"></div>
           <div class="table-wrap ledger-desktop-table">
             <table>
               <thead>
@@ -1823,6 +1857,7 @@
             </table>
           </div>
           <div class="ledger-cards" id="ledgerCardsBody"></div>
+          <div id="ledgerLoadMoreBar" class="ledger-load-more"></div>
         </div>
       </section>
 
@@ -2044,15 +2079,16 @@
               <tbody id="walletTableBody"></tbody>
             </table>
           </div>
-          <div class="add-form">
-            <select id="newAccGroup" class="field-select">
+          <div class="add-form" id="newAccForm">
+            <select id="newAccGroup" class="field-select" onchange="toggleNewAccRepayField()">
               <option value="cash">常用活钱 / 银行卡</option>
               <option value="invest">理财 / 存款</option>
               <option value="platform">平台余额</option>
               <option value="debt">信用卡 / 分期负债</option>
             </select>
-            <input type="text" id="newAccName" class="field-input" placeholder="如：微信零钱 / 支付宝 / 花呗" />
-            <input type="number" inputmode="decimal" id="newAccAmt" class="field-input" placeholder="当前余额" step="0.01" />
+            <input type="text" id="newAccName" class="field-input" placeholder="如：微信零钱 / 支付宝 / 花呗" onkeydown="if(!event.isComposing && event.keyCode!==229 && event.key==='Enter') addAccount()" />
+            <input type="number" inputmode="decimal" id="newAccAmt" class="field-input" placeholder="当前余额" step="0.01" onkeydown="if(!event.isComposing && event.keyCode!==229 && event.key==='Enter') addAccount()" />
+            <input type="number" inputmode="numeric" id="newAccRepayDay" class="field-input" placeholder="还款日 (1-31，选填)" min="1" max="31" style="display:none;" onkeydown="if(!event.isComposing && event.keyCode!==229 && event.key==='Enter') addAccount()" />
             <button class="btn-primary" onclick="addAccount()">+ 添加账户</button>
           </div>
         </div>
@@ -2123,7 +2159,7 @@
             <div style="min-width:0;">
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                 <h3 style="font-size:17px; font-weight:700;">猪猪拾光账本</h3>
-                <span class="badge" style="background:var(--primary-soft); color:var(--primary);">v3.8.3 iPadOS</span>
+                <span class="badge" style="background:var(--primary-soft); color:var(--primary);">v3.8.4 iPadOS</span>
                 <button type="button" class="act-link" style="font-size:11px; padding:2px 7px; border-radius:999px; border:1px solid var(--border);" onclick="forceRefreshApp()" title="清除页面缓存并重新加载最新版本">↻ 刷新版本</button>
               </div>
               <div style="font-size:12.5px; color:var(--text-muted); margin-top:3px;" id="settingsOverviewSub">累计记账 0 笔 · 账面净资产 ¥0.00</div>
@@ -2448,6 +2484,37 @@
   </div>
 </div>
 
+<!-- ==================== EDIT QUICK TAG MODAL ==================== -->
+<div class="modal-backdrop" id="editTagModal" onclick="if(event.target===this) closeEditTagModal()">
+  <div class="modal-box" role="dialog" aria-modal="true" style="max-width:410px;">
+    <div class="modal-head">
+      <h3>编辑快捷标签</h3>
+      <button type="button" class="del-btn" style="font-size:15px;" onclick="closeEditTagModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="editTagId" />
+      <div style="margin-bottom:10px;">
+        <label class="field-label">标签名称</label>
+        <input type="text" id="editTagLabel" class="field-input" placeholder="如：奶茶 / 瑞幸咖啡" onkeydown="if(!event.isComposing && event.keyCode!==229 && event.key==='Enter') saveEditQuickTag()" />
+      </div>
+      <div class="form-row-2" style="margin-bottom:14px;">
+        <div>
+          <label class="field-label">对应分类</label>
+          <select id="editTagCat" class="field-select"></select>
+        </div>
+        <div>
+          <label class="field-label">默认金额 (¥)</label>
+          <input type="number" inputmode="decimal" id="editTagAmt" class="field-input" step="0.5" min="0.01" onkeydown="if(!event.isComposing && event.keyCode!==229 && event.key==='Enter') saveEditQuickTag()" />
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" onclick="closeEditTagModal()">取消</button>
+        <button type="button" class="btn-primary" onclick="saveEditQuickTag()">保存标签</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== RENAME CATEGORY MODAL ==================== -->
 <div class="modal-backdrop" id="renameCatModal" onclick="if(event.target===this) closeRenameCatModal()">
   <div class="modal-box" role="dialog" aria-modal="true" style="max-width:410px;">
@@ -2549,7 +2616,7 @@
   <span class="dock-slider" id="dockSlider" aria-hidden="true"></span>
   <button type="button" class="dock-btn active" data-view="daily" onclick="switchView('daily', this)">
     <span class="dock-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
-    <span>记账</span><span class="dock-badge" id="dockRecCount">0</span>
+    <span>记账</span><span class="dock-badge" id="dockRecCount" style="display:none;">0</span>
   </button>
   <button type="button" class="dock-btn" data-view="stats" onclick="switchView('stats', this)">
     <span class="dock-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></span>
@@ -2949,6 +3016,8 @@ let ledgerScope = 'month'; // 'day' | 'month' | 'year' | 'all'
 let ledgerTypeFilter = 'all';
 let ledgerSelectedCats = new Set();
 let ledgerMoodFilter = '';
+const LEDGER_PAGE_SIZE = 50;
+let ledgerRenderLimit = LEDGER_PAGE_SIZE;
 let selectedEntryMood = '';
 let editRecMood = '';
 let statsMode = 'month';
@@ -3285,6 +3354,28 @@ function fmtMoneyHtml(n, decimals = 2) {
   return `${sign}<span class="cur">¥</span>${parts[0]}${decHtml}`;
 }
 function escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+function getEarliestRecordDate(records = state.records) {
+  let minD = '';
+  for (let i = 0; i < records.length; i++) {
+    const d = records[i]?.date;
+    if (d && (!minD || d < minD)) minD = d;
+  }
+  return minD;
+}
+function updateTodayNavBadges() {
+  const td = todayStr();
+  let todayCnt = 0;
+  for (let i = 0; i < state.records.length; i++) {
+    if (state.records[i].date === td) todayCnt++;
+  }
+  ['navRecCount', 'dockRecCount'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = String(todayCnt);
+    el.style.display = todayCnt > 0 ? '' : 'none';
+    el.title = `今日已记 ${todayCnt} 笔`;
+  });
+}
 function todayStr() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -3364,7 +3455,7 @@ function getZeroSpendStreak() {
   const ym = td.slice(0, 7);
   const monthOut = state.records.filter(r => r.type === 'out' && r.date.startsWith(ym));
   if (!monthOut.length) return 0;
-  const earliestRecDate = state.records.reduce((minD, r) => (!minD || r.date < minD ? r.date : minD), '');
+  const earliestRecDate = getEarliestRecordDate();
   if (!earliestRecDate) return 0;
   const spentDays = new Set(state.records.filter(r => r.type === 'out').map(r => r.date));
   let streak = 0;
@@ -3524,6 +3615,13 @@ function setEntryType(type) {
   } else {
     document.getElementById('submitEntryBtn').textContent = '确认转账 / 还款';
   }
+  const eDateEl = document.getElementById('entryDate');
+  const mDateEl = document.getElementById('moveDate');
+  if (eDateEl && mDateEl) {
+    if (isMove && eDateEl.value) mDateEl.value = eDateEl.value;
+    else if (!isMove && mDateEl.value && !eDateEl.value) eDateEl.value = mDateEl.value;
+  }
+  updateEntryDateBadge();
   const mg = document.getElementById('entryMoodGroup');
   if (mg) mg.style.display = (type === 'out' || type === 'amort') ? 'inline-flex' : 'none';
   if (type === 'inc' || type === 'move') setEntryMood('');
@@ -4189,6 +4287,7 @@ function deleteRecord(id) {
 
 /* ==================== CALENDAR ==================== */
 function shiftCalMonth(delta) {
+  ledgerRenderLimit = LEDGER_PAGE_SIZE;
   calMonth += delta;
   if (calMonth < 1) { calMonth = 12; calYear--; }
   if (calMonth > 12) { calMonth = 1; calYear++; }
@@ -4196,11 +4295,38 @@ function shiftCalMonth(delta) {
   if (ledgerScope === 'day') ledgerScope = 'month';
   renderCalendar(); renderLedgerList();
 }
+function syncEntryDates(source = 'entry') {
+  const eEl = document.getElementById('entryDate');
+  const mEl = document.getElementById('moveDate');
+  if (eEl && mEl) {
+    if (source === 'move' && mEl.value) eEl.value = mEl.value;
+    else if (source === 'entry' && eEl.value) mEl.value = eEl.value;
+  }
+  updateEntryDateBadge();
+  updateAmortPreview();
+  renderWarmConvertHint();
+}
+function resetEntryDatesToToday() {
+  const td = todayStr();
+  const eEl = document.getElementById('entryDate');
+  const mEl = document.getElementById('moveDate');
+  if (eEl) eEl.value = td;
+  if (mEl) mEl.value = td;
+  updateEntryDateBadge();
+  updateAmortPreview();
+  renderWarmConvertHint();
+  showToast('记账日期已切回今天');
+}
 function updateEntryDateBadge() {
-  const el = document.getElementById('entryDate');
-  const badge = document.getElementById('entryDateBackBadge');
-  if (!el || !badge) return;
-  badge.style.display = (el.value && el.value !== todayStr()) ? 'inline' : 'none';
+  const td = todayStr();
+  const eEl = document.getElementById('entryDate');
+  const mEl = document.getElementById('moveDate');
+  const eBadge = document.getElementById('entryDateBackBadge');
+  const mBadge = document.getElementById('moveDateBackBadge');
+  const eDiff = !!(eEl && eEl.value && eEl.value !== td);
+  const mDiff = !!(mEl && mEl.value && mEl.value !== td);
+  if (eBadge) eBadge.classList.toggle('show', eDiff);
+  if (mBadge) mBadge.classList.toggle('show', mDiff);
 }
 function applySelectedDayToEntry() {
   if (!selectedCalDate) return;
@@ -4208,6 +4334,7 @@ function applySelectedDayToEntry() {
   document.getElementById('moveDate').value = selectedCalDate;
   updateEntryDateBadge();
   updateAmortPreview();
+  renderWarmConvertHint();
   showToast(`已将记账日期设为 ${selectedCalDate}`);
   document.getElementById('entryAmount').focus();
 }
@@ -4219,6 +4346,7 @@ function jumpCalToday() {
   renderCalendar(); renderLedgerList();
 }
 function selectCalDay(dateStr) {
+  ledgerRenderLimit = LEDGER_PAGE_SIZE;
   if (selectedCalDate === dateStr) {
     selectedCalDate = null;
     ledgerScope = 'month';
@@ -4260,14 +4388,14 @@ function renderCalendar() {
   const budgetC = toCents(state.monthlyBudget);
   const baseDayC = budgetC > 0 ? Math.max(1000, Math.round(budgetC / daysInMonth)) : (activeOutDays > 0 ? Math.max(1000, Math.round(monthOutC / activeOutDays)) : 10000);
 
-  document.getElementById('todayQuickTotal').innerHTML = `${calMonth}月总支出 <strong class="text-danger sensitive">${fmtMoney(fromCents(monthOutC), 0)}</strong>`;
+  /* #todayQuickTotal is strictly driven by real current month in renderDailySafeSpend() */
   const grid = document.getElementById('calGrid');
   let html = '';
   for (let i = 0; i < firstDow; i++) html += '<div class="cal-cell empty"></div>';
   const today = todayStr();
   let zeroDaysCount = 0;
   const hasMonthActivity = activeOutDays > 0;
-  const earliestRecDate = state.records.reduce((minD, r) => (!minD || r.date < minD ? r.date : minD), '');
+  const earliestRecDate = getEarliestRecordDate();
 
   for (let d = 1; d <= daysInMonth; d++) {
     const ds = `${ym}-${String(d).padStart(2, '0')}`;
@@ -4292,9 +4420,12 @@ function renderCalendar() {
     `;
   }
   grid.innerHTML = html;
-  document.getElementById('calSelectedHint').textContent = selectedCalDate
-    ? `已选日期：${selectedCalDate}`
-    : `${calYear}年${calMonth}月`;
+  const calHintEl = document.getElementById('calSelectedHint');
+  if (calHintEl) {
+    calHintEl.innerHTML = selectedCalDate
+      ? `已选日期：${selectedCalDate}`
+      : `${calYear}年${calMonth}月 · 支出 <strong class="text-danger sensitive">${fmtMoney(fromCents(monthOutC), 0)}</strong>`;
+  }
   const zBadge = document.getElementById('calZeroCountBadge');
   if (zBadge) {
     if (zeroDaysCount > 0) {
@@ -4336,11 +4467,16 @@ function renderDailyReceipt() {
   }
   if (!dayRecs.length) {
     const td = todayStr();
-    if (targetDate < td) {
+    const earliest = getEarliestRecordDate();
+    if (!earliest) {
+      listEl.innerHTML = `<div style="text-align:center; padding:14px 6px; font-size:11.5px; color:var(--text-muted);">还没有记账记录，在左侧记下你的第一笔吧～</div>`;
+    } else if (targetDate < td && targetDate >= earliest) {
       listEl.innerHTML = `<div class="receipt-empty-box">
         <div class="receipt-zero-seal"><b>ZERO</b><small>零消费</small></div>
         <div style="font-size:11.5px; color:var(--text-muted);">这一天零花销达成，稳稳攒下底气～</div>
       </div>`;
+    } else if (targetDate < earliest) {
+      listEl.innerHTML = `<div style="text-align:center; padding:14px 6px; font-size:11.5px; color:var(--text-muted);">早于开始记账日期（${earliest}），当日暂无记录</div>`;
     } else if (targetDate > td) {
       listEl.innerHTML = `<div style="text-align:center; padding:14px 6px; font-size:11.5px; color:var(--text-muted);">这一天还没到来呢，到时候再来拾光～</div>`;
     } else {
@@ -4370,23 +4506,36 @@ function renderDailyReceipt() {
 }
 
 /* ==================== CONTEXTUAL CAPSULES & GLOBAL LEDGER SEARCH ==================== */
+function onLedgerFilterInput() {
+  ledgerRenderLimit = LEDGER_PAGE_SIZE;
+  renderLedgerList();
+}
+function loadMoreLedger(step = LEDGER_PAGE_SIZE) {
+  if (step === Infinity) ledgerRenderLimit = Number.MAX_SAFE_INTEGER;
+  else ledgerRenderLimit += step;
+  renderLedgerList();
+}
 function setLedgerScope(sc) {
   ledgerScope = sc;
+  ledgerRenderLimit = LEDGER_PAGE_SIZE;
   if (sc !== 'day') selectedCalDate = null;
   renderCalendar();
   renderLedgerList();
 }
 function setLedgerTypeFilter(t) {
   ledgerTypeFilter = t;
+  ledgerRenderLimit = LEDGER_PAGE_SIZE;
   document.querySelectorAll('[data-ftype]').forEach(el => el.classList.toggle('active', el.dataset.ftype === t));
   renderLedgerList();
 }
 function toggleLedgerCatFilter(catName) {
+  ledgerRenderLimit = LEDGER_PAGE_SIZE;
   if (ledgerSelectedCats.has(catName)) ledgerSelectedCats.delete(catName);
   else ledgerSelectedCats.add(catName);
   renderLedgerList();
 }
 function toggleLedgerMoodFilter(m) {
+  ledgerRenderLimit = LEDGER_PAGE_SIZE;
   ledgerMoodFilter = (ledgerMoodFilter === m) ? '' : m;
   document.querySelectorAll('[data-fmood]').forEach(el => el.classList.toggle('active', el.dataset.fmood === ledgerMoodFilter));
   renderLedgerList();
@@ -4394,6 +4543,7 @@ function toggleLedgerMoodFilter(m) {
 function clearLedgerFilters() {
   ledgerTypeFilter = 'all';
   ledgerMoodFilter = '';
+  ledgerRenderLimit = LEDGER_PAGE_SIZE;
   ledgerSelectedCats.clear();
   document.querySelectorAll('[data-fmood]').forEach(el => el.classList.remove('active'));
   document.getElementById('filterSearch').value = '';
@@ -4406,8 +4556,6 @@ function clearLedgerFilters() {
 }
 
 function renderLedgerList() {
-  document.getElementById('navRecCount').textContent = String(state.records.length);
-  const drc = document.getElementById('dockRecCount'); if (drc) drc.textContent = String(state.records.length);
 
   // Sync scope chips UI
   const dayChip = document.getElementById('scopeDayChip');
@@ -4462,14 +4610,15 @@ function renderLedgerList() {
     });
   }
 
-  // Step 3: Apply Category Multi-Select + Amount Range + Keyword Search + Sort
+  // Step 3: Apply Category Multi-Select + Amount Range + Keyword Search + Smart Cross-Scope Fallback + Sort
   const q = (document.getElementById('filterSearch').value || '').trim().toLowerCase();
   const minAmt = parseFloat(document.getElementById('filterMinAmt').value);
   const maxAmt = parseFloat(document.getElementById('filterMaxAmt').value);
   const sortMode = document.getElementById('filterSort').value || 'date_desc';
+  const hasSearchOrAmt = !!(q || !isNaN(minAmt) || !isNaN(maxAmt));
 
-  const list = baseScopeList.filter(r => {
-    if (ledgerSelectedCats.size > 0 && !ledgerSelectedCats.has(r.cat)) return false;
+  const matchQueryAndAmt = (r, useCats = true) => {
+    if (useCats && ledgerSelectedCats.size > 0 && !ledgerSelectedCats.has(r.cat)) return false;
     if (!isNaN(minAmt) && r.amount < minAmt) return false;
     if (!isNaN(maxAmt) && r.amount > maxAmt) return false;
     if (q) {
@@ -4478,11 +4627,43 @@ function renderLedgerList() {
       if (!(`${r.date} ${r.cat} ${r.note || ''} ${acc} ${toAcc}`).toLowerCase().includes(q)) return false;
     }
     return true;
-  }).sort((a, b) => {
+  };
+  const sortList = arr => arr.sort((a, b) => {
     if (sortMode === 'amt_desc') return b.amount - a.amount || b.date.localeCompare(a.date);
     if (sortMode === 'amt_asc') return a.amount - b.amount || b.date.localeCompare(a.date);
     return b.date.localeCompare(a.date) || b.id - a.id;
   });
+
+  let list = sortList(baseScopeList.filter(r => matchQueryAndAmt(r, true)));
+  let autoWidened = false;
+  const searchHintEl = document.getElementById('ledgerSearchHint');
+  if (searchHintEl) { searchHintEl.classList.remove('show'); searchHintEl.innerHTML = ''; }
+
+  if (hasSearchOrAmt && ledgerScope !== 'all') {
+    const allMatches = state.records.filter(r => {
+      if (ledgerTypeFilter !== 'all' && r.type !== ledgerTypeFilter) return false;
+      if (ledgerMoodFilter && r.mood !== ledgerMoodFilter) return false;
+      return matchQueryAndAmt(r, false);
+    });
+    if (list.length === 0 && allMatches.length > 0) {
+      list = sortList(allMatches);
+      autoWidened = true;
+      if (searchHintEl) {
+        const kwText = q ? `「${escapeHtml(q)}」` : '该金额区间';
+        searchHintEl.innerHTML = `<span>当前时间段内无 ${kwText} 记录，已自动跨全部历史展示 <strong>${list.length}</strong> 笔匹配</span>
+          <span style="display:inline-flex; gap:6px;">
+            <button type="button" style="padding:3px 9px; font-size:11.5px;" onclick="setLedgerScope('all')">切到全部范围</button>
+            <button type="button" style="padding:3px 9px; font-size:11.5px;" onclick="clearLedgerFilters()">清空搜索</button>
+          </span>`;
+        searchHintEl.classList.add('show');
+      }
+    } else if (list.length > 0 && allMatches.length > list.length && searchHintEl) {
+      const moreCnt = allMatches.length - list.length;
+      searchHintEl.innerHTML = `<span>其他时间段还有 <strong>${moreCnt}</strong> 笔匹配记录</span>
+        <button type="button" class="btn-primary" style="padding:3px 10px; font-size:11.5px;" onclick="setLedgerScope('all')">查看全部 (${allMatches.length} 笔)</button>`;
+      searchHintEl.classList.add('show');
+    }
+  }
 
   let outC = 0, incC = 0;
   list.forEach(r => {
@@ -4492,14 +4673,16 @@ function renderLedgerList() {
   });
 
   const scopeTitleMap = { day: `${selectedCalDate} 明细`, month: `${calYear}年${calMonth}月 明细`, year: `${calYear}年全年 明细`, all: '全部历史流水' };
-  const selLabel = ledgerSelectedCats.size > 0 ? ` · 已选 ${ledgerSelectedCats.size} 类（${[...ledgerSelectedCats].join(' + ')}）` : '';
-  document.getElementById('ledgerListTitle').textContent = (scopeTitleMap[ledgerScope] || '账单明细') + selLabel;
+  const selLabel = (!autoWidened && ledgerSelectedCats.size > 0) ? ` · 已选 ${ledgerSelectedCats.size} 类（${[...ledgerSelectedCats].join(' + ')}）` : '';
+  document.getElementById('ledgerListTitle').textContent = (autoWidened ? '全部历史匹配结果' : (scopeTitleMap[ledgerScope] || '账单明细')) + selLabel;
   document.getElementById('ledgerSummarySub').innerHTML = `共命中 <strong>${list.length}</strong> 笔 · 支出合计 <strong class="text-danger sensitive">${fmtMoney(fromCents(outC))}</strong> · 收入合计 <strong class="text-sage sensitive">${fmtMoney(fromCents(incC))}</strong>`;
 
   const isNarrowCardView = window.innerWidth <= 720;
   const tbody = document.getElementById('ledgerTableBody');
   const cardsEl = document.getElementById('ledgerCardsBody');
+  const loadMoreEl = document.getElementById('ledgerLoadMoreBar');
   if (!list.length) {
+    if (loadMoreEl) { loadMoreEl.classList.remove('show'); loadMoreEl.innerHTML = ''; }
     if (isNarrowCardView) {
       tbody.innerHTML = '';
       if (cardsEl) cardsEl.innerHTML = '<div style="text-align:center; padding:22px; color:var(--text-muted); font-size:13px;">当前筛选条件下暂无记录</div>';
@@ -4509,6 +4692,7 @@ function renderLedgerList() {
     }
     return;
   }
+  const pageList = list.slice(0, ledgerRenderLimit);
   const typeMeta = {
     out:  { label: '支出', bg: 'var(--danger-soft)',  color: 'var(--danger)',  sign: '-' },
     inc:  { label: '收入', bg: 'var(--sage-soft)',    color: 'var(--sage)',    sign: '+' },
@@ -4517,7 +4701,7 @@ function renderLedgerList() {
   if (isNarrowCardView) {
     tbody.innerHTML = '';
     if (cardsEl) {
-      cardsEl.innerHTML = list.map(r => {
+      cardsEl.innerHTML = pageList.map(r => {
         const tm = typeMeta[r.type] || typeMeta.out;
         const accName = getAccById(r.accId)?.name || '已删除账户';
         const toName = r.type === 'move' ? (' → ' + (getAccById(r.toAccId)?.name || '')) : '';
@@ -4543,7 +4727,7 @@ function renderLedgerList() {
     }
   } else {
     if (cardsEl) cardsEl.innerHTML = '';
-    tbody.innerHTML = list.map(r => {
+    tbody.innerHTML = pageList.map(r => {
       const tm = typeMeta[r.type] || typeMeta.out;
       const accName = getAccById(r.accId)?.name || '已删除账户';
       const toName = r.type === 'move' ? (' → ' + (getAccById(r.toAccId)?.name || '')) : '';
@@ -4563,6 +4747,18 @@ function renderLedgerList() {
         </td>
       </tr>`;
     }).join('');
+  }
+  if (loadMoreEl) {
+    if (list.length > pageList.length) {
+      const rem = list.length - pageList.length;
+      loadMoreEl.innerHTML = `<span>已显示 ${pageList.length} / ${list.length} 笔</span>
+        <button type="button" onclick="loadMoreLedger(50)">再加载 ${Math.min(50, rem)} 笔</button>
+        <button type="button" class="act-link" onclick="loadMoreLedger(Infinity)">展开全部 (${list.length} 笔)</button>`;
+      loadMoreEl.classList.add('show');
+    } else {
+      loadMoreEl.classList.remove('show');
+      loadMoreEl.innerHTML = '';
+    }
   }
   if (_lastFlashRec) {
     clearTimeout(window._flashClearT);
@@ -5479,7 +5675,7 @@ function renderWallet() {
         </td>
         <td><span class="badge" style="background:${g.soft}; color:${g.color};">${g.label}</span></td>
         <td style="font-weight:600;">${escapeHtml(a.name)}${overpayBadge}${repayBadge}${archBadge}</td>
-        <td class="num"><input type="number" step="0.01" class="table-input sensitive" value="${a.amount}" onchange="calibrateAccount(${a.id}, this.value)" title="${a.group==='debt'?'正数为欠款，负数为提前多还的溢缴款':'点击直接修改余额校准'}" /></td>
+        <td class="num"><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" class="table-input sensitive" data-orig="${a.amount}" value="${a.amount}" onfocus="onWalletBalFocus(this)" onblur="onWalletBalCommit(${a.id}, this)" onkeydown="onWalletBalKeydown(event, ${a.id}, this)" title="${a.group==='debt'?'正数为欠款，负数为提前多还的溢缴款（回车保存，Esc 取消）':'点击修改余额校准（支持算式，回车保存，Esc 取消）'}" /></td>
         <td class="num sensitive" style="font-weight:700; color:${netColor};">${netPrefix}${fmtMoney(netImpact)}</td>
         <td class="num" style="white-space:nowrap;">
           <button class="sort-btn col-sort-only" ${idx===0?'disabled':''} onclick="moveAccount(${a.id}, -1)" title="上移">↑</button>
@@ -5710,17 +5906,59 @@ function confirmMigrateAndDeleteCat() {
   }
 }
 
+function onWalletBalFocus(el) {
+  if (!el) return;
+  if (document.body.classList.contains('privacy-mode') && !el.classList.contains('peek')) {
+    el.classList.add('peek');
+    clearTimeout(el._peekTimer);
+    el._peekTimer = setTimeout(() => el.classList.remove('peek'), 3500);
+    el.blur();
+    showToast('隐私模式：已临时显示余额，再次点击即可校准');
+    return;
+  }
+  el.dataset.cancelled = '';
+  requestAnimationFrame(() => { try { el.select(); } catch (_) {} });
+}
+function onWalletBalKeydown(e, id, el) {
+  if (e.isComposing || e.keyCode === 229) return;
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    el.dataset.cancelled = '1';
+    el.value = el.dataset.orig ?? '';
+    el.blur();
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    el.blur();
+  }
+}
+function onWalletBalCommit(id, el) {
+  if (!el) return;
+  if (el.dataset.cancelled === '1') {
+    el.dataset.cancelled = '';
+    return;
+  }
+  calibrateAccount(id, el.value);
+}
 function calibrateAccount(id, val) {
   const acc = getAccById(id); if (!acc) return;
   const trimmed = String(val ?? '').trim();
-  const parsed = parseFloat(trimmed);
+  let parsed = NaN;
+  if (/^-?\d+(\.\d+)?$/.test(trimmed)) {
+    parsed = parseFloat(trimmed);
+  } else if (trimmed) {
+    const exprRes = parseSafeAmountExpr(trimmed);
+    if (exprRes.valid) parsed = exprRes.value;
+  }
   if (!trimmed || isNaN(parsed) || !isFinite(parsed)) {
     showToast('请输入有效数字后再校准（已恢复原余额）', true);
     renderWallet();
     return;
   }
   const nextVal = acc.group === 'debt' ? fromCents(toCents(parsed)) : Math.max(0, fromCents(toCents(parsed)));
-  if (toCents(nextVal) === toCents(acc.amount)) return;
+  if (toCents(nextVal) === toCents(acc.amount)) {
+    renderWallet();
+    return;
+  }
   commitAtomicChange(cand => {
     const t = cand.accounts.find(a => a.id === id);
     if (!t) return '未找到账户';
@@ -5729,16 +5967,37 @@ function calibrateAccount(id, val) {
   }, `「${acc.name}」余额已校准为 ${fmtMoney(nextVal)}`);
   renderAll();
 }
+function toggleNewAccRepayField() {
+  const grp = document.getElementById('newAccGroup')?.value;
+  const inp = document.getElementById('newAccRepayDay');
+  const form = document.getElementById('newAccForm');
+  const isDebt = grp === 'debt';
+  if (inp) inp.style.display = isDebt ? '' : 'none';
+  if (form) form.classList.toggle('has-repay', isDebt);
+}
 function addAccount() {
-  const group = document.getElementById('newAccGroup').value, name = document.getElementById('newAccName').value.trim(), amt = parseFloat(document.getElementById('newAccAmt').value);
+  const group = document.getElementById('newAccGroup').value;
+  const name = document.getElementById('newAccName').value.trim();
+  const amt = parseFloat(document.getElementById('newAccAmt').value);
   if (!name || isNaN(amt) || (group !== 'debt' && amt < 0)) return showToast('请填写账户名称与有效余额（仅信用卡/负债允许负数）', true);
+  let repayDay = null;
+  if (group === 'debt') {
+    const rawRd = (document.getElementById('newAccRepayDay')?.value || '').trim();
+    if (rawRd) {
+      const rd = Math.round(Number(rawRd));
+      if (!isFinite(rd) || rd < 1 || rd > 31) return showToast('每月还款日请填写 1 至 31 的数字', true);
+      repayDay = rd;
+    }
+  }
   const ok = commitAtomicChange(cand => {
     const id = cand.nextAccId++;
-    cand.accounts.push({ id, group, name, amount: fromCents(toCents(amt)), archived: false });
+    cand.accounts.push({ id, group, name, amount: fromCents(toCents(amt)), archived: false, repayDay, repaySkippedYm: '', calibratedAt: '' });
   }, '新账户已添加');
   if (ok) {
     document.getElementById('newAccName').value = '';
     document.getElementById('newAccAmt').value = '';
+    const rdEl = document.getElementById('newAccRepayDay');
+    if (rdEl) rdEl.value = '';
     renderAll();
   }
 }
@@ -5836,6 +6095,41 @@ function addQuickTag() {
     renderAll();
   }
 }
+function openEditTagModal(id) {
+  const t = state.quickTags.find(x => x.id === id);
+  if (!t) return;
+  document.getElementById('editTagId').value = String(t.id);
+  document.getElementById('editTagLabel').value = t.label || '';
+  document.getElementById('editTagAmt').value = t.amount ?? '';
+  const sel = document.getElementById('editTagCat');
+  sel.innerHTML = state.expCats.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join('');
+  if (t.cat && !state.expCats.some(c => c.name === t.cat)) {
+    sel.innerHTML += `<option value="${escapeHtml(t.cat)}">${escapeHtml(t.cat)}</option>`;
+  }
+  sel.value = t.cat || state.expCats[0]?.name || '';
+  document.getElementById('editTagModal').classList.add('open');
+}
+function closeEditTagModal() {
+  document.getElementById('editTagModal')?.classList.remove('open');
+}
+function saveEditQuickTag() {
+  const id = parseInt(document.getElementById('editTagId').value, 10);
+  const label = document.getElementById('editTagLabel').value.trim();
+  const cat = document.getElementById('editTagCat').value;
+  const amt = parseFloat(document.getElementById('editTagAmt').value);
+  if (!label || isNaN(amt) || amt <= 0) return showToast('请填写标签名称与大于 0 的默认金额', true);
+  const ok = commitAtomicChange(cand => {
+    const t = cand.quickTags.find(x => x.id === id);
+    if (!t) return '未找到该快捷标签';
+    t.label = label;
+    t.cat = cat;
+    t.amount = fromCents(toCents(amt));
+  }, '快捷标签已更新');
+  if (ok) {
+    closeEditTagModal();
+    renderAll();
+  }
+}
 function deleteQuickTag(id) {
   const ok = commitAtomicChange(cand => {
     cand.quickTags = cand.quickTags.filter(t => t.id !== id);
@@ -5845,7 +6139,7 @@ function deleteQuickTag(id) {
 
 /* ==================== EXPORTS & SYSTEM ==================== */
 function exportSelfContainedHTML() {
-  closeCalcPad('entry'); closeCalcPad('edit'); closeEditRecModal(); closeEditAccModal(); closeRenameCatModal(); closeDelCatModal(); closeConfirmModal(); closeCatColorModal(); closeWishMoveModal(); closeEditWishModal(); closeRecapModal(); closeRecapImgModal();
+  closeCalcPad('entry'); closeCalcPad('edit'); closeEditRecModal(); closeEditAccModal(); closeEditTagModal(); closeRenameCatModal(); closeDelCatModal(); closeConfirmModal(); closeCatColorModal(); closeWishMoveModal(); closeEditWishModal(); closeRecapModal(); closeRecapImgModal();
   const clone = document.documentElement.cloneNode(true);
   clone.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'view-daily'));
   clone.querySelectorAll('.nav-item, .dock-btn').forEach(b => b.classList.toggle('active', b.dataset.view === 'daily'));
@@ -6040,12 +6334,13 @@ function resetTransientUiState() {
   ledgerSelectedCats.clear();
   selectedDrillCats.clear();
   ledgerMoodFilter = '';
+  ledgerRenderLimit = LEDGER_PAGE_SIZE;
   document.querySelectorAll('[data-fmood]').forEach(el => el.classList.remove('active'));
   setEntryMood('');
   closeCalcPad('entry');
   closeCalcPad('edit');
   _pendingRefundNudge = null;
-  closeWishMoveModal(); closeEditWishModal(); closeRecapModal(); closeRecapImgModal();
+  closeEditTagModal(); closeWishMoveModal(); closeEditWishModal(); closeRecapModal(); closeRecapImgModal();
   const activeList = entryType === 'inc' ? state.incCats : state.expCats;
   if (!activeList.some(c => c.name === selectedEntryCat)) {
     selectedEntryCat = activeList[0]?.name || '正餐外卖';
@@ -6978,7 +7273,7 @@ function initModalScrollLock() {
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
-    closeEditRecModal(); closeEditAccModal(); closeRenameCatModal(); closeDelCatModal();
+    closeEditRecModal(); closeEditAccModal(); closeEditTagModal(); closeRenameCatModal(); closeDelCatModal();
     closeConfirmModal(); closeCatColorModal(); closeSyncModal(); closeImportPreviewModal();
     closeWishMoveModal(); closeEditWishModal(); closeRecapImgModal(); closeRecapModal();
     closeFullscreenChart();
@@ -7065,9 +7360,9 @@ function renderSettings() {
   if (tc) tc.innerHTML = state.expCats.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join('');
   const mt = document.getElementById('manageTagList');
   if (mt) mt.innerHTML = state.quickTags.map(t => `
-    <span class="chip" style="cursor:default;">
-      ${escapeHtml(t.label)} (${escapeHtml(t.cat)} ¥${t.amount})
-      <button class="del-btn" style="padding:0 3px; font-size:11.5px;" onclick="deleteQuickTag(${t.id})">✕</button>
+    <span class="chip tag-edit-chip" onclick="openEditTagModal(${t.id})" title="点击编辑标签名称、分类或默认金额">
+      ${escapeHtml(t.label)} (${escapeHtml(t.cat)} ¥${t.amount})<span class="tag-edit-ico">✎</span>
+      <button type="button" class="del-btn" style="padding:0 3px; font-size:11.5px;" onclick="event.stopPropagation(); deleteQuickTag(${t.id})" title="删除标签">✕</button>
     </span>
   `).join('');
   renderRecurringSettings();
@@ -7119,8 +7414,7 @@ function renderAll() {
   preserveScroll(() => {
     applyAvatars();
     updateLiveClock();
-    const nrc = document.getElementById('navRecCount'); if (nrc) nrc.textContent = String(state.records.length);
-    const drc = document.getElementById('dockRecCount'); if (drc) drc.textContent = String(state.records.length);
+    updateTodayNavBadges();
     dirtyViews.daily = true;
     dirtyViews.stats = true;
     dirtyViews.wallet = true;
@@ -7167,19 +7461,23 @@ function toggleEditMood(m) { setEditMood(editRecMood === m ? '' : m); }
 
 function renderDailySafeSpend() {
   const pill = document.getElementById('safeSpendPill');
-  if (!pill) return;
-  const budget = Math.max(0, parseFloat(state.monthlyBudget) || 0);
-  if (budget <= 0) { pill.style.display = 'none'; return; }
+  const totalEl = document.getElementById('todayQuickTotal');
   const now = new Date();
   const realYm = todayStr().slice(0, 7);
-  const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-  const remDays = Math.max(1, daysInMonth - now.getDate() + 1);
   let outC = 0, refC = 0;
   state.records.forEach(r => {
     if (!r.date.startsWith(realYm)) return;
     if (r.type === 'out') outC += toCents(r.amount);
     else if (r.type === 'inc' && isRefundRecord(r)) refC += toCents(r.amount);
   });
+  if (totalEl) {
+    totalEl.innerHTML = `本月已花 <strong class="text-danger sensitive">${fmtMoney(fromCents(outC), 0)}</strong>`;
+  }
+  if (!pill) return;
+  const budget = Math.max(0, parseFloat(state.monthlyBudget) || 0);
+  if (budget <= 0) { pill.style.display = 'none'; return; }
+  const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  const remDays = Math.max(1, daysInMonth - now.getDate() + 1);
   const effOut = fromCents(Math.max(0, outC - (state.budgetDeductRefund !== false ? refC : 0)));
   const rem = budget - effOut;
   pill.style.display = 'inline-flex';
@@ -7976,7 +8274,7 @@ function computeRecapData(mode, year, month) {
   const prefix = isMonth ? `${year}-${pad2(month)}` : `${year}-`;
   const periodLabel = isMonth ? `${year}年${month}月` : `${year}年度`;
   const recs = state.records.filter(r => r.date.startsWith(prefix));
-  const earliestRecDate = state.records.reduce((minD, r) => (!minD || r.date < minD ? r.date : minD), '');
+  const earliestRecDate = getEarliestRecordDate();
 
   const startDs = isMonth ? `${year}-${pad2(month)}-01` : `${year}-01-01`;
   const lastDay = isMonth ? new Date(year, month, 0).getDate() : 31;
@@ -8562,7 +8860,7 @@ async function exportRecapLongImage() {
   // Footer
   ctx.fillStyle = '#9e9188'; ctx.font = `500 18px ${FONT}`;
   ctx.textAlign = 'center';
-  ctx.fillText(`猪猪拾光账本 v3.8.3 · 生成于 ${todayStr()}`, W / 2, 1574);
+  ctx.fillText(`猪猪拾光账本 v3.8.4 · 生成于 ${todayStr()}`, W / 2, 1574);
   ctx.textAlign = 'left';
 
   const fileName = `猪猪拾光_${d.periodLabel}手账卡${recapMasked ? '_脱敏' : ''}.png`;
@@ -8882,6 +9180,12 @@ function bootApp() {
   safeRun(initIpadTouchGestures);
   safeRun(initRecapSwipe);
   safeRun(initCalcLongClear);
+  safeRun(toggleNewAccRepayField);
+  document.addEventListener('wheel', () => {
+    if (document.activeElement && document.activeElement.tagName === 'INPUT' && document.activeElement.type === 'number') {
+      document.activeElement.blur();
+    }
+  }, { passive: true });
   requestAnimationFrame(() => { safeRun(updateDockSlider); safeRun(updateSegSlider); });
   setInterval(() => safeRun(updateLiveClock), 15000);
 }
