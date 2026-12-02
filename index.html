@@ -211,7 +211,6 @@
   body.sb-collapsed .sb-logo-row:hover .sb-logo-img { border-color: var(--primary); transform: scale(1.05); }
   body.sb-collapsed .sb-brand-text,
   body.sb-collapsed .sb-toggle-btn { display: none; }
-  body.sb-collapsed .sb-brand-text,
   body.sb-collapsed .sb-group-label,
   body.sb-collapsed .nav-txt,
   body.sb-collapsed .nav-tag,
@@ -282,7 +281,7 @@
     min-height: 44px; white-space: nowrap; gap: 6px;
     transition: color 0.2s ease, transform 0.1s ease;
   }
-  .dock-btn.active { background: transparent; color: #fff; }
+  .dock-btn.active { background: var(--primary); color: var(--primary-fg); }
   .dock-ico { display: inline-flex; align-items: center; justify-content: center; transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1); }
   .dock-btn.active .dock-ico { transform: scale(1.12) translateY(-1px); }
   .dock-badge { font-size: 10.5px; padding: 1px 6px; border-radius: 999px; background: rgba(139, 126, 116, 0.16); color: inherit; }
@@ -419,7 +418,7 @@
     transition: transform 0.26s cubic-bezier(0.32, 0.72, 0, 1), width 0.26s cubic-bezier(0.32, 0.72, 0, 1);
   }
   .seg-btn { position: relative; z-index: 1; flex: 1; border: none; background: transparent; padding: 7px 6px; border-radius: 8px; font-size: 12.5px; font-weight: 600; color: var(--text-muted); justify-content: center; transition: color 0.18s ease; }
-  .seg-btn.active { background: transparent; color: #fff; }
+  .seg-btn.active { background: var(--primary); color: var(--primary-fg); }
 
   .amount-input-row {
     display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
@@ -572,6 +571,7 @@
 
   .rank-list { display: flex; flex-direction: column; gap: 6px; }
   .rank-item {
+    position: relative; overflow: hidden;
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
     padding: 8px 11px; border-radius: 10px; background: var(--surface-2);
     border: 1.5px solid transparent; cursor: pointer; transition: all 0.14s ease;
@@ -705,9 +705,7 @@
   .p-tab { white-space: nowrap; }
   .period-nav { flex-shrink: 0; white-space: nowrap; }
 
-  .seg-btn.active { background: var(--primary); color: var(--primary-fg); }
   .seg-switch.slider-ready .seg-btn.active { background: transparent; color: var(--primary-fg); }
-  .dock-btn.active { background: var(--primary); color: var(--primary-fg); }
   .mobile-dock.slider-ready .dock-btn.active { background: transparent; color: var(--primary-fg); }
 
   /* Wallet Reorder Mode */
@@ -967,8 +965,9 @@
 
   /* Daily Paper Receipt Card (under Calendar, balances dual-column height) */
   .daily-receipt {
-    margin-top: 12px; padding-top: 11px;
-    border-top: 1.5px dashed var(--border);
+    position: relative;
+    margin-top: 14px; padding-top: 14px;
+    border-top: none;
   }
   .receipt-head {
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
@@ -1073,7 +1072,7 @@
     user-select: none; -webkit-user-select: none;
   }
   .calc-key:active { transform: scale(0.95); background: var(--primary-soft); }
-  .calc-key.op { background: var(--primary-soft); color: var(--primary); border-color: color-mix(in srgb, var(--primary) 24%, transparent); font-size: 14px; }
+  .calc-key.op { background: var(--primary-soft); color: var(--primary); border-color: color-mix(in srgb, var(--primary) 24%, transparent); font-size: 16px; font-weight: 700; }
   .calc-key.go { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-size: 13.5px; }
 
   .note-mood-row { display: flex; align-items: center; gap: 6px; }
@@ -1115,7 +1114,6 @@
   }
   .mood-insight-bar strong { font-variant-numeric: tabular-nums; }
 
-  .rank-item { position: relative; overflow: hidden; }
   .rank-limit-track {
     position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
     background: rgba(139, 126, 116, 0.14); pointer-events: none;
@@ -1327,11 +1325,6 @@
   .warm-convert-hint.warn strong { color: var(--danger); }
   .warm-convert-hint > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
 
-  .daily-receipt {
-    position: relative;
-    margin-top: 14px; padding-top: 14px;
-    border-top: none;
-  }
   .daily-receipt::before {
     content: ''; position: absolute; left: 0; right: 0; top: 0; height: 7px;
     background:
@@ -1415,7 +1408,6 @@
   .amount-calc-preview:active { transform: scale(0.95); }
   #editCalcPreview.clickable { cursor: pointer; display: inline-block; }
 
-  .calc-key.op { font-size: 16px; font-weight: 700; }
   .calc-key[data-calc-bs] { position: relative; overflow: hidden; }
   .calc-key[data-calc-bs] > * { position: relative; z-index: 1; }
   .calc-key[data-calc-bs]::before {
@@ -1457,7 +1449,7 @@
   .receipt-zero-seal b { font-size: 11px; letter-spacing: 0.08em; line-height: 1.1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
   .receipt-zero-seal small { font-size: 9px; font-weight: 700; line-height: 1.15; margin-top: 1px; }
 
-  /* ==================== v3.8.3 STABILITY, ACCESSIBILITY & MOTION GUARD ==================== */
+  /* ==================== v3.8.3–v3.8.5 STABILITY & PIN CONTROLS ==================== */
   .edit-sync-bal-box {
     display: none; align-items: flex-start; gap: 8px;
     padding: 9px 11px; margin-bottom: 12px; border-radius: 10px;
@@ -1482,6 +1474,21 @@
   }
   .date-back-btn:hover { background: var(--caramel); color: #fff; border-color: var(--caramel); }
   .date-back-btn.show { display: inline-flex; }
+  .date-pin-btn {
+    display: none; align-items: center; justify-content: center;
+    width: 20px; height: 18px; min-height: 18px; padding: 0; margin-left: 3px;
+    border-radius: 999px; background: var(--surface-2); color: var(--text-muted);
+    border: 1px solid var(--border); cursor: pointer; vertical-align: middle;
+    transition: all 0.14s ease;
+  }
+  .date-pin-btn.show { display: inline-flex; }
+  .date-pin-btn:hover { border-color: var(--caramel); color: var(--caramel); background: var(--caramel-soft); }
+  .date-pin-btn.pinned {
+    background: var(--caramel); border-color: var(--caramel); color: #fff;
+    box-shadow: 0 2px 6px rgba(185, 131, 89, 0.32);
+  }
+  .date-pin-btn svg { width: 11px; height: 11px; transition: transform 0.16s ease; }
+  .date-pin-btn.pinned svg { transform: rotate(-28deg); }
 
   .ledger-search-hint {
     display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
@@ -1505,6 +1512,294 @@
   .tag-edit-chip .tag-edit-ico { opacity: 0.52; font-size: 10.5px; margin-left: 1px; }
   .tag-edit-chip:hover .tag-edit-ico { opacity: 1; color: var(--primary); }
 
+  /* ==================== v3.8.6 HAVEN WARMTH, CANDY JAR, RECEIPT NOTE, MILESTONES & FULFILL RELAY ==================== */
+  /* 1. Evening Desk-Lamp Warm Ambient Glow (20:00 - 05:00) */
+  body.evening-glow {
+    background-image:
+      radial-gradient(920px 440px at 14% -6%, rgba(214, 152, 92, 0.16) 0%, transparent 66%),
+      radial-gradient(760px 400px at 92% 4%, rgba(194, 130, 135, 0.11) 0%, transparent 64%);
+  }
+  [data-theme="dark"] body.evening-glow {
+    background-image:
+      radial-gradient(900px 420px at 14% -6%, rgba(218, 154, 96, 0.14) 0%, transparent 66%),
+      radial-gradient(740px 380px at 92% 4%, rgba(207, 142, 147, 0.10) 0%, transparent 62%);
+  }
+
+  /* Sidebar Candy Jar Pill */
+  .sb-candy-btn {
+    display: none; align-items: center; justify-content: center; gap: 5px;
+    width: 100%; margin-top: 7px; padding: 6px 10px; border-radius: 10px;
+    background: var(--caramel-soft); color: var(--caramel);
+    border: 1px dashed rgba(185, 131, 89, 0.36);
+    font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden;
+    transition: all 0.15s ease;
+  }
+  .sb-candy-btn.show { display: inline-flex; }
+  .sb-candy-btn:hover { background: var(--caramel); color: #fff; border-style: solid; border-color: var(--caramel); }
+  body.sb-collapsed .sb-candy-btn { display: none !important; }
+
+  /* 2. Receipt Warm Footnote + Inline Daily Note + Candy Memory Strip */
+  .receipt-footer-zone {
+    margin-top: 9px; padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .receipt-foot-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    font-size: 11px; color: var(--text-muted);
+  }
+  .receipt-footnote {
+    font-size: 11px; color: var(--text-muted); font-weight: 500;
+    letter-spacing: 0.01em; line-height: 1.4;
+  }
+  .receipt-candy-btn {
+    display: none; align-items: center; gap: 3px;
+    padding: 2px 8px; min-height: 22px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 600;
+    background: var(--caramel-soft); color: var(--caramel);
+    border: 1px solid rgba(185, 131, 89, 0.32); flex-shrink: 0;
+  }
+  .receipt-candy-btn.show { display: inline-flex; }
+  .receipt-candy-btn:hover { background: var(--caramel); color: #fff; border-color: var(--caramel); }
+
+  .receipt-note-wrap {
+    display: flex; align-items: center; gap: 6px;
+    padding: 3px 8px; border-radius: 8px;
+    background: transparent; border: 1px solid transparent;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .receipt-note-wrap:hover { background: var(--surface-2); }
+  .receipt-note-wrap:focus-within { background: var(--surface); border-color: var(--border); box-shadow: 0 0 0 2px var(--primary-soft); }
+  .receipt-note-ico { font-size: 11.5px; color: var(--text-muted); opacity: 0.65; flex-shrink: 0; user-select: none; }
+  .receipt-note-input {
+    width: 100%; border: none; background: transparent; color: var(--text);
+    font-size: 11.5px; font-family: inherit; outline: none; line-height: 1.5; padding: 2px 0;
+  }
+  .receipt-note-input::placeholder { color: var(--text-muted); opacity: 0.62; }
+  @media (pointer: coarse) { .receipt-note-input { font-size: 14px; } }
+
+  .candy-memory-strip {
+    display: none; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 10px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--caramel-soft) 0%, var(--primary-soft) 100%);
+    border: 1px solid rgba(185, 131, 89, 0.30);
+    font-size: 11.5px; color: var(--text); line-height: 1.45;
+    animation: fadeSlide 0.18s ease-out;
+  }
+  .candy-memory-strip.show { display: flex; }
+  .candy-memory-body { flex: 1; min-width: 0; cursor: pointer; }
+  .candy-memory-body:hover { color: var(--primary); }
+  .candy-memory-actions { display: inline-flex; align-items: center; gap: 2px; flex-shrink: 0; }
+  .candy-mini-act {
+    width: 22px; height: 22px; padding: 0; border-radius: 6px; justify-content: center;
+    border: none; background: transparent; color: var(--text-muted); font-size: 12px;
+  }
+  .candy-mini-act:hover { background: rgba(255,255,255,0.55); color: var(--primary); }
+  [data-theme="dark"] .candy-mini-act:hover { background: rgba(255,255,255,0.12); }
+
+  /* 3. Calendar Note Dot (bottom-left) & Milestone Sticker (top-left) + Countdown Pill */
+  .cal-note-dot {
+    position: absolute; bottom: 4px; left: 4px; width: 4.5px; height: 4.5px;
+    border-radius: 50%; background: var(--caramel); opacity: 0.86; pointer-events: none;
+  }
+  .cal-mile-dot {
+    position: absolute; top: 4px; left: 4px; width: 6.5px; height: 6.5px;
+    border-radius: 50%; box-shadow: 0 0 0 1.5px var(--surface); pointer-events: none;
+  }
+  .cal-mile-pill {
+    display: none; align-items: center; gap: 4px; padding: 2px 8px;
+    border-radius: 999px; background: var(--primary-soft); color: var(--primary);
+    border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+    font-size: 11px; font-weight: 600; cursor: pointer;
+  }
+  .cal-mile-pill.show { display: inline-flex; }
+  .cal-mile-pill.today {
+    background: var(--sage-soft); color: var(--sage);
+    border-color: rgba(120, 150, 129, 0.42);
+  }
+  .mile-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+  .mile-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 8px 10px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .mile-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+
+  /* 4. Wish Fulfill Settlement & Saved-Money Relay */
+  .fulfill-diff-box {
+    padding: 10px 12px; border-radius: 11px; margin-bottom: 12px;
+    background: var(--sage-soft); border: 1px solid rgba(120, 150, 129, 0.30);
+    font-size: 12px; color: var(--text); line-height: 1.5;
+  }
+  .fulfill-diff-box.over {
+    background: var(--caramel-soft); border-color: rgba(185, 131, 89, 0.30);
+  }
+  .fulfill-relay-row {
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(120, 150, 129, 0.32);
+  }
+  .wish-saved-badge {
+    display: inline-flex; align-items: center; gap: 2px;
+    font-size: 10.5px; font-weight: 700; padding: 1.5px 7px; border-radius: 999px;
+    background: var(--sage-soft); color: var(--sage);
+    border: 1px solid rgba(120, 150, 129, 0.32); font-variant-numeric: tabular-nums;
+  }
+
+  /* ==================== v3.8.7 WISH CELEBRATION & INTERACTIVE MASCOT HAVEN ==================== */
+  /* 1. Daily Haven Welcome Strip (visible immediately on entry, zero hunting) */
+  .haven-greet-strip {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 13px; margin-bottom: 13px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--surface) 0%, var(--primary-soft) 150%);
+    border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--border));
+    box-shadow: var(--shadow);
+  }
+  .haven-greet-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; cursor: pointer; }
+  .haven-mini-av {
+    width: 30px; height: 30px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+    border: 1.8px solid var(--surface); box-shadow: 0 2px 6px rgba(66,51,40,0.12);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .haven-mini-av.hop { animation: mascotHop 0.46s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .haven-greet-text {
+    font-size: 12.5px; color: var(--text); font-weight: 500; line-height: 1.4;
+    overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  }
+  .haven-greet-acts { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .haven-pill-btn {
+    padding: 4px 10px; min-height: 28px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+    background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    white-space: nowrap;
+  }
+  .haven-pill-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+  .haven-pill-btn.flower-done { background: var(--sage-soft); border-color: rgba(120,150,129,0.38); color: var(--sage); }
+
+  /* 2. Proactive Floating Mascot Speech Bubble */
+  .mascot-bubble {
+    position: fixed; right: 20px; bottom: 72px; z-index: 185;
+    max-width: 320px; padding: 9px 13px 9px 10px; border-radius: 16px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
+    box-shadow: 0 12px 30px rgba(53, 45, 40, 0.14);
+    display: flex; align-items: center; gap: 9px; cursor: pointer;
+    opacity: 0; transform: translateY(14px) scale(0.95); pointer-events: none;
+    transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  [data-theme="dark"] .mascot-bubble {
+    background: rgba(38, 33, 30, 0.94);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
+  }
+  .mascot-bubble.show { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+  .mascot-bubble img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--surface); flex-shrink: 0; }
+  .mascot-bubble-msg { font-size: 12px; line-height: 1.45; color: var(--text); font-weight: 500; }
+  .mascot-bubble-sub { font-size: 10.5px; color: var(--primary); font-weight: 600; margin-top: 2px; }
+  @media (max-width: 959px) {
+    .mascot-bubble { right: 14px; left: auto; bottom: calc(78px + env(safe-area-inset-bottom, 0px)); max-width: calc(100vw - 28px); }
+  }
+
+  /* 3. Interactive Mascot Lounge Modal */
+  .lounge-stage {
+    position: relative; overflow: hidden;
+    padding: 18px 16px 14px; border-radius: 16px;
+    background: linear-gradient(155deg, var(--primary-soft) 0%, var(--caramel-soft) 55%, var(--sage-soft) 100%);
+    border: 1px solid var(--border); text-align: center; margin-bottom: 12px;
+  }
+  .lounge-avatars { display: inline-flex; align-items: center; gap: 16px; margin-bottom: 10px; }
+  .lounge-pol {
+    width: 78px; padding: 5px 5px 12px; border-radius: 14px; cursor: pointer;
+    background: var(--surface); border: 1.5px solid var(--border);
+    box-shadow: 0 6px 16px rgba(66,51,40,0.09); transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .lounge-pol:first-child { transform: rotate(-3.5deg); }
+  .lounge-pol:last-child { transform: rotate(3.5deg); }
+  .lounge-pol:hover { transform: scale(1.06) rotate(0deg); }
+  .lounge-pol.hop { animation: mascotHop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .lounge-pol img { width: 66px; height: 66px; border-radius: 10px; object-fit: cover; display: block; }
+  .lounge-pol span { display: block; font-size: 10.5px; font-weight: 600; color: var(--text-muted); margin-top: 4px; }
+  .lounge-speech {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
+    padding: 10px 13px; font-size: 12.5px; line-height: 1.55; color: var(--text);
+    box-shadow: 0 3px 10px rgba(66,51,40,0.05); text-align: left;
+  }
+  .lounge-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 11px; }
+  .lounge-act-btn {
+    justify-content: center; min-height: 40px; border-radius: 11px; font-size: 12.5px; font-weight: 600;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+  }
+  .lounge-act-btn:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+  .lounge-act-btn.flower-got { background: var(--sage-soft); border-color: rgba(120,150,129,0.42); color: var(--sage); }
+  .lounge-flower-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 11px; border-radius: 10px; background: var(--surface-2); border: 1px dashed var(--border);
+    font-size: 11.5px; color: var(--text-muted); margin-bottom: 10px;
+  }
+
+  /* 4. Calendar Flower Mark (bottom-right) */
+  .cal-flower-mark {
+    position: absolute; bottom: 2px; right: 3px; font-size: 9.5px; line-height: 1;
+    color: var(--primary); opacity: 0.9; pointer-events: none;
+  }
+
+  /* 5. Floating Morandi Flower Particles */
+  .flower-particle {
+    position: fixed; z-index: 320; pointer-events: none; user-select: none;
+    font-size: 14px; font-weight: 700; will-change: transform, opacity;
+    animation: flowerFloatUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes flowerFloatUp {
+    0% { opacity: 0; transform: translate(0, 4px) scale(0.55) rotate(0deg); }
+    20% { opacity: 0.96; }
+    100% { opacity: 0; transform: translate(var(--fx, 0px), var(--fy, -56px)) scale(1.12) rotate(var(--fr, 36deg)); }
+  }
+  @keyframes mascotHop {
+    0% { transform: translateY(0) scale(1); }
+    35% { transform: translateY(-8px) scale(1.08) rotate(-5deg); }
+    68% { transform: translateY(1px) scale(0.97) rotate(3deg); }
+    100% { transform: translateY(0) scale(1) rotate(0deg); }
+  }
+
+  /* 6. Wish Fulfill Celebration Ritual Card */
+  .cel-modal-box {
+    max-width: 440px; overflow: visible; position: relative;
+    background: linear-gradient(160deg, var(--surface) 0%, var(--sage-soft) 130%);
+    border: 1.5px solid rgba(120, 150, 129, 0.36);
+  }
+  .cel-confetti-layer { position: absolute; inset: 0; overflow: hidden; border-radius: 16px; pointer-events: none; z-index: 2; }
+  .cel-petal {
+    position: absolute; top: -18px; font-size: 13px; opacity: 0;
+    animation: petalFall var(--dur, 1.9s) cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--delay, 0s) forwards;
+  }
+  @keyframes petalFall {
+    0% { opacity: 0; transform: translateY(0) translateX(0) rotate(0deg) scale(0.7); }
+    15% { opacity: 0.95; }
+    82% { opacity: 0.85; }
+    100% { opacity: 0; transform: translateY(340px) translateX(var(--drift, 24px)) rotate(var(--rot, 240deg)) scale(1); }
+  }
+  .cel-body { position: relative; z-index: 3; padding: 24px 22px 20px; text-align: center; }
+  .cel-stamp-seal {
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    width: 74px; height: 74px; border-radius: 50%; margin-bottom: 12px;
+    border: 2.2px solid var(--sage); background: var(--surface); color: var(--sage);
+    box-shadow: inset 0 0 0 4px var(--sage-soft), 0 8px 20px rgba(120,150,129,0.22);
+    animation: stampPop 0.56s cubic-bezier(0.22, 1.42, 0.36, 1) both;
+  }
+  @keyframes stampPop {
+    0% { opacity: 0; transform: scale(2.1) rotate(-22deg); }
+    62% { opacity: 1; transform: scale(0.92) rotate(-7deg); }
+    100% { opacity: 1; transform: scale(1) rotate(-9deg); }
+  }
+  .cel-stamp-seal b { font-size: 13.5px; letter-spacing: 0.06em; }
+  .cel-stamp-seal small { font-size: 9.5px; opacity: 0.82; margin-top: 1px; }
+  .cel-wish-title { font-size: 19px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+  .cel-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 10px 0 12px; }
+  .cel-quote-card {
+    display: flex; align-items: center; gap: 10px; text-align: left;
+    padding: 10px 12px; border-radius: 13px; background: var(--surface); border: 1px solid var(--border);
+    margin: 10px 0 16px; font-size: 12.5px; line-height: 1.5; color: var(--text);
+  }
+  .cel-quote-card img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--sage-soft); flex-shrink: 0; }
+
 </style>
 </head>
 <body>
@@ -1516,7 +1811,7 @@
         <img class="sb-logo-img" data-brand-logo="1" src="" alt="猪猪拾光" />
         <div class="sb-brand-text">
           <h1>猪猪拾光</h1>
-          <span>v3.8.4 · iPadOS</span>
+          <span>v3.8.8 · iPadOS</span>
         </div>
       </div>
       <button type="button" class="sb-toggle-btn" id="sbToggleBtn" onclick="toggleSidebarCollapse()" title="收起 / 展开侧栏" aria-label="收起或展开侧栏">
@@ -1558,7 +1853,7 @@
       <span class="sb-status-txt" id="sbSyncTag">云同步未绑定</span>
     </div>
 
-    <div class="companion-card" onclick="cycleCompanionOnTouch()" title="点一下换头像和贴士">
+    <div class="companion-card" onclick="openMascotLounge()" title="进入小老虎 & 小鸭子的拾光小窝">
       <div class="avatar-pair">
         <span class="av-btn"><img id="herAvatarImg" src="" alt="她" /></span>
         <span class="av-btn second"><img id="hisAvatarImg" src="" alt="他" /></span>
@@ -1568,6 +1863,7 @@
         <div class="comp-msg" id="companionMsg">小老虎提醒：喝完奶茶记得记一笔哦～</div>
       </div>
     </div>
+    <button type="button" id="sbCandyBtn" class="sb-candy-btn" onclick="drawCandyMemory(true)" title="从过往账本随机拾一颗开心回忆">✦ 拾一颗旧日开心糖</button>
   </aside>
 
   <!-- ==================== MAIN ==================== -->
@@ -1575,7 +1871,7 @@
     <div class="main-inner">
       <div class="topbar">
         <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-          <div class="ipad-brand-pill" onclick="cycleCompanionOnTouch()" title="点一下换头像和贴士">
+          <div class="ipad-brand-pill" onclick="openMascotLounge()" title="进入拾光小窝和小老虎/小鸭子互动">
             <img class="mini-logo" data-brand-logo="1" src="" alt="猪猪拾光" />
             <div class="ipad-comp-avatars">
               <img id="ipadHerImg" src="" alt="她" />
@@ -1598,6 +1894,9 @@
           </button>
           <button type="button" class="icon-circle-btn" onclick="togglePrivacy()" id="privacyBtn" title="隐私打码 (Alt+P)" aria-label="隐私打码">
             <svg class="ico-svg" id="privacyIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <button type="button" class="icon-circle-btn" onclick="toggleTheme()" id="themeBtn" title="切换到夜间模式 (Alt+D)" aria-label="切换白天或夜间模式">
+            <svg class="ico-svg" id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           </button>
           <button type="button" class="sync-pill" onclick="openSyncModal()" title="GitHub Secret Gist 云同步">
             <span class="sync-dot" id="topSyncDot"></span>
@@ -1624,6 +1923,18 @@
           <div style="display:flex; align-items:center; gap:6px;">
             <button type="button" class="btn-primary" style="padding:4px 11px; font-size:12px; border-radius:999px; background:var(--sage); border-color:var(--sage);" onclick="acceptWishNudge()">拨进心愿罐</button>
             <button type="button" class="act-link" style="font-size:11.5px;" onclick="dismissWishNudge()">暂不</button>
+          </div>
+        </div>
+        <!-- Daily Haven Welcome & Gentle Mascot Strip -->
+        <div id="havenGreetStrip" class="haven-greet-strip">
+          <div class="haven-greet-left" onclick="openMascotLounge()" title="进入小老虎 & 小鸭子的拾光小窝">
+            <img id="havenStripAv" class="haven-mini-av" src="" alt="陪伴伙伴" />
+            <div class="haven-greet-text" id="havenGreetText">小老虎正在等你推开门～</div>
+          </div>
+          <div class="haven-greet-acts">
+            <button type="button" id="havenPatBtn" class="haven-pill-btn" onclick="patMascotQuick(event)">✿ 摸摸头</button>
+            <button type="button" id="havenFlowerQuickBtn" class="haven-pill-btn" onclick="claimDailyFlower(event)" title="每天送自己一朵小红花">❀ 小红花</button>
+            <button type="button" class="haven-pill-btn" onclick="openMascotLounge()">小窝 ›</button>
           </div>
         </div>
         <div class="daily-top-grid">
@@ -1700,7 +2011,7 @@
 
             <div id="entryNormalAccRow" class="form-row-3">
               <div>
-                <label class="field-label" id="entryDateLabel"><span id="entryDateLabelText">日期</span><button type="button" id="entryDateBackBadge" class="date-back-btn" onclick="resetEntryDatesToToday()" title="点一下切回今天">非今日 · 回今天</button></label>
+                <label class="field-label" id="entryDateLabel"><span id="entryDateLabelText">日期</span><button type="button" id="entryDateBackBadge" class="date-back-btn" onclick="resetEntryDatesToToday()" title="点一下切回今天">非今日 · 回今天</button><button type="button" id="entryDatePinBtn" class="date-pin-btn" onclick="toggleEntryDatePin()" title="钉住补记日期（未钉住时记完 1 笔自动回今天）" aria-label="钉住补记日期" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></button></label>
                 <input type="date" id="entryDate" class="field-input" onchange="syncEntryDates('entry')" />
               </div>
               <div>
@@ -1737,7 +2048,7 @@
               </div>
               <div class="form-row-2">
                 <div>
-                  <label class="field-label">日期<button type="button" id="moveDateBackBadge" class="date-back-btn" onclick="resetEntryDatesToToday()" title="点一下切回今天">非今日 · 回今天</button></label>
+                  <label class="field-label">日期<button type="button" id="moveDateBackBadge" class="date-back-btn" onclick="resetEntryDatesToToday()" title="点一下切回今天">非今日 · 回今天</button><button type="button" id="moveDatePinBtn" class="date-pin-btn" onclick="toggleEntryDatePin()" title="钉住补记日期（未钉住时记完 1 笔自动回今天）" aria-label="钉住补记日期" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></button></label>
                   <input type="date" id="moveDate" class="field-input" onchange="syncEntryDates('move')" />
                 </div>
                 <div>
@@ -1759,9 +2070,10 @@
                 <span class="cal-title" id="calTitle">2026年11月</span>
                 <button style="padding:4px 9px;" onclick="shiftCalMonth(1)">›</button>
               </div>
-              <div style="display:flex; gap:6px; align-items:center;">
-                <button style="font-size:11.5px; padding:4px 9px;" onclick="jumpCalToday()">回今天</button>
-                <button style="font-size:11.5px; padding:4px 9px;" onclick="clearCalDaySelection()">看整月</button>
+              <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap; justify-content:flex-end;">
+                <button type="button" style="font-size:11.5px; padding:4px 8px; color:var(--primary);" onclick="openMilestoneModal()" title="贴上发薪日、生日或休假小盼头">✦ 盼头</button>
+                <button type="button" style="font-size:11.5px; padding:4px 9px;" onclick="jumpCalToday()">回今天</button>
+                <button type="button" style="font-size:11.5px; padding:4px 9px;" onclick="clearCalDaySelection()">看整月</button>
               </div>
             </div>
             <div class="cal-weekdays"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
@@ -1770,8 +2082,9 @@
               <span style="display:inline-flex; align-items:center; gap:7px; flex-wrap:wrap;">
                 <span id="calSelectedHint">当前显示：2026年11月 全部明细</span>
                 <span id="calZeroCountBadge" class="cal-zero-pill" style="display:none;"></span>
+                <button type="button" id="calMilestonePill" class="cal-mile-pill" onclick="openMilestoneModal()"></button>
               </span>
-              <span style="display:inline-flex; align-items:center; gap:4px;">图例<button type="button" class="info-tip-btn" data-tip="格子暖色深浅表示当日花费高低；日期旁绿点表示当日有入账；开始记账后的过去 0 支出日期自动盖鼠尾草绿星印章。" aria-label="说明"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><line x1="12" y1="16" x2="12" y2="11.5"/><circle cx="12" cy="8.2" r="0.6" fill="currentColor" stroke="none"/></svg></button></span>
+              <span style="display:inline-flex; align-items:center; gap:4px;">图例<button type="button" class="info-tip-btn" data-tip="格子暖色深浅表示花费高低；左上彩点是盼头贴纸；右上绿星是零消费自律章；左下暖棕点表示有碎碎念；右下小花✿是今日小红花。" aria-label="说明"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><line x1="12" y1="16" x2="12" y2="11.5"/><circle cx="12" cy="8.2" r="0.6" fill="currentColor" stroke="none"/></svg></button></span>
             </div>
 
             <!-- Daily Paper Receipt Card (balances dual-column height) -->
@@ -1788,6 +2101,17 @@
                 </span>
               </div>
               <div class="receipt-list" id="receiptDayList"></div>
+              <div class="receipt-footer-zone">
+                <div class="receipt-foot-row">
+                  <span class="receipt-footnote" id="receiptFootnote">✦ 平静的一页时光</span>
+                  <button type="button" id="receiptCandyBtn" class="receipt-candy-btn" onclick="drawCandyMemory()" title="从过往账本随机拾一颗开心碎片">✦ 拾颗开心糖</button>
+                </div>
+                <div class="receipt-note-wrap">
+                  <span class="receipt-note-ico" aria-hidden="true">✎</span>
+                  <input type="text" id="receiptDailyNoteInput" class="receipt-note-input" maxlength="100" enterkeyhint="done" placeholder="记一句今天的小事…" onblur="commitReceiptDailyNote()" onkeydown="if(!event.isComposing && event.keyCode!==229 && event.key==='Enter'){ event.preventDefault(); this.blur(); }" />
+                </div>
+                <div id="candyMemoryStrip" class="candy-memory-strip" aria-live="polite"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -2159,7 +2483,7 @@
             <div style="min-width:0;">
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                 <h3 style="font-size:17px; font-weight:700;">猪猪拾光账本</h3>
-                <span class="badge" style="background:var(--primary-soft); color:var(--primary);">v3.8.4 iPadOS</span>
+                <span class="badge" style="background:var(--primary-soft); color:var(--primary);">v3.8.8 iPadOS</span>
                 <button type="button" class="act-link" style="font-size:11px; padding:2px 7px; border-radius:999px; border:1px solid var(--border);" onclick="forceRefreshApp()" title="清除页面缓存并重新加载最新版本">↻ 刷新版本</button>
               </div>
               <div style="font-size:12.5px; color:var(--text-muted); margin-top:3px;" id="settingsOverviewSub">累计记账 0 笔 · 账面净资产 ¥0.00</div>
@@ -2171,10 +2495,10 @@
               <svg class="ico-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="m12 7 1 2.4 2.4 1-2.4 1L12 14l-1-2.6-2.4-1 2.4-1Z"/></svg>
               拾光手账卡
             </button>
-            <div class="settings-avatars" onclick="cycleCompanionOnTouch()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cycleCompanionOnTouch();}" title="点一下换头像和贴士">
+            <div class="settings-avatars" onclick="openMascotLounge()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMascotLounge();}" title="进入拾光小窝互动与换头像">
               <img id="setHerImg" src="" alt="她" />
               <img id="setHisImg" src="" alt="他" />
-              <span style="font-size:12px; color:var(--text-muted); margin-left:7px; font-weight:500;">点我换头像</span>
+              <span style="font-size:12px; color:var(--text-muted); margin-left:7px; font-weight:500;">拾光小窝 ✿</span>
             </div>
           </div>
         </div>
@@ -2308,6 +2632,13 @@
                     
                   </div>
                   <span class="ios-chev">保存 ›</span>
+                </button>
+                <button type="button" class="ios-row-btn" id="setRestoreRollbackRow" style="display:none;" onclick="restoreRollbackBackup()">
+                  <div>
+                    <div class="ios-row-title" style="color:var(--caramel);">恢复覆盖前本机备份</div>
+                    <div class="ios-row-sub">上次导入或云同步覆盖前自动留存的安全快照</div>
+                  </div>
+                  <span class="ios-chev" style="color:var(--caramel);">恢复 ›</span>
                 </button>
                 <button type="button" class="ios-row-btn" onclick="resetDefault()">
                   <div>
@@ -2737,6 +3068,139 @@
 </div>
 
 
+<!-- ==================== CALENDAR MILESTONES (盼头小贴纸) MODAL ==================== -->
+<div class="modal-backdrop" id="milestoneModal" onclick="if(event.target===this) closeMilestoneModal()">
+  <div class="modal-box" role="dialog" aria-modal="true" style="max-width:440px;">
+    <div class="modal-head">
+      <h3>✦ 日历盼头小贴纸</h3>
+      <button type="button" class="del-btn" style="font-size:15px;" onclick="closeMilestoneModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px; line-height:1.5;">
+        给特别的日子贴一枚小彩点（最多 5 个，保持日历清爽），临近时日历底栏会轻声为你倒数。
+      </div>
+      <div id="milestoneListBody" class="mile-list"></div>
+      <div id="milestoneAddFormWrap" style="padding-top:10px; border-top:1px dashed var(--border);">
+        <div class="mile-form-grid">
+          <div>
+            <label class="field-label">盼头名称</label>
+            <input type="text" id="newMileName" class="field-input" maxlength="16" placeholder="如：发薪日 / 演唱会 / 休假" onkeydown="if(!event.isComposing && event.keyCode!==229 && event.key==='Enter') addMilestone()" />
+          </div>
+          <div>
+            <label class="field-label">类型</label>
+            <select id="newMileKind" class="field-select" onchange="toggleMilestoneKindInput()">
+              <option value="monthly">每月循环（如发薪日）</option>
+              <option value="once">单次期待（指定日期）</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex; align-items:flex-end; gap:8px;">
+          <div style="flex:1;">
+            <label class="field-label" id="newMileWhenLabel">每月几号 (1–31)</label>
+            <input type="number" inputmode="numeric" id="newMileDay" class="field-input" min="1" max="31" value="15" placeholder="1–31" onkeydown="if(!event.isComposing && event.keyCode!==229 && event.key==='Enter') addMilestone()" />
+            <input type="date" id="newMileDate" class="field-input" style="display:none;" />
+          </div>
+          <button type="button" class="wish-color-pick" id="newMileColorBtn" onclick="cycleNewMileColor()" title="轻点切换贴纸颜色" style="background:#c28287; margin-bottom:4px;" aria-label="切换贴纸颜色"></button>
+          <button type="button" class="btn-primary" style="height:44px; flex-shrink:0;" onclick="addMilestone()">+ 贴上盼头</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== WISH FULFILL SETTLEMENT & RELAY MODAL ==================== -->
+<div class="modal-backdrop" id="wishFulfillModal" onclick="if(event.target===this) closeWishFulfillModal()">
+  <div class="modal-box" role="dialog" aria-modal="true" style="max-width:430px;">
+    <div class="modal-head">
+      <h3>✦ 心愿圆梦结算</h3>
+      <button type="button" class="del-btn" style="font-size:15px;" onclick="closeWishFulfillModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="fulfillWishId" />
+      <div id="fulfillWishHeader" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; border-radius:11px; background:var(--surface-2); border:1px solid var(--border); margin-bottom:12px;"></div>
+      <div style="margin-bottom:10px;">
+        <label class="field-label">实际花费 (¥，支持算式，如 820 或 680+140)</label>
+        <input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="fulfillActualInput" class="field-input" placeholder="输入实际花了多少钱" oninput="updateFulfillDiffPreview()" onkeydown="if(!event.isComposing && event.keyCode!==229 && event.key==='Enter') confirmFulfillWishJar()" />
+      </div>
+      <div id="fulfillDiffBox" class="fulfill-diff-box" style="display:none;">
+        <div id="fulfillDiffText"></div>
+        <div id="fulfillRelayRow" class="fulfill-relay-row" style="display:none;">
+          <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-weight:600; color:var(--sage);">
+            <input type="checkbox" id="fulfillRelayCheck" checked />
+            <span>顺手接力拨进</span>
+          </label>
+          <select id="fulfillRelayTargetSel" class="field-select" style="width:auto; flex:1; min-width:120px; height:32px; min-height:32px; padding:0 26px 0 9px; font-size:12px;"></select>
+        </div>
+      </div>
+      <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:14px;">心愿罐为独立梦想空间，盖章圆梦仅归档至纪念墙，不改动首页流水与真实账户余额。</div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" onclick="closeWishFulfillModal()">取消</button>
+        <button type="button" class="btn-primary" style="background:var(--sage); border-color:var(--sage);" onclick="confirmFulfillWishJar()">✦ 确认圆梦盖章</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== WISH FULFILL CELEBRATION RITUAL MODAL ==================== -->
+<div class="modal-backdrop" id="wishCelebrateModal" onclick="if(event.target===this) closeWishCelebrateModal()">
+  <div class="modal-box cel-modal-box" role="dialog" aria-modal="true">
+    <div class="cel-confetti-layer" id="celConfettiLayer" aria-hidden="true"></div>
+    <div class="cel-body">
+      <div class="cel-stamp-seal" id="celStampSeal"><b>✦ 已圆梦</b><small id="celStampDate">--</small></div>
+      <div class="cel-wish-title" id="celWishTitle">心愿达成！</div>
+      <div style="font-size:12.5px; color:var(--text-muted);" id="celWishSub">愿你把每一次期待，都过成热气腾腾的好日子</div>
+      <div class="cel-badges" id="celWishBadges"></div>
+      <div class="cel-quote-card">
+        <img id="celMascotImg" src="" alt="祝福伙伴" />
+        <div id="celMascotQuote">小老虎为你鼓掌！</div>
+      </div>
+      <button type="button" class="btn-primary" style="width:100%; justify-content:center; padding:10px; background:var(--sage); border-color:var(--sage); font-size:13.5px;" onclick="closeWishCelebrateModal(true)">收进圆梦纪念墙 ✦</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MASCOT INTERACTIVE LOUNGE MODAL (拾光小窝) ==================== -->
+<div class="modal-backdrop" id="mascotLoungeModal" onclick="if(event.target===this) closeMascotLounge()">
+  <div class="modal-box" role="dialog" aria-modal="true" style="max-width:430px;">
+    <div class="modal-head">
+      <h3 id="loungeTitle">✿ 猪猪拾光小窝</h3>
+      <button type="button" class="del-btn" style="font-size:15px;" onclick="closeMascotLounge()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="lounge-stage">
+        <div class="lounge-avatars">
+          <div class="lounge-pol" id="loungeHerPol" onclick="interactMascot('pat', event)" title="点一下摸摸头">
+            <img id="loungeHerImg" src="" alt="她" />
+            <span>我</span>
+          </div>
+          <div class="lounge-pol" id="loungeHisPol" onclick="interactMascot('pat', event)" title="点一下摸摸头">
+            <img id="loungeHisImg" src="" alt="陪伴伙伴" />
+            <span id="loungeHisName">小老虎</span>
+          </div>
+        </div>
+        <div class="lounge-speech" id="loungeSpeechText">推开门就闻到暖暖的奶茶香啦～</div>
+      </div>
+
+      <div class="lounge-actions">
+        <button type="button" class="lounge-act-btn" onclick="interactMascot('pat', event)">✿ 摸摸头</button>
+        <button type="button" class="lounge-act-btn" onclick="interactMascot('tea', event)">🧋 递杯奶茶</button>
+        <button type="button" class="lounge-act-btn" id="loungeFlowerBtn" onclick="claimDailyFlower(event)">❀ 领今日小红花</button>
+        <button type="button" class="lounge-act-btn" onclick="interactMascot('candy', event)">✦ 拾颗开心糖</button>
+      </div>
+
+      <div class="lounge-flower-bar">
+        <span id="loungeFlowerSummary">本月已攒 0 朵小红花</span>
+        <span id="loungeStreakText" style="color:var(--sage); font-weight:600;"></span>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <button type="button" style="font-size:12px;" onclick="switchMascotPairInLounge()">↻ 换一组头像造型</button>
+        <button type="button" class="btn-primary" onclick="closeMascotLounge()">好哒</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== WISH JAR ALLOCATE MODAL ==================== -->
 <div class="modal-backdrop" id="wishMoveModal" onclick="if(event.target===this) closeWishMoveModal()">
   <div class="modal-box" role="dialog" aria-modal="true" style="max-width:420px;">
@@ -2860,6 +3324,13 @@
 </div>
 
 <div class="info-popover" id="infoPopover" role="tooltip"></div>
+<div class="mascot-bubble" id="mascotBubble" onclick="onMascotBubbleClick()" role="status" aria-live="polite">
+  <img id="mascotBubbleImg" src="" alt="陪伴伙伴" />
+  <div style="min-width:0;">
+    <div class="mascot-bubble-msg" id="mascotBubbleMsg"></div>
+    <div class="mascot-bubble-sub">点一下来小窝坐坐 ✿</div>
+  </div>
+</div>
 <div class="toast" id="toast">已保存</div>
 
 <script>
@@ -2976,6 +3447,7 @@ const DEFAULT_STATE = {
   nextCatId: 1,
   nextBillId: 1,
   nextWishId: 1,
+  nextMilestoneId: 1,
   monthlyBudget: 0,
   budgetDeductRefund: true,
   lastOutAccId: null,
@@ -2985,6 +3457,9 @@ const DEFAULT_STATE = {
   quickTags: DEFAULT_QUICK_TAGS,
   recurringBills: [],
   wishJars: [],
+  dailyNotes: {},
+  milestones: [],
+  flowerDays: [],
   accounts: [],
   records: []
 };
@@ -3019,6 +3494,7 @@ let ledgerMoodFilter = '';
 const LEDGER_PAGE_SIZE = 50;
 let ledgerRenderLimit = LEDGER_PAGE_SIZE;
 let selectedEntryMood = '';
+let entryDatePinned = false;
 let editRecMood = '';
 let statsMode = 'month';
 let stYear = _now.getFullYear(), stMonth = _now.getMonth() + 1, stQuarter = Math.ceil((_now.getMonth() + 1) / 3);
@@ -3114,13 +3590,51 @@ function mergeDefaults(raw) {
       const target = Math.max(0, fromCents(toCents(w.target)));
       const saved = Math.max(0, fromCents(toCents(w.saved)));
       const color = (typeof w.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(w.color)) ? w.color : MORANDI_COLORS[idx % MORANDI_COLORS.length];
-      return { id: wid, name: w.name.trim(), target, saved, color, note: String(w.note || '').trim(), createdAt: Number(w.createdAt) || Date.now(), fulfilled: !!w.fulfilled, fulfilledAt: typeof w.fulfilledAt === 'string' ? w.fulfilledAt : '' };
+      const rawAct = (w.actualSpent !== undefined && w.actualSpent !== null && w.actualSpent !== '' && isFinite(Number(w.actualSpent))) ? Math.max(0, fromCents(toCents(w.actualSpent))) : null;
+      const rawDiff = (w.savedDiff !== undefined && w.savedDiff !== null && isFinite(Number(w.savedDiff))) ? Math.max(0, fromCents(toCents(w.savedDiff))) : 0;
+      return { id: wid, name: w.name.trim(), target, saved, color, note: String(w.note || '').trim(), createdAt: Number(w.createdAt) || Date.now(), fulfilled: !!w.fulfilled, fulfilledAt: typeof w.fulfilledAt === 'string' ? w.fulfilledAt : '', actualSpent: rawAct, savedDiff: rawDiff };
     });
   const maxWishId = merged.wishJars.reduce((m, w) => Math.max(m, Number(w.id) || 0), 0);
   merged.nextAccId = Math.max(Number(safeRaw.nextAccId) || 1, maxAccId + 1);
   merged.nextRecId = Math.max(Number(safeRaw.nextRecId) || 1, maxRecId + 1);
   merged.nextBillId = Math.max(Number(safeRaw.nextBillId) || 1, maxBillId + 1);
   merged.nextWishId = Math.max(nextW, maxWishId + 1);
+
+  const cleanNotes = {};
+  if (safeRaw.dailyNotes && typeof safeRaw.dailyNotes === 'object' && !Array.isArray(safeRaw.dailyNotes)) {
+    Object.entries(safeRaw.dailyNotes).forEach(([k, v]) => {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(k) && typeof v === 'string') {
+        const t = v.trim().slice(0, 120);
+        if (t) cleanNotes[k] = t;
+      }
+    });
+  }
+  merged.dailyNotes = cleanNotes;
+
+  let nextM = Math.max(Number(safeRaw.nextMilestoneId) || 1, 1);
+  const seenMileIds = new Set();
+  const rawMiles = Array.isArray(safeRaw.milestones) ? safeRaw.milestones : [];
+  merged.milestones = rawMiles
+    .filter(m => m && typeof m === 'object' && typeof m.name === 'string' && m.name.trim())
+    .slice(0, 5)
+    .map((m, idx) => {
+      let mid = Number(m.id);
+      if (!Number.isFinite(mid) || mid <= 0 || seenMileIds.has(mid)) {
+        while (seenMileIds.has(nextM)) nextM++;
+        mid = nextM++;
+      }
+      seenMileIds.add(mid);
+      const kind = m.kind === 'once' ? 'once' : 'monthly';
+      const dayNum = Math.min(31, Math.max(1, Math.round(Number(m.day) || 1)));
+      const dateStr = (typeof m.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(m.date)) ? m.date : '';
+      const color = (typeof m.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(m.color)) ? m.color : MORANDI_COLORS[idx % MORANDI_COLORS.length];
+      return { id: mid, name: m.name.trim().slice(0, 16), kind, day: kind === 'monthly' ? dayNum : null, date: kind === 'once' ? dateStr : '', color };
+    })
+    .filter(m => m.kind === 'monthly' || !!m.date);
+  const maxMileId = merged.milestones.reduce((mx, m) => Math.max(mx, Number(m.id) || 0), 0);
+  merged.nextMilestoneId = Math.max(nextM, maxMileId + 1);
+  const rawFlowers = Array.isArray(safeRaw.flowerDays) ? safeRaw.flowerDays : [];
+  merged.flowerDays = [...new Set(rawFlowers.filter(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)))].sort();
   return merged;
 }
 
@@ -3175,7 +3689,10 @@ function makeUndoSnap(src = state) {
     accounts: src.accounts, records: src.records,
     expCats: src.expCats, incCats: src.incCats, quickTags: src.quickTags,
     recurringBills: src.recurringBills || [], nextBillId: src.nextBillId || 1,
-    wishJars: src.wishJars || [], nextWishId: src.nextWishId || 1
+    wishJars: src.wishJars || [], nextWishId: src.nextWishId || 1,
+    dailyNotes: src.dailyNotes || {},
+    milestones: src.milestones || [], nextMilestoneId: src.nextMilestoneId || 1,
+    flowerDays: src.flowerDays || []
   });
 }
 function pushUndo(snap = null) {
@@ -3260,7 +3777,8 @@ function commitAtomicChange(mutatorFn, successMsg, recordUndo = true, toastOpts 
   state = candidate;
   const stEl = document.getElementById('saveStatus');
   if (stEl) stEl.textContent = '已保存 ' + new Date().toLocaleTimeString('zh-CN', { hour12: false });
-  if (successMsg) showToast(successMsg, false, toastOpts);
+  const finalMsg = typeof successMsg === 'function' ? successMsg(candidate) : successMsg;
+  if (finalMsg) showToast(finalMsg, false, toastOpts);
   return true;
 }
 window.addEventListener('storage', e => {
@@ -3290,6 +3808,10 @@ function undoLastAction() {
   if (prev.nextBillId) candidate.nextBillId = Math.max(candidate.nextBillId || 1, prev.nextBillId);
   if (Array.isArray(prev.wishJars)) candidate.wishJars = prev.wishJars;
   if (prev.nextWishId) candidate.nextWishId = Math.max(candidate.nextWishId || 1, prev.nextWishId);
+  if (prev.dailyNotes && typeof prev.dailyNotes === 'object') candidate.dailyNotes = prev.dailyNotes;
+  if (Array.isArray(prev.milestones)) candidate.milestones = prev.milestones;
+  if (prev.nextMilestoneId) candidate.nextMilestoneId = Math.max(candidate.nextMilestoneId || 1, prev.nextMilestoneId);
+  if (Array.isArray(prev.flowerDays)) candidate.flowerDays = prev.flowerDays;
   candidate.rev = (candidate.rev || 1) + 1;
   candidate.savedAt = Date.now();
   if (!persistStateToDisk(candidate)) {
@@ -3387,15 +3909,39 @@ function getCatColor(catName) {
 function getAccById(id) { return state.accounts.find(a => a.id === id); }
 
 /* ==================== LIVE CLOCK ==================== */
-function updateLiveClock() {
-  const d = new Date();
-  const wDays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
-  document.getElementById('liveDateText').textContent = `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 ${wDays[d.getDay()]}`;
-  document.getElementById('liveTimeText').textContent = `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+let _lastClockDateStr = '';
+function updateTodaySpendBadge() {
   const td = todayStr();
   let tdOutC = 0;
-  state.records.forEach(r => { if (r.date === td && r.type === 'out') tdOutC += toCents(r.amount); });
-  document.getElementById('liveTodaySpend').textContent = fmtMoney(fromCents(tdOutC), tdOutC % 100 === 0 ? 0 : 2);
+  for (let i = 0; i < state.records.length; i++) {
+    const r = state.records[i];
+    if (r.date === td && r.type === 'out') tdOutC += toCents(r.amount);
+  }
+  const el = document.getElementById('liveTodaySpend');
+  if (el) el.textContent = fmtMoney(fromCents(tdOutC), tdOutC % 100 === 0 ? 0 : 2);
+}
+function updateLiveClockTime(force = false) {
+  if (!force && typeof document !== 'undefined' && document.hidden) return;
+  const d = new Date();
+  const wDays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+  const dtEl = document.getElementById('liveDateText');
+  const tmEl = document.getElementById('liveTimeText');
+  if (dtEl) dtEl.textContent = `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 ${wDays[d.getDay()]}`;
+  if (tmEl) tmEl.textContent = `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  applyDaypartGlow(d.getHours());
+  const td = todayStr();
+  if (_lastClockDateStr && _lastClockDateStr !== td) {
+    _lastClockDateStr = td;
+    updateTodaySpendBadge();
+    updateTodayNavBadges();
+    updateEntryDateBadge();
+  } else if (!_lastClockDateStr) {
+    _lastClockDateStr = td;
+  }
+}
+function updateLiveClock() {
+  updateLiveClockTime(true);
+  updateTodaySpendBadge();
 }
 
 /* ==================== NAVIGATION & COMPANION ==================== */
@@ -3416,6 +3962,10 @@ function switchView(name, btn, opts = {}) {
   }
   if (currentView && currentView !== name) {
     viewScrollPos[currentView] = window.scrollY || document.documentElement.scrollTop || 0;
+    if (currentView === 'daily' && entryDatePinned) {
+      entryDatePinned = false;
+      updateEntryDateBadge();
+    }
   }
   currentView = name;
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -3471,6 +4021,11 @@ function getZeroSpendStreak() {
   return streak;
 }
 
+function applyDaypartGlow(hour = new Date().getHours()) {
+  const isEvening = hour >= 20 || hour < 5;
+  document.body.classList.toggle('evening-glow', isEvening);
+}
+
 function computeCompanionMessage(eventCtx = null) {
   const hisI = (devicePrefs.hisAvIdx || 0) % AVATARS.his.length;
   const who = hisI === 0 ? '小老虎' : '小鸭子';
@@ -3483,6 +4038,12 @@ function computeCompanionMessage(eventCtx = null) {
       return `${who}开心摇尾巴：又有 ${fmtMoney(eventCtx.amount, 0)} 入账，小金库更厚实啦！`;
     }
     if (eventCtx.type === 'out') {
+      if (eventCtx.mood === 'impulse') {
+        return `${who}拍拍你的肩：偶尔冲动一次没关系呀，买都买了，就让它物尽其用、开心双倍吧～`;
+      }
+      if (eventCtx.mood === 'joy') {
+        return `${who}眼睛亮亮的：这笔超值开心已收进拾光糖果罐，以后翻起来一定很甜～`;
+      }
       const budget = Math.max(0, parseFloat(state.monthlyBudget) || 0);
       if (eventCtx.cat && (eventCtx.cat.includes('奶茶') || eventCtx.cat.includes('咖啡'))) {
         const ym = (eventCtx.date || todayStr()).slice(0, 7);
@@ -3495,10 +4056,17 @@ function computeCompanionMessage(eventCtx = null) {
       if (eventCtx.isRecurring) {
         return `${who}划掉待办：固定账单「${eventCtx.note || eventCtx.cat}」已稳妥入账！`;
       }
+      if (eventCtx.cat && (eventCtx.cat.includes('正餐') || eventCtx.cat.includes('外卖') || eventCtx.cat.includes('水果'))) {
+        return `${who}端来温水：好好吃饭最要紧啦，记好这一顿，吃饱饱才有力气呀 ✿`;
+      }
+      if (eventCtx.cat && (eventCtx.cat.includes('地铁') || eventCtx.cat.includes('打车'))) {
+        return `${who}递上小毛毯：奔波辛苦啦，一路平安，到家好好歇一歇～`;
+      }
+      return `${who}在账本上盖了朵小印章：这笔 ${fmtMoney(eventCtx.amount, 0)} 收好啦，认真生活的样子真好 ✦`;
     }
   }
 
-  // Passive data-aware insights
+  // Passive data-aware insights & homecoming time-of-day warmth
   const td = todayStr(), ym = td.slice(0, 7);
   const budget = Math.max(0, parseFloat(state.monthlyBudget) || 0);
   if (budget > 0) {
@@ -3517,11 +4085,25 @@ function computeCompanionMessage(eventCtx = null) {
     if (pct >= 85) return `${who}看了一眼账本：本月预算已用 ${Math.round(pct)}%，剩余 ${fmtMoney(budget - eff, 0)} 慢慢花～`;
   }
 
-  const hr = new Date().getHours();
+  const nowD = new Date();
+  const hr = nowD.getHours(), dow = nowD.getDay();
+  const tick = devicePrefs.quoteTick || 0;
   if (hr >= 23 || hr < 5) {
     return hisI === 0
       ? '小老虎打了个哈欠：这么晚还在认真拾光，记完早点睡哦～'
       : '小鸭子盖好小被子：夜深啦，今天也辛苦了，记完这笔就早点休息吧～';
+  }
+  if (dow === 5 && hr >= 18 && tick % 2 === 0) {
+    return `${who}摊开小垫子：周五晚啦！这周已经很棒了，周末安心去玩吧～`;
+  }
+  if (hr >= 20 && tick % 2 === 0) {
+    return `${who}点亮暖黄小台灯：辛苦一整天啦，把今天的小账收好，早点躺平休息吧～`;
+  }
+  if (hr >= 6 && hr < 9 && tick % 2 === 0) {
+    return `${who}端来热牛奶：早安呀，新的一天记得好好吃早饭～`;
+  }
+  if (hr >= 14 && hr < 17 && tick % 3 === 0) {
+    return `${who}伸了个懒腰：下午有点困的话，喝口水歇五分钟再继续吧～`;
   }
 
   const streak = getZeroSpendStreak();
@@ -3530,7 +4112,7 @@ function computeCompanionMessage(eventCtx = null) {
   }
 
   const pool = hisI === 0 ? TIGER_QUOTES : DUCK_QUOTES;
-  return pool[(devicePrefs.quoteTick || 0) % pool.length];
+  return pool[tick % pool.length];
 }
 
 function toggleWalletReorder() {
@@ -3569,8 +4151,15 @@ function applyAvatars() {
   const sh = document.getElementById('setHerImg'), ss = document.getElementById('setHisImg');
   if (sh) sh.src = AVATARS.her[herI];
   if (ss) ss.src = AVATARS.his[hisI];
+  const activeMsg = _companionEventMsg || computeCompanionMessage(null);
   const msgEl = document.getElementById('companionMsg');
-  if (msgEl) msgEl.textContent = _companionEventMsg || computeCompanionMessage(null);
+  if (msgEl) msgEl.textContent = activeMsg;
+  const stripAv = document.getElementById('havenStripAv');
+  if (stripAv) stripAv.src = AVATARS.his[hisI];
+  const stripTxt = document.getElementById('havenGreetText');
+  if (stripTxt) stripTxt.textContent = activeMsg;
+  syncDailyFlowerButtons();
+  syncCandyJarButtons();
 }
 
 /* ==================== VIEW 1: DAILY ENTRY & AMORTIZATION ==================== */
@@ -3871,6 +4460,7 @@ function quickSubmitTag(id) {
     _companionEventMsg = computeCompanionMessage({ type: 'out', cat: t.cat, amount: t.amount, date });
     const [yy, mm] = date.split('-').map(Number);
     calYear = yy; calMonth = mm;
+    if (date !== todayStr() && !entryDatePinned) resetEntryDatesToToday(true);
     renderAll();
   }
 }
@@ -3963,7 +4553,7 @@ function submitEntry() {
         const groupId = 'am_' + Date.now().toString(36);
         const slices = buildSampleAmortized(startId, groupId, date, selectedEntryCat, accId, fromCents(totalC), months, note, selectedEntryMood);
         cand.records.push(...slices);
-        newRecMeta = { id: startId, type: 'out', cat: selectedEntryCat, amount: fromCents(totalC), date };
+        newRecMeta = { id: startId, type: 'out', cat: selectedEntryCat, amount: fromCents(totalC), date, mood: selectedEntryMood };
       }, `已生成 ${months} 期均摊消费（账户已扣全款 ${fmtMoney(fromCents(totalC))}）`, true, { allowUndo: true });
       if (ok) { document.getElementById('entryNote').value = ''; jumpDate = date; }
     } else {
@@ -3985,7 +4575,7 @@ function submitEntry() {
         const recId = cand.nextRecId++;
         cand.records.push({ id: recId, date, type: entryType, cat: selectedEntryCat, accId, amount: fromCents(amtC), note, mood: entryType === 'out' ? selectedEntryMood : '' });
         const incMeta = entryType === 'inc' ? cand.incCats.find(x => x.name === selectedEntryCat) : null;
-        newRecMeta = { id: recId, type: entryType, cat: selectedEntryCat, amount: fromCents(amtC), date, isRefund: !!(incMeta && incMeta.isRefund) };
+        newRecMeta = { id: recId, type: entryType, cat: selectedEntryCat, amount: fromCents(amtC), date, mood: entryType === 'out' ? selectedEntryMood : '', isRefund: !!(incMeta && incMeta.isRefund) };
       }, '已记入账本', true, { allowUndo: true });
       if (ok) { document.getElementById('entryNote').value = ''; jumpDate = date; }
     }
@@ -3998,14 +4588,22 @@ function submitEntry() {
       if (newRecMeta) {
         _lastFlashRec = { id: newRecMeta.id, type: newRecMeta.type };
         _companionEventMsg = computeCompanionMessage(newRecMeta);
+        showMascotBubble(_companionEventMsg);
+        if (newRecMeta.mood === 'joy' || newRecMeta.type === 'inc') {
+          const btnEl = document.getElementById('submitEntryBtn');
+          if (btnEl) spawnMorandiFlowers(btnEl, 5);
+        }
         if (newRecMeta.isRefund && newRecMeta.amount > 0) {
-          _pendingRefundNudge = { amount: newRecMeta.amount, at: Date.now() };
+          _pendingRefundNudge = { id: newRecMeta.id, amount: newRecMeta.amount, at: Date.now() };
         }
       }
       if (jumpDate) {
         const [yy, mm] = jumpDate.split('-').map(Number);
         calYear = yy; calMonth = mm;
         if (ledgerScope === 'day' && selectedCalDate !== jumpDate) { selectedCalDate = null; ledgerScope = 'month'; }
+        if (jumpDate !== todayStr() && !entryDatePinned) {
+          resetEntryDatesToToday(true);
+        }
       }
       updateAmortPreview();
       renderAll();
@@ -4295,6 +4893,11 @@ function shiftCalMonth(delta) {
   if (ledgerScope === 'day') ledgerScope = 'month';
   renderCalendar(); renderLedgerList();
 }
+function toggleEntryDatePin() {
+  entryDatePinned = !entryDatePinned;
+  updateEntryDateBadge();
+  showToast(entryDatePinned ? '已钉住补记日期，连记多笔不回弹' : '已松开图钉，记完本笔自动回今天');
+}
 function syncEntryDates(source = 'entry') {
   const eEl = document.getElementById('entryDate');
   const mEl = document.getElementById('moveDate');
@@ -4302,12 +4905,15 @@ function syncEntryDates(source = 'entry') {
     if (source === 'move' && mEl.value) eEl.value = mEl.value;
     else if (source === 'entry' && eEl.value) mEl.value = eEl.value;
   }
+  const activeVal = (source === 'move' ? mEl?.value : eEl?.value) || '';
+  if (!activeVal || activeVal === todayStr()) entryDatePinned = false;
   updateEntryDateBadge();
   updateAmortPreview();
   renderWarmConvertHint();
 }
-function resetEntryDatesToToday() {
+function resetEntryDatesToToday(silent = false) {
   const td = todayStr();
+  entryDatePinned = false;
   const eEl = document.getElementById('entryDate');
   const mEl = document.getElementById('moveDate');
   if (eEl) eEl.value = td;
@@ -4315,7 +4921,7 @@ function resetEntryDatesToToday() {
   updateEntryDateBadge();
   updateAmortPreview();
   renderWarmConvertHint();
-  showToast('记账日期已切回今天');
+  if (!silent) showToast('记账日期已切回今天');
 }
 function updateEntryDateBadge() {
   const td = todayStr();
@@ -4323,10 +4929,23 @@ function updateEntryDateBadge() {
   const mEl = document.getElementById('moveDate');
   const eBadge = document.getElementById('entryDateBackBadge');
   const mBadge = document.getElementById('moveDateBackBadge');
+  const ePin = document.getElementById('entryDatePinBtn');
+  const mPin = document.getElementById('moveDatePinBtn');
   const eDiff = !!(eEl && eEl.value && eEl.value !== td);
   const mDiff = !!(mEl && mEl.value && mEl.value !== td);
+  if (!eDiff && !mDiff) entryDatePinned = false;
   if (eBadge) eBadge.classList.toggle('show', eDiff);
   if (mBadge) mBadge.classList.toggle('show', mDiff);
+  [
+    [ePin, eDiff],
+    [mPin, mDiff]
+  ].forEach(([btn, show]) => {
+    if (!btn) return;
+    btn.classList.toggle('show', show);
+    btn.classList.toggle('pinned', show && entryDatePinned);
+    btn.setAttribute('aria-pressed', show && entryDatePinned ? 'true' : 'false');
+    btn.title = entryDatePinned ? '已钉住补记日期（点击松开）' : '钉住补记日期（未钉住时记完 1 笔自动回今天）';
+  });
 }
 function applySelectedDayToEntry() {
   if (!selectedCalDate) return;
@@ -4410,12 +5029,24 @@ function renderCalendar() {
     const isZeroDay = hasMonthActivity && outC === 0 && ds < today && earliestRecDate && ds >= earliestRecDate;
     if (isZeroDay) zeroDaysCount++;
     const stampHtml = isZeroDay ? `<span class="cal-zero-stamp" title="零消费自律印章">${ZERO_STAMP_SVG}</span>` : '';
+    const dayNote = state.dailyNotes && state.dailyNotes[ds];
+    const noteDotHtml = dayNote ? `<span class="cal-note-dot" title="碎碎念：${escapeHtml(dayNote)}"></span>` : '';
+    const dayMiles = getMilestonesOnDate(ds, daysInMonth, d);
+    const mileDotHtml = dayMiles.length
+      ? `<span class="cal-mile-dot" style="background:${dayMiles[0].color};" title="盼头：${escapeHtml(dayMiles.map(x => x.name).join(' / '))}"></span>`
+      : '';
+
+    const hasFlower = Array.isArray(state.flowerDays) && state.flowerDays.includes(ds);
+    const flowerMarkHtml = hasFlower ? `<span class="cal-flower-mark" title="这天领了一朵小红花 ✿">✿</span>` : '';
 
     html += `
       <div class="cal-cell ${heatCls} ${isSel ? 'selected' : ''} ${isToday ? 'today' : ''}" onclick="selectCalDay('${ds}')">
+        ${mileDotHtml}
         ${stampHtml}
         <span class="cal-day">${d}${incC > 0 ? '<i class="cal-inc-dot"></i>' : ''}</span>
         <span class="cal-amt sensitive">${outC > 0 ? '-' + (outC < 1000 ? fromCents(outC).toFixed(outC % 10 === 0 ? 1 : 2) : Math.round(outC / 100)) : ''}</span>
+        ${noteDotHtml}
+        ${flowerMarkHtml}
       </div>
     `;
   }
@@ -4438,6 +5069,7 @@ function renderCalendar() {
   const bdBtn = document.getElementById('calBackdateBtn');
   if (bdBtn) bdBtn.style.display = (selectedCalDate && selectedCalDate !== today) ? 'inline-flex' : 'none';
 
+  renderCalendarMilestonePill();
   renderDailyReceipt();
 }
 
@@ -4482,6 +5114,7 @@ function renderDailyReceipt() {
     } else {
       listEl.innerHTML = `<div style="text-align:center; padding:14px 6px; font-size:11.5px; color:var(--text-muted);">今天还没有记账，喝杯水慢慢记录吧～</div>`;
     }
+    renderReceiptFooterMeta(targetDate, dayRecs, earliest);
     return;
   }
   listEl.innerHTML = dayRecs.map(r => {
@@ -4503,6 +5136,7 @@ function renderDailyReceipt() {
       </span>
     </div>`;
   }).join('');
+  renderReceiptFooterMeta(targetDate, dayRecs, getEarliestRecordDate());
 }
 
 /* ==================== CONTEXTUAL CAPSULES & GLOBAL LEDGER SEARCH ==================== */
@@ -5340,6 +5974,7 @@ function renderTrendBar(recs, totalCatsInPeriod) {
 
   const targetOutRecs = isFiltered ? recs.filter(r => r.type === 'out' && selectedDrillCats.has(r.cat)) : recs.filter(r => r.type === 'out');
   const targetIncRecs = recs.filter(r => r.type === 'inc' && !isRefundRecord(r));
+  const targetRefRecs = recs.filter(r => r.type === 'inc' && isRefundRecord(r));
   const scopeTag = isFiltered
     ? `「${[...selectedDrillCats].slice(0, 3).join(' + ')}${selectedDrillCats.size > 3 ? '等' : ''}」`
     : (useCashflow ? '收支与结余' : '全部支出');
@@ -5356,24 +5991,32 @@ function renderTrendBar(recs, totalCatsInPeriod) {
     b.incC = (b.incC || 0) + toCents(r.amount);
     b.incCount = (b.incCount || 0) + 1;
   };
+  const addRefToBucket = (b, r) => {
+    b.refC = (b.refC || 0) + toCents(r.amount);
+  };
+  const getNetOutC = b => Math.max(0, (b.valC || 0) - (b.refC || 0));
+  const getNetSaveC = b => (b.incC || 0) + (b.refC || 0) - (b.valC || 0);
 
   let buckets = [];
   if (statsMode === 'year') {
     document.getElementById('trendTitle').textContent = `${stYear}年 1–12月 ${scopeTag}趋势`;
-    buckets = Array.from({ length: 12 }, (_, i) => ({ label: `${i+1}月`, valC: 0, incC: 0, count: 0, incCount: 0, cats: {} }));
+    buckets = Array.from({ length: 12 }, (_, i) => ({ label: `${i+1}月`, valC: 0, incC: 0, refC: 0, count: 0, incCount: 0, cats: {} }));
     targetOutRecs.forEach(r => { const m = Number(r.date.slice(5, 7)) - 1; if (m >= 0 && m < 12) addOutToBucket(buckets[m], r); });
-    if (useCashflow) targetIncRecs.forEach(r => { const m = Number(r.date.slice(5, 7)) - 1; if (m >= 0 && m < 12) addIncToBucket(buckets[m], r); });
+    if (useCashflow) {
+      targetIncRecs.forEach(r => { const m = Number(r.date.slice(5, 7)) - 1; if (m >= 0 && m < 12) addIncToBucket(buckets[m], r); });
+      targetRefRecs.forEach(r => { const m = Number(r.date.slice(5, 7)) - 1; if (m >= 0 && m < 12) addRefToBucket(buckets[m], r); });
+    }
   } else if (statsMode === 'quarter') {
     const mStart = (stQuarter - 1) * 3 + 1;
     document.getElementById('trendTitle').textContent = `${stYear}年 Q${stQuarter} ${scopeTag}对比`;
-    buckets = [0, 1, 2].map(i => ({ m: mStart + i, label: `${mStart + i}月`, valC: 0, incC: 0, count: 0, incCount: 0, cats: {} }));
+    buckets = [0, 1, 2].map(i => ({ m: mStart + i, label: `${mStart + i}月`, valC: 0, incC: 0, refC: 0, count: 0, incCount: 0, cats: {} }));
     targetOutRecs.forEach(r => { const b = buckets.find(x => x.m === Number(r.date.slice(5, 7))); if (b) addOutToBucket(b, r); });
   } else if (statsMode === 'month') {
     document.getElementById('trendTitle').textContent = `${stYear}年${stMonth}月 每周${scopeTag}分布`;
     buckets = [
-      { label: '1-7日', min: 1, max: 7, valC: 0, incC: 0, count: 0, cats: {} }, { label: '8-14日', min: 8, max: 14, valC: 0, incC: 0, count: 0, cats: {} },
-      { label: '15-21日', min: 15, max: 21, valC: 0, incC: 0, count: 0, cats: {} }, { label: '22-28日', min: 22, max: 28, valC: 0, incC: 0, count: 0, cats: {} },
-      { label: '29-31日', min: 29, max: 31, valC: 0, incC: 0, count: 0, cats: {} }
+      { label: '1-7日', min: 1, max: 7, valC: 0, incC: 0, refC: 0, count: 0, cats: {} }, { label: '8-14日', min: 8, max: 14, valC: 0, incC: 0, refC: 0, count: 0, cats: {} },
+      { label: '15-21日', min: 15, max: 21, valC: 0, incC: 0, refC: 0, count: 0, cats: {} }, { label: '22-28日', min: 22, max: 28, valC: 0, incC: 0, refC: 0, count: 0, cats: {} },
+      { label: '29-31日', min: 29, max: 31, valC: 0, incC: 0, refC: 0, count: 0, cats: {} }
     ];
     targetOutRecs.forEach(r => { const d = Number(r.date.slice(8, 10)); const b = buckets.find(x => d >= x.min && d <= x.max); if (b) addOutToBucket(b, r); });
   } else if (trendAllRange === '6m' || trendAllRange === '12m') {
@@ -5385,41 +6028,50 @@ function renderTrendBar(recs, totalCatsInPeriod) {
       const dt = new Date(nowD.getFullYear(), nowD.getMonth() - i, 1);
       const ym = `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}`;
       const lbl = (i === nMonths - 1 || dt.getMonth() === 0) ? `${String(dt.getFullYear()).slice(2)}/${dt.getMonth() + 1}月` : `${dt.getMonth() + 1}月`;
-      const b = { ym, label: lbl, valC: 0, incC: 0, count: 0, incCount: 0, cats: {} };
+      const b = { ym, label: lbl, valC: 0, incC: 0, refC: 0, count: 0, incCount: 0, cats: {} };
       buckets.push(b);
       ymMap[ym] = b;
     }
     targetOutRecs.forEach(r => { const b = ymMap[r.date.slice(0, 7)]; if (b) addOutToBucket(b, r); });
-    if (useCashflow) targetIncRecs.forEach(r => { const b = ymMap[r.date.slice(0, 7)]; if (b) addIncToBucket(b, r); });
+    if (useCashflow) {
+      targetIncRecs.forEach(r => { const b = ymMap[r.date.slice(0, 7)]; if (b) addIncToBucket(b, r); });
+      targetRefRecs.forEach(r => { const b = ymMap[r.date.slice(0, 7)]; if (b) addRefToBucket(b, r); });
+    }
   } else {
     document.getElementById('trendTitle').textContent = `历史各季度 ${scopeTag}对比`;
     const qMap = {};
     const getQ = ds => `${ds.slice(0, 4)} Q${Math.ceil(Number(ds.slice(5, 7)) / 3)}`;
     targetOutRecs.forEach(r => {
       const k = getQ(r.date);
-      if (!qMap[k]) qMap[k] = { label: k, valC: 0, incC: 0, count: 0, incCount: 0, cats: {} };
+      if (!qMap[k]) qMap[k] = { label: k, valC: 0, incC: 0, refC: 0, count: 0, incCount: 0, cats: {} };
       addOutToBucket(qMap[k], r);
     });
     if (useCashflow) {
       targetIncRecs.forEach(r => {
         const k = getQ(r.date);
-        if (!qMap[k]) qMap[k] = { label: k, valC: 0, incC: 0, count: 0, incCount: 0, cats: {} };
+        if (!qMap[k]) qMap[k] = { label: k, valC: 0, incC: 0, refC: 0, count: 0, incCount: 0, cats: {} };
         addIncToBucket(qMap[k], r);
+      });
+      targetRefRecs.forEach(r => {
+        const k = getQ(r.date);
+        if (!qMap[k]) qMap[k] = { label: k, valC: 0, incC: 0, refC: 0, count: 0, incCount: 0, cats: {} };
+        addRefToBucket(qMap[k], r);
       });
     }
     buckets = Object.keys(qMap).sort().map(k => qMap[k]);
   }
 
-  if (!buckets.length) buckets = [{ label: '暂无', valC: 0, incC: 0, count: 0, incCount: 0, cats: {} }];
+  if (!buckets.length) buckets = [{ label: '暂无', valC: 0, incC: 0, refC: 0, count: 0, incCount: 0, cats: {} }];
 
   const tip = document.getElementById('trendTooltip');
   const wrapEl = document.getElementById('trendChartWrap');
   if (tip) tip.classList.remove('show');
   const formatTipHtml = b => {
     if (useCashflow) {
-      const inc = fromCents(b.incC || 0), out = fromCents(b.valC || 0), net = fromCents((b.incC || 0) - (b.valC || 0));
-      const rate = (b.incC || 0) > 0 ? ` (${Math.round(((b.incC - b.valC) / b.incC) * 100)}%)` : '';
-      return `<strong>${escapeHtml(b.label)}</strong><br/>收入 <span class="sensitive" style="color:var(--sage);">${fmtMoney(inc, 0)}</span> · 支出 <span class="sensitive" style="color:var(--danger);">${fmtMoney(out, 0)}</span><br/>结余 <strong class="sensitive">${fmtMoney(net, 0)}</strong>${rate}`;
+      const inc = fromCents(b.incC || 0), netOutC = getNetOutC(b), out = fromCents(netOutC), netC = getNetSaveC(b), net = fromCents(netC);
+      const rate = (b.incC || 0) > 0 ? ` (${Math.round((netC / b.incC) * 100)}%)` : '';
+      const refNote = (b.refC || 0) > 0 ? ` · 含退款抵扣 ${fmtMoney(fromCents(b.refC), 0)}` : '';
+      return `<strong>${escapeHtml(b.label)}</strong><br/>收入 <span class="sensitive" style="color:var(--sage);">${fmtMoney(inc, 0)}</span> · 净支出 <span class="sensitive" style="color:var(--danger);">${fmtMoney(out, 0)}</span><br/>结余 <strong class="sensitive">${fmtMoney(net, 0)}</strong>${rate}${refNote}`;
     }
     const v = fromCents(b.valC);
     const topEntry = Object.entries(b.cats || {}).sort((a, z) => z[1] - a[1])[0];
@@ -5437,9 +6089,9 @@ function renderTrendBar(recs, totalCatsInPeriod) {
   };
 
   if (useCashflow) {
-    const rawMax = Math.max(...buckets.map(b => Math.max(fromCents(b.incC || 0), fromCents(b.valC || 0))), 0);
+    const rawMax = Math.max(...buckets.map(b => Math.max(fromCents(b.incC || 0), fromCents(getNetOutC(b)), fromCents(getNetSaveC(b)))), 0);
     const maxV = (rawMax > 0 ? rawMax : 100) * 1.18;
-    const minNet = Math.min(0, ...buckets.map(b => fromCents((b.incC || 0) - (b.valC || 0))));
+    const minNet = Math.min(0, ...buckets.map(b => fromCents(getNetSaveC(b))));
     const minV = minNet < 0 ? minNet * 1.15 : 0;
     const spanV = Math.max(1, maxV - minV);
     const yOf = val => pad.top + ((maxV - val) / spanV) * plotH;
@@ -5486,8 +6138,8 @@ function renderTrendBar(recs, totalCatsInPeriod) {
 
     buckets.forEach((b, i) => {
       const inc = Math.max(0, fromCents(b.incC || 0));
-      const out = Math.max(0, fromCents(b.valC || 0));
-      const net = fromCents((b.incC || 0) - (b.valC || 0));
+      const out = Math.max(0, fromCents(getNetOutC(b)));
+      const net = fromCents(getNetSaveC(b));
       const cx = pad.left + i * slot + slot / 2;
       const xInc = cx - barW - gap / 2;
       const xOut = cx + gap / 2;
@@ -5808,7 +6460,7 @@ function saveRenameCategory() {
       }
     }
     if (kind === 'exp') target.monthlyLimit = nextLim;
-  }, nameChanged ? `已更新「${newName}」（同步 ${updated} 笔记录）` : (nextLim > 0 ? `已设「${newName}」月度软上限 ¥${nextLim}` : `已更新「${newName}」设置`));
+  }, () => (nameChanged ? `已更新「${newName}」（同步 ${updated} 笔记录）` : (nextLim > 0 ? `已设「${newName}」月度软上限 ¥${nextLim}` : `已更新「${newName}」设置`)));
 
   if (ok) {
     if (nameChanged) {
@@ -5896,7 +6548,7 @@ function confirmMigrateAndDeleteCat() {
     } else {
       cand.incCats = cand.incCats.filter(c => c.name !== oldName);
     }
-  }, `已将 ${migrated} 笔记录迁移至「${targetName}」并删除「${oldName}」`);
+  }, () => `已将 ${migrated} 笔记录迁移至「${targetName}」并删除「${oldName}」`);
   if (ok) {
     if (selectedEntryCat === oldName) selectedEntryCat = targetName;
     if (ledgerSelectedCats.has(oldName)) { ledgerSelectedCats.delete(oldName); ledgerSelectedCats.add(targetName); }
@@ -6139,15 +6791,25 @@ function deleteQuickTag(id) {
 
 /* ==================== EXPORTS & SYSTEM ==================== */
 function exportSelfContainedHTML() {
-  closeCalcPad('entry'); closeCalcPad('edit'); closeEditRecModal(); closeEditAccModal(); closeEditTagModal(); closeRenameCatModal(); closeDelCatModal(); closeConfirmModal(); closeCatColorModal(); closeWishMoveModal(); closeEditWishModal(); closeRecapModal(); closeRecapImgModal();
+  closeCalcPad('entry'); closeCalcPad('edit'); closeEditRecModal(); closeEditAccModal(); closeEditTagModal(); closeRenameCatModal(); closeDelCatModal(); closeConfirmModal(); closeCatColorModal(); closeWishMoveModal(); closeEditWishModal(); closeWishFulfillModal(); closeWishCelebrateModal(); closeMascotLounge(); closeMilestoneModal(); closeRecapModal(); closeRecapImgModal(); hideMascotBubble();
   const clone = document.documentElement.cloneNode(true);
+  const cBody = clone.querySelector('body'); if (cBody) cBody.classList.remove('evening-glow');
   clone.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'view-daily'));
   clone.querySelectorAll('.nav-item, .dock-btn').forEach(b => b.classList.toggle('active', b.dataset.view === 'daily'));
   clone.querySelectorAll('.modal-backdrop, .fs-overlay').forEach(m => m.classList.remove('open'));
   const t = clone.querySelector('#toast'); if (t) { t.classList.remove('show', 'has-action'); t.textContent = '已保存'; }
   const wh = clone.querySelector('#entryWarmHint'); if (wh) { wh.classList.remove('show', 'warn'); wh.innerHTML = ''; }
-  clone.querySelectorAll('img[data-brand-logo="1"], #drillImg, #herAvatarImg, #hisAvatarImg, #ipadHerImg, #ipadHisImg, #setHerImg, #setHisImg, #recapExportPreviewImg').forEach(img => img.setAttribute('src', ''));
-  const rt = clone.querySelector('#recapTrack'); if (rt) rt.innerHTML = '';
+  clone.querySelectorAll('img[data-brand-logo="1"], #drillImg, #herAvatarImg, #hisAvatarImg, #ipadHerImg, #ipadHisImg, #setHerImg, #setHisImg, #recapExportPreviewImg, #havenStripAv, #mascotBubbleImg, #loungeHerImg, #loungeHisImg, #celMascotImg').forEach(img => img.setAttribute('src', ''));
+  [
+    '#recapTrack', '#ledgerTableBody', '#ledgerCardsBody', '#ledgerMultiCatBar',
+    '#ledgerSearchHint', '#ledgerLoadMoreBar', '#walletTableBody', '#amortTableBody',
+    '#wishGridBody', '#wishFulfilledWall', '#receiptDayList', '#calGrid',
+    '#statsDonutSvg', '#statsRankList', '#trendBarSvg', '#drillTableBody',
+    '#warmReviewList', '#recurringBannerList', '#manageTagList', '#manageRecurringList',
+    '#manageExpCatList', '#manageIncCatList', '#quickChipsWrap', '#entryCatGrid', '#noteSuggestRow', '#candyMemoryStrip', '#milestoneListBody', '#celConfettiLayer'
+  ].forEach(sel => { const node = clone.querySelector(sel); if (node) node.innerHTML = ''; });
+  ['#recurringBanner', '#wishNudgeBanner', '#statsWarmReview', '#ledgerSearchHint', '#ledgerLoadMoreBar', '#trendTooltip', '#infoPopover', '#candyMemoryStrip', '#mascotBubble']
+    .forEach(sel => { const node = clone.querySelector(sel); if (node) node.classList.remove('show'); });
   const exportCopy = structuredClone(state);
   exportCopy.savedAt = exportCopy.savedAt || Date.now();
   const safeJson = JSON.stringify(exportCopy).replace(/<\/script/gi, '<\\/script');
@@ -6335,12 +6997,13 @@ function resetTransientUiState() {
   selectedDrillCats.clear();
   ledgerMoodFilter = '';
   ledgerRenderLimit = LEDGER_PAGE_SIZE;
+  entryDatePinned = false;
   document.querySelectorAll('[data-fmood]').forEach(el => el.classList.remove('active'));
   setEntryMood('');
   closeCalcPad('entry');
   closeCalcPad('edit');
   _pendingRefundNudge = null;
-  closeEditTagModal(); closeWishMoveModal(); closeEditWishModal(); closeRecapModal(); closeRecapImgModal();
+  closeEditTagModal(); closeWishMoveModal(); closeEditWishModal(); closeWishFulfillModal(); closeWishCelebrateModal(); closeMascotLounge(); closeMilestoneModal(); closeRecapModal(); closeRecapImgModal(); closeCandyMemory(); hideMascotBubble();
   const activeList = entryType === 'inc' ? state.incCats : state.expCats;
   if (!activeList.some(c => c.name === selectedEntryCat)) {
     selectedEntryCat = activeList[0]?.name || '正餐外卖';
@@ -6391,6 +7054,18 @@ function applyTheme() {
   document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
   const sw = document.getElementById('swDarkMode');
   if (sw) sw.checked = isDark;
+  const tb = document.getElementById('themeBtn');
+  if (tb) {
+    tb.classList.toggle('active', isDark);
+    tb.title = isDark ? '切换到白天模式 (Alt+D)' : '切换到夜间模式 (Alt+D)';
+    tb.setAttribute('aria-label', isDark ? '切换到白天模式' : '切换到夜间模式');
+  }
+  const tIco = document.getElementById('themeIconSvg');
+  if (tIco) {
+    tIco.innerHTML = isDark
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'
+      : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+  }
   const mt = document.getElementById('metaThemeColor');
   if (mt) mt.setAttribute('content', isDark ? '#171412' : '#f8f4ee');
 }
@@ -6675,8 +7350,9 @@ function openFullscreenChart(svgId, title) {
       if (!b) return;
       const showFsTip = () => {
         if (meta.useCashflow) {
-          const inc = fromCents(b.incC || 0), out = fromCents(b.valC || 0), net = fromCents((b.incC || 0) - (b.valC || 0));
-          fsTip.innerHTML = `<strong>${escapeHtml(b.label)}</strong><br/>收入 <span class="sensitive">${fmtMoney(inc, 0)}</span> · 支出 <span class="sensitive">${fmtMoney(out, 0)}</span> · 结余 <strong class="sensitive">${fmtMoney(net, 0)}</strong>`;
+          const inc = fromCents(b.incC || 0), out = fromCents(Math.max(0, (b.valC || 0) - (b.refC || 0))), net = fromCents((b.incC || 0) + (b.refC || 0) - (b.valC || 0));
+          const refNote = (b.refC || 0) > 0 ? `（含退款抵扣 ${fmtMoney(fromCents(b.refC), 0)}）` : '';
+          fsTip.innerHTML = `<strong>${escapeHtml(b.label)}</strong><br/>收入 <span class="sensitive">${fmtMoney(inc, 0)}</span> · 净支出 <span class="sensitive">${fmtMoney(out, 0)}</span> · 结余 <strong class="sensitive">${fmtMoney(net, 0)}</strong>${refNote}`;
         } else {
           const v = fromCents(b.valC);
           const topEntry = Object.entries(b.cats || {}).sort((a, z) => z[1] - a[1])[0];
@@ -6771,6 +7447,8 @@ function openSyncModal() {
   _pendingCloudState = null;
   const hasRollback = !!localStorage.getItem(SYNC_BACKUP_KEY);
   document.getElementById('btnRestoreRollback').style.display = hasRollback ? 'inline-flex' : 'none';
+  const rbRow = document.getElementById('setRestoreRollbackRow');
+  if (rbRow) rbRow.style.display = hasRollback ? 'flex' : 'none';
   updateSyncIndicators();
   document.getElementById('syncModal').classList.add('open');
 }
@@ -6820,6 +7498,7 @@ function fmtSyncTime(ts) {
 
 async function gistFetch(url, token, opts = {}) {
   const res = await fetch(url, {
+    cache: 'no-store',
     ...opts,
     headers: {
       'Accept': 'application/vnd.github+json',
@@ -6862,7 +7541,7 @@ async function readGistFileContent(gistObj) {
   const file = gistObj?.files?.[GIST_FILENAME];
   if (!file) throw new Error('云端存档中未找到账本文件');
   if (file.truncated && file.raw_url) {
-    const r = await fetch(file.raw_url);
+    const r = await fetch(file.raw_url, { cache: 'no-store' });
     return await r.text();
   }
   return file.content;
@@ -7041,7 +7720,7 @@ function applyCloudSnapshot() {
 function restoreRollbackBackup() {
   const raw = localStorage.getItem(SYNC_BACKUP_KEY);
   if (!raw) return showToast('未找到可恢复的回滚备份', true);
-  openConfirmModal('恢复覆盖前本机备份', '确定将账本回退到上次云端覆盖前的本机状态吗？', () => {
+  openConfirmModal('恢复覆盖前本机备份', '确定将账本回退到上次云端或本地导入覆盖前的本机状态吗？', () => {
     try {
       const parsed = JSON.parse(raw);
       const err = validateBackupData(parsed);
@@ -7157,8 +7836,8 @@ function logRecurringBill(billId) {
   const ok = commitAtomicChange(cand => {
     const b = (cand.recurringBills || []).find(x => x.id === billId);
     if (!b) return '未找到固定账单';
-    const acc = cand.accounts.find(a => a.id === b.accId && !a.archived) || cand.accounts.find(a => !a.archived);
-    if (!acc) return '请先在「我的钱包」添加可用账户';
+    const acc = cand.accounts.find(a => a.id === b.accId && !a.archived);
+    if (!acc) return '原绑定扣款账户已停用或删除，请先在「我的与设置 → 每月固定账单提醒」重选扣款账户';
     const amtC = toCents(b.amount);
     const err = applyAccountDelta(acc, acc.group === 'debt' ? amtC : -amtC);
     if (err) return err;
@@ -7174,6 +7853,20 @@ function logRecurringBill(billId) {
     _companionEventMsg = computeCompanionMessage({ type: 'out', cat: bill.cat, amount: bill.amount, note: bill.name, isRecurring: true });
     renderAll();
   }
+}
+
+function rebindRecurringBillAccount(billId, newAccId) {
+  const aid = parseInt(newAccId, 10);
+  if (!aid) return;
+  let bName = '', aName = '';
+  const ok = commitAtomicChange(cand => {
+    const b = (cand.recurringBills || []).find(x => x.id === billId);
+    const a = cand.accounts.find(x => x.id === aid && !x.archived);
+    if (!b || !a) return '未找到固定账单或有效账户';
+    b.accId = a.id;
+    bName = b.name; aName = a.name;
+  }, () => `「${bName}」扣款账户已更新为「${aName}」`);
+  if (ok) renderAll();
 }
 
 function skipRecurringBill(billId) {
@@ -7243,14 +7936,21 @@ function renderRecurringSettings() {
     box.innerHTML = '<div style="font-size:12px; color:var(--text-muted); padding:4px 2px;">暂无固定账单提醒（例如月付房租、手机话费、宽带等）</div>';
     return;
   }
+  const activeAccs = state.accounts.filter(a => !a.archived);
   box.innerHTML = bills.map(b => {
-    const accName = getAccById(b.accId)?.name || '默认账户';
-    return `<div class="bill-item-row" style="${b.active ? '' : 'opacity:0.55;'}">
+    const accObj = getAccById(b.accId);
+    const accInvalid = !accObj || accObj.archived;
+    const accName = accObj ? (accObj.archived ? `${accObj.name}（已停用）` : accObj.name) : '原账户已删除';
+    const rebindHtml = (accInvalid && activeAccs.length)
+      ? `<select class="field-select" style="width:auto; height:28px; min-height:28px; padding:0 24px 0 8px; font-size:11.5px; border-color:var(--caramel);" onchange="if(this.value) rebindRecurringBillAccount(${b.id}, this.value)"><option value="">重选扣款账户</option>${activeAccs.map(a => `<option value="${a.id}">${escapeHtml(a.name)}</option>`).join('')}</select>`
+      : '';
+    return `<div class="bill-item-row" style="${b.active ? '' : 'opacity:0.55;'}${accInvalid ? ' border-color:rgba(185,131,89,0.5);' : ''}">
       <div style="min-width:0;">
-        <div style="font-weight:600;">${escapeHtml(b.name)} · <span class="text-danger sensitive">${fmtMoney(b.amount)}</span></div>
+        <div style="font-weight:600;">${escapeHtml(b.name)} · <span class="text-danger sensitive">${fmtMoney(b.amount)}</span>${accInvalid ? ' <span class="badge" style="background:var(--caramel-soft);color:var(--caramel);">需重选账户</span>' : ''}</div>
         <div style="font-size:11px; color:var(--text-muted);">每月 ${b.dueDay} 日 · ${escapeHtml(b.cat)} · ${escapeHtml(accName)}</div>
       </div>
-      <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+      <div style="display:flex; align-items:center; gap:6px; flex-shrink:0; flex-wrap:wrap; justify-content:flex-end;">
+        ${rebindHtml}
         <button type="button" class="act-link" onclick="toggleRecurringBill(${b.id})">${b.active ? '暂停' : '启用'}</button>
         <button type="button" class="del-btn" onclick="deleteRecurringBill(${b.id})">✕</button>
       </div>
@@ -7275,7 +7975,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     closeEditRecModal(); closeEditAccModal(); closeEditTagModal(); closeRenameCatModal(); closeDelCatModal();
     closeConfirmModal(); closeCatColorModal(); closeSyncModal(); closeImportPreviewModal();
-    closeWishMoveModal(); closeEditWishModal(); closeRecapImgModal(); closeRecapModal();
+    closeWishMoveModal(); closeEditWishModal(); closeWishFulfillModal(); closeWishCelebrateModal(); closeMascotLounge(); closeMilestoneModal(); closeRecapImgModal(); closeRecapModal(); hideMascotBubble();
     closeFullscreenChart();
     closeCalcPad('entry'); closeCalcPad('edit');
     hideInfoPopover();
@@ -7294,6 +7994,7 @@ document.addEventListener('keydown', e => {
     return;
   }
   if (e.altKey && (e.key === 'p' || e.key === 'P')) { e.preventDefault(); togglePrivacy(); return; }
+  if (e.altKey && (e.key === 'd' || e.key === 'D')) { e.preventDefault(); toggleTheme(); return; }
   if (e.altKey && (e.key === 'z' || e.key === 'Z')) { e.preventDefault(); undoLastAction(); return; }
   if (e.altKey && (e.key === 'n' || e.key === 'N')) {
     e.preventDefault();
@@ -7365,6 +8066,8 @@ function renderSettings() {
       <button type="button" class="del-btn" style="padding:0 3px; font-size:11.5px;" onclick="event.stopPropagation(); deleteQuickTag(${t.id})" title="删除标签">✕</button>
     </span>
   `).join('');
+  const rbRow = document.getElementById('setRestoreRollbackRow');
+  if (rbRow) rbRow.style.display = localStorage.getItem(SYNC_BACKUP_KEY) ? 'flex' : 'none';
   renderRecurringSettings();
   updateSyncIndicators();
 }
@@ -7863,7 +8566,8 @@ function renderWishJars() {
           <div style="display:flex; gap:5px; flex-wrap:wrap;">
             ${isDone
               ? `<button type="button" class="btn-primary" style="padding:4px 11px; font-size:11.5px; background:var(--sage); border-color:var(--sage);" onclick="fulfillWishJar(${w.id})">✦ 圆梦盖章</button>`
-              : `<button type="button" class="btn-primary" style="padding:4px 10px; font-size:11.5px; background:${col}; border-color:${col};" onclick="openWishMoveModal(${w.id}, 'add')">+ 攒一笔</button>`
+              : `<button type="button" class="btn-primary" style="padding:4px 10px; font-size:11.5px; background:${col}; border-color:${col};" onclick="openWishMoveModal(${w.id}, 'add')">+ 攒一笔</button>
+                 <button type="button" style="padding:4px 9px; font-size:11.5px; color:var(--sage); border-color:rgba(120,150,129,0.42); background:var(--sage-soft);" onclick="fulfillWishJar(${w.id})" title="提前碰到好价或已实现？随时可以圆梦盖章">✦ 圆梦</button>`
             }
             <button type="button" style="padding:4px 9px; font-size:11.5px;${sC <= 0 ? ' opacity:0.4; pointer-events:none;' : ''}" onclick="openWishMoveModal(${w.id}, 'sub')" ${sC <= 0 ? 'disabled' : ''}>取回</button>
           </div>
@@ -7890,13 +8594,19 @@ function renderWishJars() {
           ${doneJars.map(w => {
             const ymTag = w.fulfilledAt ? w.fulfilledAt.slice(0, 7).replace('-', '.') : todayStr().slice(0, 7).replace('-', '.');
             const glowCls = w.id === _lastFulfilledWishId ? 'glow-fulfill' : '';
+            const hasAct = w.actualSpent !== null && w.actualSpent !== undefined && isFinite(w.actualSpent);
+            const savedDiff = (w.savedDiff && w.savedDiff > 0) ? w.savedDiff : 0;
+            const moneySub = hasAct
+              ? `实花 <span class="sensitive">${fmtMoney(w.actualSpent, 0)}</span> / 目标 <span class="sensitive">${fmtMoney(w.target, 0)}</span>`
+              : `目标 <span class="sensitive">${fmtMoney(w.target, 0)}</span>`;
             return `<div class="wish-done-card ${glowCls}">
               <div style="min-width:0;">
-                <div style="display:flex; align-items:center; gap:6px;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                   <span class="wish-dot" style="background:${w.color || 'var(--sage)'};"></span>
                   <strong style="font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(w.name)}</strong>
+                  ${savedDiff > 0 ? `<span class="wish-saved-badge sensitive">省下 ${fmtMoney(savedDiff, 0)}</span>` : ''}
                 </div>
-                <div style="font-size:11.5px; color:var(--text-muted); margin-top:3px;">目标 <span class="sensitive">${fmtMoney(w.target, 0)}</span>${w.note ? ' · ' + escapeHtml(w.note) : ''}</div>
+                <div style="font-size:11.5px; color:var(--text-muted); margin-top:3px;">${moneySub}${w.note ? ' · ' + escapeHtml(w.note) : ''}</div>
               </div>
               <div style="display:flex; flex-direction:column; align-items:flex-end; gap:5px; flex-shrink:0;">
                 <span class="wish-ink-stamp">已圆梦 · ${ymTag}</span>
@@ -7917,36 +8627,191 @@ function renderWishJars() {
 function fulfillWishJar(id) {
   const w = (state.wishJars || []).find(x => x.id === id);
   if (!w) return;
+  document.getElementById('fulfillWishId').value = String(w.id);
+  const head = document.getElementById('fulfillWishHeader');
+  if (head) {
+    head.innerHTML = `<span style="display:inline-flex; align-items:center; gap:7px; min-width:0;">
+      <span class="wish-dot" style="background:${w.color || 'var(--sage)'};"></span>
+      <strong style="font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(w.name)}</strong>
+    </span>
+    <span style="font-size:11.5px; color:var(--text-muted); flex-shrink:0;">目标 <strong class="sensitive">${fmtMoney(w.target, 0)}</strong> · 已攒 <strong class="sensitive" style="color:var(--sage);">${fmtMoney(w.saved, 0)}</strong></span>`;
+  }
+  const inp = document.getElementById('fulfillActualInput');
+  const defVal = (toCents(w.saved) > 0 && toCents(w.saved) < toCents(w.target)) ? w.saved : (w.target || w.saved || 0);
+  if (inp) inp.value = String(defVal);
+  const relChk = document.getElementById('fulfillRelayCheck');
+  if (relChk) relChk.checked = true;
+
+  const otherActive = (state.wishJars || []).filter(x => !x.fulfilled && x.id !== w.id);
+  const relSel = document.getElementById('fulfillRelayTargetSel');
+  if (relSel) {
+    relSel.innerHTML = otherActive.map(x => `<option value="${x.id}">${escapeHtml(x.name)}（还差 ${fmtMoney(Math.max(0, fromCents(toCents(x.target) - toCents(x.saved))), 0)}）</option>`).join('');
+  }
+  updateFulfillDiffPreview();
+  document.getElementById('wishFulfillModal').classList.add('open');
+  requestAnimationFrame(() => { try { inp?.focus(); inp?.select(); } catch (_) {} });
+}
+
+function closeWishFulfillModal() {
+  document.getElementById('wishFulfillModal')?.classList.remove('open');
+}
+
+function updateFulfillDiffPreview() {
+  const id = parseInt(document.getElementById('fulfillWishId')?.value, 10);
+  const w = (state.wishJars || []).find(x => x.id === id);
+  const box = document.getElementById('fulfillDiffBox');
+  const txt = document.getElementById('fulfillDiffText');
+  const relRow = document.getElementById('fulfillRelayRow');
+  const relSel = document.getElementById('fulfillRelayTargetSel');
+  if (!w || !box || !txt) return;
+
+  const raw = (document.getElementById('fulfillActualInput')?.value || '').trim();
+  const parsed = parseSafeAmountExpr(raw);
+  if (!raw || !parsed.valid || parsed.value < 0) {
+    box.style.display = 'none';
+    return;
+  }
+  const actC = toCents(parsed.value);
+  const targetC = toCents(w.target);
+  const savedC = toCents(w.saved);
+  const budgetSavedC = Math.max(0, targetC - actC);
+  const jarSurplusC = Math.max(0, savedC - actC);
+  box.style.display = 'block';
+
+  const parts = [];
+  if (budgetSavedC > 0) {
+    box.classList.remove('over');
+    const savedMoney = fmtMoney(fromCents(budgetSavedC), budgetSavedC % 100 === 0 ? 0 : 2);
+    parts.push(savedC < targetC
+      ? `✦ 提前好价拿下！比原定目标省下 <strong class="sensitive" style="color:var(--sage);">${savedMoney}</strong>，纪念墙会自动印上省钱徽章。`
+      : `✦ 精打细算比原目标省下 <strong class="sensitive" style="color:var(--sage);">${savedMoney}</strong>，纪念墙会自动印上省钱徽章！`);
+  } else if (actC > targetC) {
+    box.classList.add('over');
+    const extraMoney = fmtMoney(fromCents(actC - targetC), (actC - targetC) % 100 === 0 ? 0 : 2);
+    parts.push(`比原定目标多花了 <strong class="sensitive" style="color:var(--caramel);">${extraMoney}</strong>，真正心动的期待就值得～`);
+  } else {
+    box.classList.remove('over');
+    parts.push('✦ 刚好按原定预算完美圆梦！');
+  }
+
+  const hasRelayTargets = relSel && relSel.options.length > 0;
+  if (jarSurplusC > 0 && hasRelayTargets) {
+    const surpMoney = fmtMoney(fromCents(jarSurplusC), jarSurplusC % 100 === 0 ? 0 : 2);
+    parts.push(`罐里已攒的钱还多出 <strong class="sensitive" style="color:var(--sage);">${surpMoney}</strong> 余钱，可以顺手接力给下一个心愿罐。`);
+    if (relRow) relRow.style.display = 'flex';
+  } else {
+    if (relRow) relRow.style.display = 'none';
+  }
+  txt.innerHTML = parts.join('<br/>');
+}
+
+function confirmFulfillWishJar() {
+  const id = parseInt(document.getElementById('fulfillWishId')?.value, 10);
+  const w = (state.wishJars || []).find(x => x.id === id);
+  if (!w) return;
+  const raw = (document.getElementById('fulfillActualInput')?.value || '').trim();
+  const parsed = parseSafeAmountExpr(raw);
+  if (!raw || !parsed.valid || parsed.value < 0) return showToast('请输入有效的实际花费金额（可填 0）', true);
+
+  const actC = toCents(parsed.value);
+  const savedC = toCents(w.saved);
+  const budgetSavedC = Math.max(0, toCents(w.target) - actC);
+  const jarSurplusC = Math.max(0, savedC - actC);
+  const doRelay = jarSurplusC > 0 && !!document.getElementById('fulfillRelayCheck')?.checked;
+  const relayTargetId = doRelay ? parseInt(document.getElementById('fulfillRelayTargetSel')?.value, 10) : 0;
+  let relayName = '';
+
   const ok = commitAtomicChange(cand => {
     const t = (cand.wishJars || []).find(x => x.id === id);
     if (!t) return '未找到该心愿罐';
     t.fulfilled = true;
     t.fulfilledAt = todayStr();
-  }, `✦ 已为「${w.name}」盖下圆梦印章！`);
+    t.actualSpent = fromCents(actC);
+    t.savedDiff = fromCents(budgetSavedC);
+    if (doRelay && relayTargetId) {
+      const nextJar = (cand.wishJars || []).find(x => x.id === relayTargetId && !x.fulfilled);
+      if (nextJar) {
+        nextJar.saved = fromCents(toCents(nextJar.saved) + jarSurplusC);
+        relayName = nextJar.name;
+      }
+    }
+  }, null);
   if (!ok) return;
   _lastFulfilledWishId = id;
+  closeWishFulfillModal();
   renderAll();
-  openConfirmModal(
-    '心愿圆梦 · 顺手记一笔？',
-    `「${w.name}」已盖章归档到纪念墙！要不要顺手带入今日记账表单，记一笔带「超值开心」印章的 ¥${w.target} 支出流水？`,
-    () => {
-      switchView('daily', document.querySelector('[data-view="daily"]'), { skipScrollTop: true });
-      setEntryType('out');
-      document.getElementById('entryAmount').value = String(w.target);
-      document.getElementById('entryDate').value = todayStr();
-      document.getElementById('entryNote').value = `圆梦：${w.name}`;
-      setEntryMood('joy');
-      updateEntryDateBadge();
-      onEntryAmountInput();
-      showToast('已预填圆梦支出，选好分类和账户点记入即可');
-      document.getElementById('entryAmount').focus();
-    },
-    '顺手记一笔',
-    '仅盖章归档',
-    () => {}
-  );
-  const okBtn = document.getElementById('confirmOkBtn');
-  if (okBtn) { okBtn.style.background = 'var(--sage)'; okBtn.style.borderColor = 'var(--sage)'; }
+  openWishCelebrateModal({
+    name: w.name,
+    target: w.target,
+    actualSpent: fromCents(actC),
+    savedDiff: fromCents(budgetSavedC),
+    relayName,
+    relayAmt: fromCents(jarSurplusC),
+    date: todayStr()
+  });
+}
+
+function openWishCelebrateModal(info) {
+  const modal = document.getElementById('wishCelebrateModal');
+  if (!modal) return;
+  const hisI = (devicePrefs.hisAvIdx || 0) % AVATARS.his.length;
+  const who = hisI === 0 ? '小老虎' : '小鸭子';
+  document.getElementById('celStampDate').textContent = (info.date || todayStr()).replace(/-/g, '.');
+  document.getElementById('celWishTitle').textContent = `「${info.name}」圆梦啦！`;
+  document.getElementById('celWishSub').textContent = info.savedDiff > 0
+    ? '每一分克制与精打细算，都在今天开出了温柔的小花'
+    : '愿你把每一次满怀期待，都过成热气腾腾的好日子';
+
+  const badges = [];
+  badges.push(`<span class="badge" style="background:var(--surface); border:1px solid var(--border); color:var(--text);">实花 <strong class="sensitive">${fmtMoney(info.actualSpent, 0)}</strong> / 目标 <span class="sensitive">${fmtMoney(info.target, 0)}</span></span>`);
+  if (info.savedDiff > 0) {
+    badges.push(`<span class="wish-saved-badge sensitive">✿ 省下 ${fmtMoney(info.savedDiff, 0)}</span>`);
+  }
+  if (info.relayName && info.relayAmt > 0) {
+    badges.push(`<span class="badge" style="background:var(--caramel-soft); color:var(--caramel);">余钱 ${fmtMoney(info.relayAmt, 0)} 已接力 → ${escapeHtml(info.relayName)}</span>`);
+  }
+  document.getElementById('celWishBadges').innerHTML = badges.join('');
+
+  const imgEl = document.getElementById('celMascotImg');
+  if (imgEl) imgEl.src = AVATARS.his[hisI];
+  const quoteEl = document.getElementById('celMascotQuote');
+  if (quoteEl) {
+    if (info.relayName && info.relayAmt > 0) {
+      quoteEl.textContent = `${who}放起一朵小礼花：恭喜拿下「${info.name}」！罐里多出来的 ${fmtMoney(info.relayAmt, 0)} 已经帮你顺手接力给「${info.relayName}」，幸福滚雪球啦 ✿`;
+    } else if (info.savedDiff > 0) {
+      quoteEl.textContent = `${who}竖起大拇指：太会过日子啦！不仅顺利圆梦「${info.name}」，还悄悄省下 ${fmtMoney(info.savedDiff, 0)}，今天一定要好好奖励自己～`;
+    } else {
+      quoteEl.textContent = `${who}郑重盖下圆梦章：终于把「${info.name}」带回家啦！认真生活的人，值得拥有每一个心愿 ✦`;
+    }
+  }
+
+  const seal = document.getElementById('celStampSeal');
+  if (seal) { seal.style.animation = 'none'; void seal.offsetWidth; seal.style.animation = ''; }
+  const layer = document.getElementById('celConfettiLayer');
+  if (layer) {
+    const syms = ['✿', '✦', '❀', '✧', '♡'];
+    const cols = ['#c28287', '#789681', '#b98359', '#728ea5', '#e07a5f', '#e3a857'];
+    layer.innerHTML = Array.from({ length: 24 }, (_, idx) => {
+      const left = (4 + ((idx * 17) % 92)).toFixed(1);
+      const drift = (((idx % 2 === 0 ? 1 : -1) * (14 + (idx * 7) % 34))).toFixed(0) + 'px';
+      const rot = (((idx % 2 === 0 ? 1 : -1) * (160 + (idx * 29) % 200))).toFixed(0) + 'deg';
+      const dur = (1.55 + (idx % 6) * 0.22).toFixed(2) + 's';
+      const delay = ((idx % 8) * 0.09).toFixed(2) + 's';
+      const col = cols[idx % cols.length];
+      const sym = syms[idx % syms.length];
+      return `<span class="cel-petal" style="left:${left}%; color:${col}; --drift:${drift}; --rot:${rot}; --dur:${dur}; --delay:${delay};">${sym}</span>`;
+    }).join('');
+  }
+  modal.classList.add('open');
+}
+
+function closeWishCelebrateModal(scrollToWall = false) {
+  document.getElementById('wishCelebrateModal')?.classList.remove('open');
+  if (scrollToWall) {
+    requestAnimationFrame(() => {
+      document.getElementById('wishFulfilledWall')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
 }
 
 function unfulfillWishJar(id) {
@@ -7954,7 +8819,7 @@ function unfulfillWishJar(id) {
   if (!w) return;
   const ok = commitAtomicChange(cand => {
     const t = (cand.wishJars || []).find(x => x.id === id);
-    if (t) { t.fulfilled = false; t.fulfilledAt = ''; }
+    if (t) { t.fulfilled = false; t.fulfilledAt = ''; t.actualSpent = null; t.savedDiff = 0; }
   }, `已将「${w.name}」移回攒钱中`);
   if (ok) renderAll();
 }
@@ -8053,10 +8918,17 @@ function confirmWishMove() {
       if (deltaC > oldC) return `取回金额不能超过已攒金额（${fmtMoney(w.saved)}）`;
       w.saved = fromCents(oldC - deltaC);
     }
-  }, dir === 'add' ? null : `已从「${targetName}」取回 ${fmtMoney(fromCents(deltaC))}`);
+  }, dir === 'add' ? null : () => `已从「${targetName}」取回 ${fmtMoney(fromCents(deltaC))}`);
   if (ok) {
     if (dir === 'add') {
+      const who = ((devicePrefs.hisAvIdx || 0) % AVATARS.his.length) === 0 ? '小老虎' : '小鸭子';
+      const wMsg = reachedNow
+        ? `${who}开心拍爪：心愿「${targetName}」满额啦，快去盖下圆梦印章吧 ✿`
+        : `${who}把这笔 ${fmtMoney(fromCents(deltaC), 0)} 轻轻存进「${targetName}」，离期待又近一步啦 ✦`;
+      _companionEventMsg = wMsg;
       showToast(reachedNow ? `心愿「${targetName}」已达成目标！` : `已向「${targetName}」划入 ${fmtMoney(fromCents(deltaC))}`);
+      showMascotBubble(wMsg);
+      spawnMorandiFlowers(document.getElementById('walletWishCard') || document.body, reachedNow ? 7 : 4);
       if (_activeNudgeCtx) {
         if (_activeNudgeCtx.kind === 'refund') _pendingRefundNudge = null;
         else if (_activeNudgeCtx.kind === 'streak') {
@@ -8136,10 +9008,14 @@ function renderWishNudgeBanner() {
   if (!targetJar) { banner.classList.remove('show'); _activeNudgeCtx = null; return; }
 
   if (_pendingRefundNudge && _pendingRefundNudge.amount > 0) {
-    _activeNudgeCtx = { kind: 'refund', amount: _pendingRefundNudge.amount, jarId: targetJar.id };
-    txt.innerHTML = `消费退款回血 <strong class="sensitive">${fmtMoney(_pendingRefundNudge.amount, 0)}</strong>，顺手拨进心愿罐「${escapeHtml(targetJar.name)}」？`;
-    banner.classList.add('show');
-    return;
+    if (_pendingRefundNudge.id != null && !state.records.some(r => r.id === _pendingRefundNudge.id)) {
+      _pendingRefundNudge = null;
+    } else {
+      _activeNudgeCtx = { kind: 'refund', amount: _pendingRefundNudge.amount, jarId: targetJar.id };
+      txt.innerHTML = `消费退款回血 <strong class="sensitive">${fmtMoney(_pendingRefundNudge.amount, 0)}</strong>，顺手拨进心愿罐「${escapeHtml(targetJar.name)}」？`;
+      banner.classList.add('show');
+      return;
+    }
   }
 
   const streak = getZeroSpendStreak();
@@ -8439,7 +9315,7 @@ function renderRecapModal() {
           <span>${highlightTitle}</span><span>${topHighlight.date}</span>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <strong style="font-size:14px;">${escapeHtml(topHighlight.cat)}${topHighlight.note ? ' · ' + escapeHtml(topHighlight.note) : ''}</strong>
+          <strong style="font-size:14px;">${escapeHtml(topHighlight.cat)}${recapMasked ? (data.joyItems.length > 0 ? ' · 一次超值体验' : '') : (topHighlight.note ? ' · ' + escapeHtml(topHighlight.note) : '')}</strong>
           <strong style="color:${data.joyItems.length > 0 ? 'var(--sage)' : 'var(--primary)'}; font-size:15px;">${fmtRecapMoney(topHighlight.amount)}</strong>
         </div>
       </div>`
@@ -8567,7 +9443,7 @@ function renderRecapModal() {
           <small>${data.wishCount > 0 ? `${data.wishCount} 个心愿（达成 ${data.wishDoneCount}）` : '去钱包新建期待'}</small>
         </div>
       </div>
-      ${data.fulfilledInPeriod.length ? `<div class="recap-highlight-card" style="margin-top:6px; margin-bottom:0; background:var(--sage-soft); border-color:rgba(120,150,129,0.35); font-size:12px; color:var(--sage); font-weight:600;">✦ 本期圆梦：${escapeHtml(data.fulfilledInPeriod.slice(0, 4).join(' · '))}${data.fulfilledInPeriod.length > 4 ? ' 等' : ''}</div>` : ''}
+      ${data.fulfilledInPeriod.length ? `<div class="recap-highlight-card" style="margin-top:6px; margin-bottom:0; background:var(--sage-soft); border-color:rgba(120,150,129,0.35); font-size:12px; color:var(--sage); font-weight:600;">${recapMasked ? `✦ 本期达成 ${data.fulfilledInPeriod.length} 个心愿` : `✦ 本期圆梦：${escapeHtml(data.fulfilledInPeriod.slice(0, 4).join(' · '))}${data.fulfilledInPeriod.length > 4 ? ' 等' : ''}`}</div>` : ''}
     </div>
   </div></div>`;
 
@@ -8661,7 +9537,7 @@ function copyRecapText() {
     `4. 攒钱战绩`,
     `• 预算表现：${d.budgetSummary}`,
     `• 消费退款回血：${fmtRecapMoney(fromCents(d.refundC), 0)}（${d.refundCount} 笔）`,
-    `• 账面净资产：${fmtRecapMoney(d.netWorth, 0)}` + (d.wishCount > 0 ? `｜心愿存钱罐累计：${fmtRecapMoney(fromCents(d.wishSavedC), 0)}` : '') + (d.fulfilledInPeriod?.length ? `｜本期圆梦：${d.fulfilledInPeriod.join('、')}` : ''),
+    `• 账面净资产：${fmtRecapMoney(d.netWorth, 0)}` + (d.wishCount > 0 ? `｜心愿存钱罐累计：${fmtRecapMoney(fromCents(d.wishSavedC), 0)}` : '') + (d.fulfilledInPeriod?.length ? (recapMasked ? `｜本期达成 ${d.fulfilledInPeriod.length} 个心愿` : `｜本期圆梦：${d.fulfilledInPeriod.join('、')}`) : ''),
     ``,
     `双人寄语：${d.closingQuote}`
   ];
@@ -8829,7 +9705,8 @@ async function exportRecapLongImage() {
   const topH = d.joyItems[0] || d.allOutItems[0];
   if (topH) {
     ctx.fillStyle = '#8b7e74'; ctx.font = `500 18px ${FONT}`;
-    canvasWrapText(ctx, `高光记忆：${topH.date} ${topH.cat}${topH.note ? ' · ' + topH.note : ''}（${fmtRecapMoney(topH.amount)}）`, 82, 938, W - 164, 24, 1);
+    const topNoteTxt = recapMasked ? (d.joyItems.length > 0 ? ' · 一次超值体验' : '') : (topH.note ? ' · ' + topH.note : '');
+    canvasWrapText(ctx, `高光记忆：${topH.date} ${topH.cat}${topNoteTxt}（${fmtRecapMoney(topH.amount)}）`, 82, 938, W - 164, 24, 1);
   }
 
   // Section 3: Savings & Wish Jars (y: 980..1264)
@@ -8841,7 +9718,7 @@ async function exportRecapLongImage() {
   drawSubBox(82, 1084, bw, 114, '净支出 / 结余', fmtRecapMoney(fromCents(d.netOutC), 0), `结余 ${fmtRecapMoney(fromCents(d.netSaveC), 0)}${d.realIncC > 0 ? ` (${d.saveRate}%)` : ''}`, '#c66b6b');
   drawSubBox(98 + bw, 1084, bw, 114, '退款回血 / 心愿罐', fmtRecapMoney(fromCents(d.refundC), 0), `心愿罐已攒 ${fmtRecapMoney(fromCents(d.wishSavedC), 0)}`, '#789681');
   ctx.fillStyle = '#8b7e74'; ctx.font = `500 18px ${FONT}`;
-  const wishDoneStr = d.fulfilledInPeriod?.length ? `  ·  ✦ 本期圆梦：${d.fulfilledInPeriod.slice(0, 3).join(' / ')}` : '';
+  const wishDoneStr = d.fulfilledInPeriod?.length ? (recapMasked ? `  ·  ✦ 本期达成 ${d.fulfilledInPeriod.length} 个心愿` : `  ·  ✦ 本期圆梦：${d.fulfilledInPeriod.slice(0, 3).join(' / ')}`) : '';
   canvasWrapText(ctx, `当前账面净资产${d.isHistorical ? '（截至查看日）' : ''}：${fmtRecapMoney(d.netWorth, 0)}${wishDoneStr}`, 82, 1236, W - 164, 24, 1);
 
   // Section 4: Twin Mascot Closing Letter (y: 1286..1532)
@@ -8860,7 +9737,7 @@ async function exportRecapLongImage() {
   // Footer
   ctx.fillStyle = '#9e9188'; ctx.font = `500 18px ${FONT}`;
   ctx.textAlign = 'center';
-  ctx.fillText(`猪猪拾光账本 v3.8.4 · 生成于 ${todayStr()}`, W / 2, 1574);
+  ctx.fillText(`猪猪拾光账本 v3.8.8 · 生成于 ${todayStr()}`, W / 2, 1574);
   ctx.textAlign = 'left';
 
   const fileName = `猪猪拾光_${d.periodLabel}手账卡${recapMasked ? '_脱敏' : ''}.png`;
@@ -9162,6 +10039,578 @@ function initCalcLongClear() {
 
 
 
+
+/* ==================== v3.8.6 HAVEN MODULE: DAILY NOTES, CANDY JAR & CALENDAR MILESTONES ==================== */
+let _activeCandy = null;
+let _lastCandyKey = '';
+let _newMileColorIdx = 0;
+
+function computeReceiptFootnote(targetDate, dayRecs, earliest) {
+  const td = todayStr();
+  if (dayRecs.some(r => r.type === 'out' && r.mood === 'joy')) {
+    return '✦ 今天把钱花在了让自己开心的小事上';
+  }
+  if (dayRecs.some(r => r.type === 'out' && r.mood === 'impulse')) {
+    return '✦ 偶尔任性一次也没关系，开心最重要';
+  }
+  if (!dayRecs.length) {
+    if (earliest && targetDate < td && targetDate >= earliest) {
+      return '✦ 安静克制的一天，给未来存了份小底气';
+    }
+    if (targetDate === td) return '✦ 今天还很长，慢慢把生活装进口袋';
+    if (targetDate > td) return '✦ 未来的空白页，留给慢慢到来的好时光';
+    return '✦ 平静的一页时光';
+  }
+  if (dayRecs.some(r => r.type === 'out' && (r.cat.includes('正餐') || r.cat.includes('外卖') || r.cat.includes('奶茶') || r.cat.includes('咖啡') || r.cat.includes('水果')))) {
+    return '✦ 认真吃饭，就是最踏实的幸福';
+  }
+  if (dayRecs.some(r => r.type === 'inc')) {
+    return '✦ 有进账的日子，心里都亮堂堂的';
+  }
+  return '✦ 认真记录的每一天，都在慢慢发光';
+}
+
+function renderReceiptFooterMeta(targetDate, dayRecs, earliest) {
+  const fnEl = document.getElementById('receiptFootnote');
+  if (fnEl) fnEl.textContent = computeReceiptFootnote(targetDate, dayRecs, earliest);
+  const inp = document.getElementById('receiptDailyNoteInput');
+  if (inp) {
+    inp.dataset.date = targetDate;
+    const savedNote = (state.dailyNotes && state.dailyNotes[targetDate]) || '';
+    if (document.activeElement !== inp) inp.value = savedNote;
+    inp.placeholder = targetDate === todayStr() ? '记一句今天的小事…' : `记一句 ${targetDate.slice(5)} 的小事…`;
+  }
+  syncCandyJarButtons();
+}
+
+function commitReceiptDailyNote() {
+  const inp = document.getElementById('receiptDailyNoteInput');
+  if (!inp) return;
+  const ds = inp.dataset.date || selectedCalDate || todayStr();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) return;
+  const nextVal = (inp.value || '').trim().slice(0, 100);
+  const prevVal = (state.dailyNotes && state.dailyNotes[ds]) || '';
+  if (nextVal === prevVal) return;
+  const ok = commitAtomicChange(cand => {
+    if (!cand.dailyNotes || typeof cand.dailyNotes !== 'object') cand.dailyNotes = {};
+    if (nextVal) cand.dailyNotes[ds] = nextVal;
+    else delete cand.dailyNotes[ds];
+  }, nextVal ? '已留存这天的小碎碎念' : '已清空当日碎碎念');
+  if (ok) {
+    renderCalendar();
+    if (nextVal) {
+      const reply = computeDailyNoteReply(nextVal);
+      _companionEventMsg = reply;
+      applyAvatars();
+      showMascotBubble(reply);
+    }
+  }
+}
+
+function getCandyPool() {
+  const pool = [];
+  (state.records || []).forEach(r => {
+    if (r.type === 'out' && r.mood === 'joy') {
+      pool.push({
+        key: `rec_${r.id}`,
+        kind: 'joy',
+        date: r.date,
+        cat: r.cat,
+        note: r.note || '',
+        amount: r.amount
+      });
+    }
+  });
+  (state.wishJars || []).forEach(w => {
+    if (w.fulfilled) {
+      pool.push({
+        key: `wish_${w.id}`,
+        kind: 'wish',
+        date: w.fulfilledAt || '',
+        name: w.name,
+        amount: (w.actualSpent !== null && w.actualSpent !== undefined) ? w.actualSpent : w.target,
+        savedDiff: w.savedDiff || 0
+      });
+    }
+  });
+  return pool;
+}
+
+function syncCandyJarButtons() {
+  const hasCandy = getCandyPool().length > 0;
+  ['sbCandyBtn', 'receiptCandyBtn'].forEach(id => {
+    const btn = document.getElementById(id);
+    if (btn) btn.classList.toggle('show', hasCandy);
+  });
+  if (!hasCandy) closeCandyMemory();
+}
+
+function drawCandyMemory(fromSidebar = false) {
+  const pool = getCandyPool();
+  if (!pool.length) return showToast('记账时点亮「超值」或达成心愿后，糖果罐就会慢慢装满哦～');
+  let candidates = pool.length > 1 ? pool.filter(x => x.key !== _lastCandyKey) : pool;
+  if (!candidates.length) candidates = pool;
+  const item = candidates[Math.floor(Math.random() * candidates.length)];
+  _activeCandy = item;
+  _lastCandyKey = item.key;
+
+  const hisI = (devicePrefs.hisAvIdx || 0) % AVATARS.his.length;
+  const who = hisI === 0 ? '小老虎' : '小鸭子';
+  let descHtml = '';
+  let plainMsg = '';
+  if (item.kind === 'joy') {
+    const dLabel = item.date.slice(0, 4) === todayStr().slice(0, 4)
+      ? `${Number(item.date.slice(5, 7))}月${Number(item.date.slice(8, 10))}日`
+      : item.date;
+    const title = item.note ? `${item.cat} · ${item.note}` : item.cat;
+    descHtml = `✦ <strong>拾到一颗开心糖</strong>：还记得吗？${escapeHtml(dLabel)} 你记了一笔超值开心「<span class="sensitive">${fmtMoney(item.amount, 0)}</span> ${escapeHtml(title)}」<span style="color:var(--primary); font-weight:600; margin-left:4px;">点此回看 ›</span>`;
+    plainMsg = `${who}翻了翻旧账本：还记得 ${dLabel} 那笔超值开心「${title}」吗？`;
+  } else {
+    const dLabel = item.date ? `${item.date.slice(0, 7).replace('-', '.')} ` : '';
+    const saveTxt = item.savedDiff > 0 ? `（还省下了 ${fmtMoney(item.savedDiff, 0)}）` : '';
+    descHtml = `✦ <strong>拾到一颗圆梦糖</strong>：${escapeHtml(dLabel)}你为心愿「${escapeHtml(item.name)}」盖下了圆梦印章${escapeHtml(saveTxt)}<span style="color:var(--sage); font-weight:600; margin-left:4px;">去看纪念墙 ›</span>`;
+    plainMsg = `${who}拿出圆梦印章：还记得达成「${item.name}」那一刻的开心吗？`;
+  }
+
+  _companionEventMsg = plainMsg;
+  const msgEl = document.getElementById('companionMsg');
+  if (msgEl) msgEl.textContent = plainMsg;
+
+  if (fromSidebar && currentView !== 'daily') {
+    switchView('daily', document.querySelector('[data-view="daily"]'), { skipScrollTop: true });
+  }
+  const strip = document.getElementById('candyMemoryStrip');
+  if (strip) {
+    strip.innerHTML = `<div class="candy-memory-body" onclick="jumpToCandyMemory()" title="点击跳转到这天回忆">${descHtml}</div>
+      <div class="candy-memory-actions">
+        <button type="button" class="candy-mini-act" onclick="drawCandyMemory()" title="换一颗开心糖" aria-label="换一颗">↻</button>
+        <button type="button" class="candy-mini-act" onclick="closeCandyMemory()" title="收起" aria-label="收起">✕</button>
+      </div>`;
+    strip.classList.add('show');
+  }
+}
+
+function closeCandyMemory() {
+  _activeCandy = null;
+  const strip = document.getElementById('candyMemoryStrip');
+  if (strip) { strip.classList.remove('show'); strip.innerHTML = ''; }
+}
+
+function jumpToCandyMemory() {
+  if (!_activeCandy) return;
+  if (_activeCandy.kind === 'joy' && _activeCandy.date) {
+    const [yy, mm] = _activeCandy.date.split('-').map(Number);
+    calYear = yy; calMonth = mm;
+    selectedCalDate = _activeCandy.date;
+    ledgerScope = 'day';
+    ledgerRenderLimit = LEDGER_PAGE_SIZE;
+    if (currentView !== 'daily') {
+      switchView('daily', document.querySelector('[data-view="daily"]'), { skipScrollTop: true });
+    }
+    renderCalendar();
+    renderLedgerList();
+    showToast(`已翻回 ${_activeCandy.date} 的拾光记录`);
+  } else if (_activeCandy.kind === 'wish') {
+    _lastFulfilledWishId = Number(_activeCandy.key.replace('wish_', '')) || null;
+    switchView('wallet', document.querySelector('[data-view="wallet"]'), { skipScrollTop: true });
+    renderWishJars();
+    requestAnimationFrame(() => {
+      document.getElementById('walletWishCard')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+}
+
+/* ==================== CALENDAR MILESTONES (盼头小贴纸) ==================== */
+function getMilestonesOnDate(ds, daysInMonth, dayOfMonth) {
+  const list = Array.isArray(state.milestones) ? state.milestones : [];
+  if (!list.length) return [];
+  return list.filter(m => {
+    if (m.kind === 'once') return m.date === ds;
+    if (m.kind === 'monthly') return Math.min(m.day || 1, daysInMonth) === dayOfMonth;
+    return false;
+  });
+}
+
+function getNextMilestoneCountdown(m, refDate = new Date()) {
+  const y = refDate.getFullYear(), mo = refDate.getMonth(), d = refDate.getDate();
+  const todayMid = new Date(y, mo, d).getTime();
+  if (m.kind === 'once') {
+    if (!m.date) return null;
+    const [ty, tm, td] = m.date.split('-').map(Number);
+    const targetMid = new Date(ty, tm - 1, td).getTime();
+    const diffDays = Math.round((targetMid - todayMid) / 86400000);
+    return diffDays >= 0 ? { days: diffDays, nextDate: m.date } : null;
+  }
+  const daysThisMo = new Date(y, mo + 1, 0).getDate();
+  const thisD = Math.min(m.day || 1, daysThisMo);
+  let targetDate = new Date(y, mo, thisD);
+  if (targetDate.getTime() < todayMid) {
+    const ny = mo === 11 ? y + 1 : y;
+    const nm = (mo + 1) % 12;
+    const daysNextMo = new Date(ny, nm + 1, 0).getDate();
+    targetDate = new Date(ny, nm, Math.min(m.day || 1, daysNextMo));
+  }
+  const diffDays = Math.round((targetDate.getTime() - todayMid) / 86400000);
+  const nextStr = `${targetDate.getFullYear()}-${String(targetDate.getMonth() + 1).padStart(2, '0')}-${String(targetDate.getDate()).padStart(2, '0')}`;
+  return { days: diffDays, nextDate: nextStr };
+}
+
+function renderCalendarMilestonePill() {
+  const pill = document.getElementById('calMilestonePill');
+  if (!pill) return;
+  const list = Array.isArray(state.milestones) ? state.milestones : [];
+  if (!list.length) {
+    pill.classList.remove('show', 'today');
+    return;
+  }
+  const nowD = new Date();
+  let best = null;
+  list.forEach(m => {
+    const info = getNextMilestoneCountdown(m, nowD);
+    if (!info) return;
+    if (!best || info.days < best.days) best = { ...m, ...info };
+  });
+  if (!best) {
+    pill.classList.remove('show', 'today');
+    return;
+  }
+  pill.classList.add('show');
+  pill.classList.toggle('today', best.days === 0);
+  pill.textContent = best.days === 0
+    ? `✦ 今天是「${best.name}」`
+    : `✦ 距「${best.name}」还有 ${best.days} 天`;
+  pill.title = `下次日期：${best.nextDate}（点击管理日历盼头）`;
+}
+
+function openMilestoneModal() {
+  const dtEl = document.getElementById('newMileDate');
+  if (dtEl && !dtEl.value) dtEl.value = todayStr();
+  toggleMilestoneKindInput();
+  renderMilestoneModalList();
+  document.getElementById('milestoneModal').classList.add('open');
+}
+function closeMilestoneModal() {
+  document.getElementById('milestoneModal')?.classList.remove('open');
+}
+function toggleMilestoneKindInput() {
+  const kind = document.getElementById('newMileKind')?.value || 'monthly';
+  const dayEl = document.getElementById('newMileDay');
+  const dateEl = document.getElementById('newMileDate');
+  const lbl = document.getElementById('newMileWhenLabel');
+  if (kind === 'once') {
+    if (dayEl) dayEl.style.display = 'none';
+    if (dateEl) dateEl.style.display = '';
+    if (lbl) lbl.textContent = '目标日期';
+  } else {
+    if (dayEl) dayEl.style.display = '';
+    if (dateEl) dateEl.style.display = 'none';
+    if (lbl) lbl.textContent = '每月几号 (1–31)';
+  }
+}
+function cycleNewMileColor() {
+  _newMileColorIdx = (_newMileColorIdx + 1) % MORANDI_COLORS.length;
+  const btn = document.getElementById('newMileColorBtn');
+  if (btn) btn.style.background = MORANDI_COLORS[_newMileColorIdx];
+}
+function renderMilestoneModalList() {
+  const box = document.getElementById('milestoneListBody');
+  const formWrap = document.getElementById('milestoneAddFormWrap');
+  if (!box) return;
+  const list = Array.isArray(state.milestones) ? state.milestones : [];
+  if (formWrap) formWrap.style.display = list.length >= 5 ? 'none' : 'block';
+  if (!list.length) {
+    box.innerHTML = '<div style="text-align:center; padding:12px 8px; font-size:12px; color:var(--text-muted); background:var(--surface-2); border:1px dashed var(--border); border-radius:10px;">还没有贴纸，在下方添加一个发薪日、生日或小旅行盼头吧～</div>';
+    return;
+  }
+  const nowD = new Date();
+  box.innerHTML = list.map(m => {
+    const info = getNextMilestoneCountdown(m, nowD);
+    const ruleTxt = m.kind === 'monthly' ? `每月 ${m.day} 日` : m.date;
+    const badgeTxt = !info ? '已过去' : (info.days === 0 ? '就在今天！' : `还有 ${info.days} 天`);
+    const badgeCol = !info ? 'var(--text-muted)' : (info.days === 0 ? 'var(--sage)' : 'var(--primary)');
+    return `<div class="mile-row">
+      <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+        <span class="wish-dot" style="background:${m.color};"></span>
+        <div style="min-width:0;">
+          <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(m.name)}</div>
+          <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(ruleTxt)}</div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+        <span class="badge" style="background:var(--surface); border:1px solid var(--border); color:${badgeCol};">${badgeTxt}</span>
+        <button type="button" class="del-btn" onclick="deleteMilestone(${m.id})" title="移除盼头">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function addMilestone() {
+  const list = Array.isArray(state.milestones) ? state.milestones : [];
+  if (list.length >= 5) return showToast('最多保留 5 个日历盼头，保持日历清爽哦', true);
+  const name = (document.getElementById('newMileName')?.value || '').trim().slice(0, 16);
+  const kind = document.getElementById('newMileKind')?.value === 'once' ? 'once' : 'monthly';
+  if (!name) return showToast('请填写盼头名称（如：发薪日 / 演唱会）', true);
+  let day = null, date = '';
+  if (kind === 'monthly') {
+    const dNum = Math.round(Number(document.getElementById('newMileDay')?.value));
+    if (!isFinite(dNum) || dNum < 1 || dNum > 31) return showToast('请填写 1 至 31 的日期数字', true);
+    day = dNum;
+  } else {
+    date = (document.getElementById('newMileDate')?.value || '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return showToast('请选择有效的期待日期', true);
+  }
+  const color = MORANDI_COLORS[_newMileColorIdx % MORANDI_COLORS.length];
+  const ok = commitAtomicChange(cand => {
+    if (!Array.isArray(cand.milestones)) cand.milestones = [];
+    const id = cand.nextMilestoneId++;
+    cand.milestones.push({ id, name, kind, day, date, color });
+  }, `✦ 已在日历贴上盼头「${name}」`);
+  if (ok) {
+    document.getElementById('newMileName').value = '';
+    cycleNewMileColor();
+    renderMilestoneModalList();
+    renderCalendar();
+  }
+}
+function deleteMilestone(id) {
+  let removed = '';
+  const ok = commitAtomicChange(cand => {
+    const t = (cand.milestones || []).find(m => m.id === id);
+    if (t) removed = t.name;
+    cand.milestones = (cand.milestones || []).filter(m => m.id !== id);
+  }, () => (removed ? `已移除盼头「${removed}」` : '已移除盼头'));
+  if (ok) {
+    renderMilestoneModalList();
+    renderCalendar();
+  }
+}
+
+
+/* ==================== v3.8.7 INTERACTIVE MASCOT LOUNGE, FLOWERS & PROACTIVE BUBBLE ==================== */
+const MASCOT_PAT_LINES = [
+  '{who}舒服地眯起眼睛：贴贴你～今天已经做得很棒啦，剩下的事明天再说吧 ✿',
+  '{who}晃了晃小耳朵：不管今天顺不顺利，回到这里永远都有一盏小暖灯等你呀～',
+  '{who}递来一颗橘子味软糖：慢慢来不着急，把日子过得软软糯糯的就很好 ✦',
+  '{who}轻声夸夸：认真打理生活的小大人，值得被世界温柔以待～',
+  '{who}把小爪子搭在账本上：今天也有好好照顾自己吗？累了就先躺五分钟吧 ✿',
+  '{who}蹭蹭你的手心：有我陪着一起记账，花出去的是开心，留下来的是底气！',
+  '{who}摘下一朵莫兰迪小干花别在页角：平凡的日子因为你认真记录，都在悄悄发光 ❀',
+  '{who}歪着头笑：你点我一次，我就开心一整天，今晚也要做个甜甜的梦呀～'
+];
+const MASCOT_TEA_LINES = [
+  '{who}双手捧住热奶茶：吸溜一口～三分糖去冰刚刚好，也祝你今天甜度满分 🧋',
+  '{who}眼睛亮晶晶的：哇，是分我一半的快乐水！干杯，敬认真生活的我们 ✦',
+  '{who}咕嘟咕嘟喝了一大口：暖到心里去啦，下次换我请你吃小蛋糕 ✿',
+  '{who}举起杯子晃了晃：歇一口气再出发吧，喝完这杯烦恼全清零～'
+];
+let _mascotBubbleTimer = null;
+let _patIdx = 0, _teaIdx = 0;
+
+function getActiveMascotMeta() {
+  const hisI = (devicePrefs.hisAvIdx || 0) % AVATARS.his.length;
+  const herI = (devicePrefs.herAvIdx || 0) % AVATARS.her.length;
+  return { hisI, herI, who: hisI === 0 ? '小老虎' : '小鸭子', img: AVATARS.his[hisI], herImg: AVATARS.her[herI] };
+}
+
+function spawnMorandiFlowers(anchorOrEvt, count = 5) {
+  let x = window.innerWidth * 0.5, y = window.innerHeight * 0.45;
+  if (anchorOrEvt && typeof anchorOrEvt.clientX === 'number' && (anchorOrEvt.clientX || anchorOrEvt.clientY)) {
+    x = anchorOrEvt.clientX; y = anchorOrEvt.clientY;
+  } else if (anchorOrEvt && typeof anchorOrEvt.getBoundingClientRect === 'function') {
+    const r = anchorOrEvt.getBoundingClientRect();
+    x = r.left + r.width * 0.5;
+    y = r.top + Math.min(r.height * 0.4, 24);
+  }
+  const syms = ['✿', '❀', '✦', '✧', '♡'];
+  const cols = ['#c28287', '#789681', '#b98359', '#728ea5', '#d16b86', '#e3a857'];
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('span');
+    el.className = 'flower-particle';
+    el.textContent = syms[(i + Math.floor(Math.random() * syms.length)) % syms.length];
+    el.style.left = (x + (Math.random() - 0.5) * 34) + 'px';
+    el.style.top = (y + (Math.random() - 0.5) * 16) + 'px';
+    el.style.color = cols[i % cols.length];
+    el.style.setProperty('--fx', ((Math.random() - 0.5) * 68).toFixed(0) + 'px');
+    el.style.setProperty('--fy', (-42 - Math.random() * 44).toFixed(0) + 'px');
+    el.style.setProperty('--fr', ((Math.random() - 0.5) * 90).toFixed(0) + 'deg');
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1000);
+  }
+}
+
+function showMascotBubble(msg, duration = 4600) {
+  const b = document.getElementById('mascotBubble');
+  const img = document.getElementById('mascotBubbleImg');
+  const txt = document.getElementById('mascotBubbleMsg');
+  if (!b || !txt || !msg) return;
+  const meta = getActiveMascotMeta();
+  if (img) img.src = meta.img;
+  txt.textContent = msg;
+  b.classList.add('show');
+  clearTimeout(_mascotBubbleTimer);
+  _mascotBubbleTimer = setTimeout(() => b.classList.remove('show'), duration);
+}
+function hideMascotBubble() {
+  clearTimeout(_mascotBubbleTimer);
+  document.getElementById('mascotBubble')?.classList.remove('show');
+}
+function onMascotBubbleClick() {
+  hideMascotBubble();
+  openMascotLounge();
+}
+
+function computeDailyNoteReply(noteText) {
+  const { who } = getActiveMascotMeta();
+  if (/累|加班|困|烦|难过|哭|痛|病|压力|辛苦|熬夜|崩溃|委屈/.test(noteText)) {
+    return `${who}递来热毛巾和温水：抱抱辛苦的你，今天已经很努力啦，什么都别多想，早点休息吧 ✿`;
+  }
+  if (/开心|快乐|晚霞|好吃|好看|电影|晴|幸福|棒|喜欢|逛|玩|旅|聚|笑|甜/.test(noteText)) {
+    return `${who}开心地转了个圈：听起来今天超棒的！已经帮你把这份好心情稳稳折进小票里啦 ✦`;
+  }
+  if (/雨|冷|风|雪|阴/.test(noteText)) {
+    return `${who}裹紧小围巾：天气凉凉的，回家洗个热水澡，盖好暖暖的被子哦 ❀`;
+  }
+  return `${who}把这句小事工整抄进票根底端：过很久再翻回来，一定会想起今天的小温暖 ✿`;
+}
+
+function triggerHopAnim(el) {
+  if (!el) return;
+  el.classList.remove('hop');
+  void el.offsetWidth;
+  el.classList.add('hop');
+}
+
+function patMascotQuick(ev) {
+  if (ev) ev.stopPropagation();
+  const { who } = getActiveMascotMeta();
+  const tpl = MASCOT_PAT_LINES[(_patIdx++) % MASCOT_PAT_LINES.length];
+  const msg = tpl.replace('{who}', who);
+  _companionEventMsg = msg;
+  applyAvatars();
+  triggerHopAnim(document.getElementById('havenStripAv'));
+  spawnMorandiFlowers(ev || document.getElementById('havenPatBtn'), 5);
+}
+
+function syncDailyFlowerButtons() {
+  const td = todayStr();
+  const ym = td.slice(0, 7);
+  const days = Array.isArray(state.flowerDays) ? state.flowerDays : [];
+  const claimedToday = days.includes(td);
+  const monthCount = days.filter(d => d.startsWith(ym)).length;
+
+  const qBtn = document.getElementById('havenFlowerQuickBtn');
+  if (qBtn) {
+    qBtn.classList.toggle('flower-done', claimedToday);
+    qBtn.textContent = claimedToday ? `✿ 已领(${monthCount})` : '❀ 小红花';
+    qBtn.title = claimedToday ? `今天已领小红花，本月累计 ${monthCount} 朵` : '点一下领今天的莫兰迪小红花';
+  }
+  const lBtn = document.getElementById('loungeFlowerBtn');
+  if (lBtn) {
+    lBtn.classList.toggle('flower-got', claimedToday);
+    lBtn.textContent = claimedToday ? '✿ 今日小红花已别好' : '❀ 领今日小红花';
+  }
+  const lSum = document.getElementById('loungeFlowerSummary');
+  if (lSum) lSum.textContent = `本月已攒 ${monthCount} 朵小红花 · 累计 ${days.length} 朵`;
+  const lStr = document.getElementById('loungeStreakText');
+  if (lStr) {
+    const streak = getZeroSpendStreak();
+    lStr.textContent = streak >= 2 ? `零消费连胜 ${streak} 天` : '认真生活每一天';
+  }
+}
+
+function claimDailyFlower(ev) {
+  if (ev) ev.stopPropagation();
+  const td = todayStr();
+  const ym = td.slice(0, 7);
+  const { who } = getActiveMascotMeta();
+  const days = Array.isArray(state.flowerDays) ? state.flowerDays : [];
+  if (days.includes(td)) {
+    const mCnt = days.filter(d => d.startsWith(ym)).length;
+    const msg = `${who}指指你衣领上的干花：今天这朵已经别好啦（本月第 ${mCnt} 朵），明天再来领新的呀 ✿`;
+    _companionEventMsg = msg;
+    applyAvatars();
+    const ls = document.getElementById('loungeSpeechText');
+    if (ls) ls.textContent = msg;
+    spawnMorandiFlowers(ev || document.getElementById('havenFlowerQuickBtn'), 4);
+    showToast('今天的小红花已经别好啦 ✿');
+    return;
+  }
+  let mCnt = 0;
+  const ok = commitAtomicChange(cand => {
+    if (!Array.isArray(cand.flowerDays)) cand.flowerDays = [];
+    if (!cand.flowerDays.includes(td)) cand.flowerDays.push(td);
+    cand.flowerDays.sort();
+    mCnt = cand.flowerDays.filter(d => d.startsWith(ym)).length;
+  }, () => `✿ 领到本月第 ${mCnt} 朵小红花，已别在今天日历上！`);
+  if (!ok) return;
+  const msg = `${who}把一朵莫兰迪小干花别在你衣领上：今天也好好生活啦，送你本月第 ${mCnt} 朵小红花 ✿`;
+  _companionEventMsg = msg;
+  renderAll();
+  const ls = document.getElementById('loungeSpeechText');
+  if (ls) ls.textContent = msg;
+  triggerHopAnim(document.getElementById('havenStripAv'));
+  triggerHopAnim(document.getElementById('loungeHisPol'));
+  spawnMorandiFlowers(ev || document.getElementById('havenFlowerQuickBtn'), 7);
+}
+
+function openMascotLounge() {
+  hideMascotBubble();
+  const meta = getActiveMascotMeta();
+  const herImg = document.getElementById('loungeHerImg');
+  const hisImg = document.getElementById('loungeHisImg');
+  const hisName = document.getElementById('loungeHisName');
+  const speech = document.getElementById('loungeSpeechText');
+  if (herImg) herImg.src = meta.herImg;
+  if (hisImg) hisImg.src = meta.img;
+  if (hisName) hisName.textContent = meta.who;
+  if (speech) speech.textContent = _companionEventMsg || computeCompanionMessage(null);
+  syncDailyFlowerButtons();
+  document.getElementById('mascotLoungeModal').classList.add('open');
+}
+function closeMascotLounge() {
+  document.getElementById('mascotLoungeModal')?.classList.remove('open');
+}
+function interactMascot(action, ev) {
+  const meta = getActiveMascotMeta();
+  const speech = document.getElementById('loungeSpeechText');
+  if (action === 'pat') {
+    const msg = MASCOT_PAT_LINES[(_patIdx++) % MASCOT_PAT_LINES.length].replace('{who}', meta.who);
+    _companionEventMsg = msg;
+    if (speech) speech.textContent = msg;
+    applyAvatars();
+    triggerHopAnim(document.getElementById('loungeHisPol'));
+    triggerHopAnim(document.getElementById('loungeHerPol'));
+    spawnMorandiFlowers(ev || document.getElementById('loungeHisPol'), 6);
+  } else if (action === 'tea') {
+    const msg = MASCOT_TEA_LINES[(_teaIdx++) % MASCOT_TEA_LINES.length].replace('{who}', meta.who);
+    _companionEventMsg = msg;
+    if (speech) speech.textContent = msg;
+    applyAvatars();
+    triggerHopAnim(document.getElementById('loungeHisPol'));
+    spawnMorandiFlowers(ev || document.getElementById('loungeHisPol'), 5);
+  } else if (action === 'candy') {
+    const pool = getCandyPool();
+    if (!pool.length) {
+      const emptyMsg = `${meta.who}晃了晃透明糖果罐：记账时点亮「超值」或达成心愿，罐子就会装满甜甜的回忆哦～`;
+      if (speech) speech.textContent = emptyMsg;
+      return;
+    }
+    closeMascotLounge();
+    drawCandyMemory(true);
+    spawnMorandiFlowers(document.getElementById('candyMemoryStrip') || document.body, 5);
+  }
+}
+function switchMascotPairInLounge() {
+  devicePrefs.herAvIdx = ((devicePrefs.herAvIdx || 0) + 1) % AVATARS.her.length;
+  devicePrefs.hisAvIdx = ((devicePrefs.hisAvIdx || 0) + 1) % AVATARS.his.length;
+  devicePrefs.quoteTick = (devicePrefs.quoteTick || 0) + 1;
+  _companionEventMsg = null;
+  saveDevicePrefs({ herAvIdx: devicePrefs.herAvIdx, hisAvIdx: devicePrefs.hisAvIdx, quoteTick: devicePrefs.quoteTick });
+  applyAvatars();
+  openMascotLounge();
+  triggerHopAnim(document.getElementById('loungeHisPol'));
+  triggerHopAnim(document.getElementById('loungeHerPol'));
+}
+
 function bootApp() {
   const safeRun = fn => { try { fn(); } catch (e) { console.error('[PiggyLedger Boot]', e); } };
   safeRun(() => {
@@ -9170,6 +10619,13 @@ function bootApp() {
     if (_corruptDetected) { const cb = document.getElementById('corruptBanner'); if (cb) cb.style.display = 'block'; }
   });
   safeRun(applyTheme);
+  safeRun(applyDaypartGlow);
+  setTimeout(() => {
+    const hr = new Date().getHours();
+    if (hr >= 20 || hr < 5) {
+      safeRun(() => showMascotBubble(computeCompanionMessage(null), 5000));
+    }
+  }, 900);
   safeRun(applyAccent);
   safeRun(applySidebarState);
   safeRun(() => setEntryType('out'));
@@ -9187,7 +10643,8 @@ function bootApp() {
     }
   }, { passive: true });
   requestAnimationFrame(() => { safeRun(updateDockSlider); safeRun(updateSegSlider); });
-  setInterval(() => safeRun(updateLiveClock), 15000);
+  setInterval(() => safeRun(updateLiveClockTime), 15000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) safeRun(() => updateLiveClockTime(true)); });
 }
 bootApp();
 </script>
