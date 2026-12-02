@@ -1811,7 +1811,7 @@
         <img class="sb-logo-img" data-brand-logo="1" src="" alt="猪猪拾光" />
         <div class="sb-brand-text">
           <h1>猪猪拾光</h1>
-          <span>v3.8.7 · iPadOS</span>
+          <span>v3.8.8 · iPadOS</span>
         </div>
       </div>
       <button type="button" class="sb-toggle-btn" id="sbToggleBtn" onclick="toggleSidebarCollapse()" title="收起 / 展开侧栏" aria-label="收起或展开侧栏">
@@ -1894,6 +1894,9 @@
           </button>
           <button type="button" class="icon-circle-btn" onclick="togglePrivacy()" id="privacyBtn" title="隐私打码 (Alt+P)" aria-label="隐私打码">
             <svg class="ico-svg" id="privacyIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <button type="button" class="icon-circle-btn" onclick="toggleTheme()" id="themeBtn" title="切换到夜间模式 (Alt+D)" aria-label="切换白天或夜间模式">
+            <svg class="ico-svg" id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           </button>
           <button type="button" class="sync-pill" onclick="openSyncModal()" title="GitHub Secret Gist 云同步">
             <span class="sync-dot" id="topSyncDot"></span>
@@ -2480,7 +2483,7 @@
             <div style="min-width:0;">
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                 <h3 style="font-size:17px; font-weight:700;">猪猪拾光账本</h3>
-                <span class="badge" style="background:var(--primary-soft); color:var(--primary);">v3.8.7 iPadOS</span>
+                <span class="badge" style="background:var(--primary-soft); color:var(--primary);">v3.8.8 iPadOS</span>
                 <button type="button" class="act-link" style="font-size:11px; padding:2px 7px; border-radius:999px; border:1px solid var(--border);" onclick="forceRefreshApp()" title="清除页面缓存并重新加载最新版本">↻ 刷新版本</button>
               </div>
               <div style="font-size:12.5px; color:var(--text-muted); margin-top:3px;" id="settingsOverviewSub">累计记账 0 笔 · 账面净资产 ¥0.00</div>
@@ -7051,6 +7054,18 @@ function applyTheme() {
   document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
   const sw = document.getElementById('swDarkMode');
   if (sw) sw.checked = isDark;
+  const tb = document.getElementById('themeBtn');
+  if (tb) {
+    tb.classList.toggle('active', isDark);
+    tb.title = isDark ? '切换到白天模式 (Alt+D)' : '切换到夜间模式 (Alt+D)';
+    tb.setAttribute('aria-label', isDark ? '切换到白天模式' : '切换到夜间模式');
+  }
+  const tIco = document.getElementById('themeIconSvg');
+  if (tIco) {
+    tIco.innerHTML = isDark
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'
+      : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+  }
   const mt = document.getElementById('metaThemeColor');
   if (mt) mt.setAttribute('content', isDark ? '#171412' : '#f8f4ee');
 }
@@ -7979,6 +7994,7 @@ document.addEventListener('keydown', e => {
     return;
   }
   if (e.altKey && (e.key === 'p' || e.key === 'P')) { e.preventDefault(); togglePrivacy(); return; }
+  if (e.altKey && (e.key === 'd' || e.key === 'D')) { e.preventDefault(); toggleTheme(); return; }
   if (e.altKey && (e.key === 'z' || e.key === 'Z')) { e.preventDefault(); undoLastAction(); return; }
   if (e.altKey && (e.key === 'n' || e.key === 'N')) {
     e.preventDefault();
@@ -9721,7 +9737,7 @@ async function exportRecapLongImage() {
   // Footer
   ctx.fillStyle = '#9e9188'; ctx.font = `500 18px ${FONT}`;
   ctx.textAlign = 'center';
-  ctx.fillText(`猪猪拾光账本 v3.8.7 · 生成于 ${todayStr()}`, W / 2, 1574);
+  ctx.fillText(`猪猪拾光账本 v3.8.8 · 生成于 ${todayStr()}`, W / 2, 1574);
   ctx.textAlign = 'left';
 
   const fileName = `猪猪拾光_${d.periodLabel}手账卡${recapMasked ? '_脱敏' : ''}.png`;
