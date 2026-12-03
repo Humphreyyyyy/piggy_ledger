@@ -1800,6 +1800,100 @@
   }
   .cel-quote-card img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--sage-soft); flex-shrink: 0; }
 
+  /* ==================== v3.8.9 VASE, WEATHER STAMP, TIME CAPSULE & ACCESSIBILITY ==================== */
+  /* Quiet notification dot on sidebar companion & topbar pill */
+  .companion-card { position: relative; }
+  .ipad-brand-pill { position: relative; }
+  .haven-dot {
+    display: none; position: absolute; top: 6px; right: 7px;
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--primary); box-shadow: 0 0 0 2px var(--surface);
+    pointer-events: none;
+  }
+  .haven-dot.show { display: block; }
+  .haven-dot.letter { background: var(--caramel); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--caramel-soft); }
+  .ipad-brand-pill .haven-dot { top: 3px; right: 4px; }
+  body.sb-collapsed .companion-card .haven-dot { top: 6px; right: 6px; }
+
+  /* Receipt Weather Stamp Button & Month Note Flipper */
+  .receipt-weather-btn {
+    width: 24px; height: 24px; min-height: 24px; padding: 0; border-radius: 7px;
+    justify-content: center; border: none; background: transparent;
+    color: var(--text-muted); font-size: 13px; flex-shrink: 0;
+    transition: background 0.14s ease, color 0.14s ease, transform 0.12s ease;
+  }
+  .receipt-weather-btn:hover { background: var(--surface); color: var(--primary); border-color: transparent; }
+  .receipt-weather-btn:active { transform: scale(0.92); }
+  .receipt-weather-btn.stamped { background: var(--surface); color: var(--primary); box-shadow: 0 1px 3px rgba(66,51,40,0.08); }
+  .receipt-weather-btn.w-tired { color: var(--haze); }
+  .receipt-weather-btn.w-spark { color: var(--caramel); }
+  .receipt-weather-btn.w-sunny { color: #d48c46; }
+  .receipt-note-nav {
+    display: none; align-items: center; gap: 2px; flex-shrink: 0;
+  }
+  .receipt-note-nav.show { display: inline-flex; }
+  .receipt-note-nav button {
+    width: 20px; height: 20px; min-height: 20px; padding: 0; border-radius: 5px;
+    justify-content: center; border: none; background: transparent;
+    color: var(--text-muted); font-size: 12px;
+  }
+  .receipt-note-nav button:hover { background: var(--surface); color: var(--primary); border-color: transparent; }
+
+  /* Lounge Stage with Morandi Dried Flower Vase */
+  .lounge-stage-top {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .lounge-stage-top .lounge-avatars { margin-bottom: 0; gap: 10px; }
+  .lounge-vase-wrap {
+    position: relative; width: 112px; height: 112px; flex-shrink: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    background: color-mix(in srgb, var(--surface) 64%, transparent);
+    border: 1px solid var(--border); border-radius: 14px; padding: 4px 4px 2px;
+  }
+  .lounge-vase-svg { width: 104px; height: 94px; display: block; overflow: visible; }
+  .vase-stem-hit { cursor: pointer; }
+  .vase-stem-group { transition: opacity 0.16s ease, transform 0.18s ease; transform-origin: 52px 72px; }
+  .vase-stem-group:hover { opacity: 1; }
+  .vase-stem-group.active-stem { filter: drop-shadow(0 0 3px rgba(194, 130, 135, 0.55)); }
+  .lounge-vase-cap { font-size: 9.5px; color: var(--text-muted); font-weight: 600; line-height: 1.2; margin-top: -2px; }
+
+  /* Time Capsule Envelope in Lounge & Card 5 Input */
+  .lounge-capsule-box {
+    display: none; margin-bottom: 10px; padding: 10px 12px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--caramel-soft) 0%, var(--surface) 100%);
+    border: 1px dashed rgba(185, 131, 89, 0.45);
+    text-align: left; font-size: 12px; line-height: 1.5; color: var(--text);
+    cursor: pointer; transition: border-color 0.15s ease, transform 0.12s ease;
+  }
+  .lounge-capsule-box.show { display: block; }
+  .lounge-capsule-box:hover { border-color: var(--caramel); }
+  .lounge-capsule-box.opened { cursor: default; border-style: solid; background: var(--surface); border-color: rgba(185, 131, 89, 0.34); }
+  .recap-capsule-wrap {
+    margin-top: 8px; padding: 8px 10px; border-radius: 11px;
+    background: var(--surface-2); border: 1px dashed var(--border);
+  }
+  .recap-capsule-label { font-size: 11px; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+  .recap-capsule-input {
+    width: 100%; border: none; background: transparent; color: var(--text);
+    font-size: 12px; font-family: inherit; outline: none; padding: 2px 0;
+  }
+  .recap-capsule-input::placeholder { color: var(--text-muted); opacity: 0.65; }
+
+  /* Card 3 Tilted Morandi Sticky Note */
+  .recap-sticky-note {
+    margin-top: 8px; padding: 8px 11px; border-radius: 10px;
+    background: var(--caramel-soft); border: 1px dashed rgba(185, 131, 89, 0.36);
+    transform: rotate(-0.8deg); font-size: 11.5px; color: var(--text); line-height: 1.45;
+  }
+  .recap-sticky-note small { display: block; font-size: 10px; color: var(--caramel); font-weight: 600; margin-bottom: 2px; }
+
+  /* Accessibility: Respect Reduce Motion for decorative particles & celebration bounces */
+  @media (prefers-reduced-motion: reduce) {
+    .flower-particle, .cel-petal { display: none !important; animation: none !important; }
+    .lounge-pol.hop, .cel-stamp-seal, .wish-card.glow-fulfill { animation: none !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -1811,7 +1905,7 @@
         <img class="sb-logo-img" data-brand-logo="1" src="" alt="猪猪拾光" />
         <div class="sb-brand-text">
           <h1>猪猪拾光</h1>
-          <span>v3.8.8 · iPadOS</span>
+          <span>v3.8.9 · iPadOS</span>
         </div>
       </div>
       <button type="button" class="sb-toggle-btn" id="sbToggleBtn" onclick="toggleSidebarCollapse()" title="收起 / 展开侧栏" aria-label="收起或展开侧栏">
@@ -1854,6 +1948,7 @@
     </div>
 
     <div class="companion-card" onclick="openMascotLounge()" title="进入小老虎 & 小鸭子的拾光小窝">
+      <span id="sbHavenDot" class="haven-dot" aria-hidden="true"></span>
       <div class="avatar-pair">
         <span class="av-btn"><img id="herAvatarImg" src="" alt="她" /></span>
         <span class="av-btn second"><img id="hisAvatarImg" src="" alt="他" /></span>
@@ -1863,7 +1958,6 @@
         <div class="comp-msg" id="companionMsg">小老虎提醒：喝完奶茶记得记一笔哦～</div>
       </div>
     </div>
-    <button type="button" id="sbCandyBtn" class="sb-candy-btn" onclick="drawCandyMemory(true)" title="从过往账本随机拾一颗开心回忆">✦ 拾一颗旧日开心糖</button>
   </aside>
 
   <!-- ==================== MAIN ==================== -->
@@ -1872,6 +1966,7 @@
       <div class="topbar">
         <div style="display:flex; align-items:center; gap:10px; min-width:0;">
           <div class="ipad-brand-pill" onclick="openMascotLounge()" title="进入拾光小窝和小老虎/小鸭子互动">
+            <span id="topHavenDot" class="haven-dot" aria-hidden="true"></span>
             <img class="mini-logo" data-brand-logo="1" src="" alt="猪猪拾光" />
             <div class="ipad-comp-avatars">
               <img id="ipadHerImg" src="" alt="她" />
@@ -1923,18 +2018,6 @@
           <div style="display:flex; align-items:center; gap:6px;">
             <button type="button" class="btn-primary" style="padding:4px 11px; font-size:12px; border-radius:999px; background:var(--sage); border-color:var(--sage);" onclick="acceptWishNudge()">拨进心愿罐</button>
             <button type="button" class="act-link" style="font-size:11.5px;" onclick="dismissWishNudge()">暂不</button>
-          </div>
-        </div>
-        <!-- Daily Haven Welcome & Gentle Mascot Strip -->
-        <div id="havenGreetStrip" class="haven-greet-strip">
-          <div class="haven-greet-left" onclick="openMascotLounge()" title="进入小老虎 & 小鸭子的拾光小窝">
-            <img id="havenStripAv" class="haven-mini-av" src="" alt="陪伴伙伴" />
-            <div class="haven-greet-text" id="havenGreetText">小老虎正在等你推开门～</div>
-          </div>
-          <div class="haven-greet-acts">
-            <button type="button" id="havenPatBtn" class="haven-pill-btn" onclick="patMascotQuick(event)">✿ 摸摸头</button>
-            <button type="button" id="havenFlowerQuickBtn" class="haven-pill-btn" onclick="claimDailyFlower(event)" title="每天送自己一朵小红花">❀ 小红花</button>
-            <button type="button" class="haven-pill-btn" onclick="openMascotLounge()">小窝 ›</button>
           </div>
         </div>
         <div class="daily-top-grid">
@@ -2084,7 +2167,7 @@
                 <span id="calZeroCountBadge" class="cal-zero-pill" style="display:none;"></span>
                 <button type="button" id="calMilestonePill" class="cal-mile-pill" onclick="openMilestoneModal()"></button>
               </span>
-              <span style="display:inline-flex; align-items:center; gap:4px;">图例<button type="button" class="info-tip-btn" data-tip="格子暖色深浅表示花费高低；左上彩点是盼头贴纸；右上绿星是零消费自律章；左下暖棕点表示有碎碎念；右下小花✿是今日小红花。" aria-label="说明"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><line x1="12" y1="16" x2="12" y2="11.5"/><circle cx="12" cy="8.2" r="0.6" fill="currentColor" stroke="none"/></svg></button></span>
+              <span style="display:inline-flex; align-items:center; gap:4px;">图例<button type="button" class="info-tip-btn" data-tip="格子暖色深浅表示花费高低；左上彩点是盼头贴纸；右上绿星是零消费自律章；日期旁绿点表示有入账；左下暖棕点表示写有碎碎念或盖过天候印章。" aria-label="说明"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><line x1="12" y1="16" x2="12" y2="11.5"/><circle cx="12" cy="8.2" r="0.6" fill="currentColor" stroke="none"/></svg></button></span>
             </div>
 
             <!-- Daily Paper Receipt Card (balances dual-column height) -->
@@ -2107,8 +2190,12 @@
                   <button type="button" id="receiptCandyBtn" class="receipt-candy-btn" onclick="drawCandyMemory()" title="从过往账本随机拾一颗开心碎片">✦ 拾颗开心糖</button>
                 </div>
                 <div class="receipt-note-wrap">
-                  <span class="receipt-note-ico" aria-hidden="true">✎</span>
+                  <button type="button" id="receiptWeatherBtn" class="receipt-weather-btn" onclick="cycleReceiptWeather()" title="轻点盖今日天候印章（晴朗 / 平淡 / 累了 / 闪光）" aria-label="切换今日天候印章">✎</button>
                   <input type="text" id="receiptDailyNoteInput" class="receipt-note-input" maxlength="100" enterkeyhint="done" placeholder="记一句今天的小事…" onblur="commitReceiptDailyNote()" onkeydown="if(!event.isComposing && event.keyCode!==229 && event.key==='Enter'){ event.preventDefault(); this.blur(); }" />
+                  <span id="receiptNoteNav" class="receipt-note-nav" title="翻翻本月写过的小事">
+                    <button type="button" onclick="stepMonthDailyNote(-1)" aria-label="上一条本月小事">‹</button>
+                    <button type="button" onclick="stepMonthDailyNote(1)" aria-label="下一条本月小事">›</button>
+                  </span>
                 </div>
                 <div id="candyMemoryStrip" class="candy-memory-strip" aria-live="polite"></div>
               </div>
@@ -2483,7 +2570,7 @@
             <div style="min-width:0;">
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                 <h3 style="font-size:17px; font-weight:700;">猪猪拾光账本</h3>
-                <span class="badge" style="background:var(--primary-soft); color:var(--primary);">v3.8.8 iPadOS</span>
+                <span class="badge" style="background:var(--primary-soft); color:var(--primary);">v3.8.9 iPadOS</span>
                 <button type="button" class="act-link" style="font-size:11px; padding:2px 7px; border-radius:999px; border:1px solid var(--border);" onclick="forceRefreshApp()" title="清除页面缓存并重新加载最新版本">↻ 刷新版本</button>
               </div>
               <div style="font-size:12.5px; color:var(--text-muted); margin-top:3px;" id="settingsOverviewSub">累计记账 0 笔 · 账面净资产 ¥0.00</div>
@@ -3100,7 +3187,7 @@
             <input type="number" inputmode="numeric" id="newMileDay" class="field-input" min="1" max="31" value="15" placeholder="1–31" onkeydown="if(!event.isComposing && event.keyCode!==229 && event.key==='Enter') addMilestone()" />
             <input type="date" id="newMileDate" class="field-input" style="display:none;" />
           </div>
-          <button type="button" class="wish-color-pick" id="newMileColorBtn" onclick="cycleNewMileColor()" title="轻点切换贴纸颜色" style="background:#c28287; margin-bottom:4px;" aria-label="切换贴纸颜色"></button>
+          <button type="button" class="wish-color-pick" id="newMileColorBtn" onclick="cycleNewMileColor()" title="轻点切换贴纸颜色" style="background:#e07a5f; margin-bottom:4px;" aria-label="切换贴纸颜色"></button>
           <button type="button" class="btn-primary" style="height:44px; flex-shrink:0;" onclick="addMilestone()">+ 贴上盼头</button>
         </div>
       </div>
@@ -3168,16 +3255,23 @@
     </div>
     <div class="modal-body">
       <div class="lounge-stage">
-        <div class="lounge-avatars">
-          <div class="lounge-pol" id="loungeHerPol" onclick="interactMascot('pat', event)" title="点一下摸摸头">
-            <img id="loungeHerImg" src="" alt="她" />
-            <span>我</span>
+        <div class="lounge-stage-top">
+          <div class="lounge-avatars">
+            <div class="lounge-pol" id="loungeHerPol" onclick="interactMascot('pat', event)" title="点一下摸摸头">
+              <img id="loungeHerImg" src="" alt="她" />
+              <span>我</span>
+            </div>
+            <div class="lounge-pol" id="loungeHisPol" onclick="interactMascot('pat', event)" title="点一下摸摸头">
+              <img id="loungeHisImg" src="" alt="陪伴伙伴" />
+              <span id="loungeHisName">小老虎</span>
+            </div>
           </div>
-          <div class="lounge-pol" id="loungeHisPol" onclick="interactMascot('pat', event)" title="点一下摸摸头">
-            <img id="loungeHisImg" src="" alt="陪伴伙伴" />
-            <span id="loungeHisName">小老虎</span>
+          <div class="lounge-vase-wrap" title="轻点瓶中任意一枝干花，翻看那天的碎碎念">
+            <svg id="loungeVaseSvg" class="lounge-vase-svg" viewBox="0 0 104 94" aria-label="本月莫兰迪干花瓶"></svg>
+            <div class="lounge-vase-cap" id="loungeVaseCap">本月干花瓶</div>
           </div>
         </div>
+        <div id="loungeCapsuleBox" class="lounge-capsule-box" onclick="openTimeCapsuleInLounge()"></div>
         <div class="lounge-speech" id="loungeSpeechText">推开门就闻到暖暖的奶茶香啦～</div>
       </div>
 
@@ -3458,8 +3552,10 @@ const DEFAULT_STATE = {
   recurringBills: [],
   wishJars: [],
   dailyNotes: {},
+  dailyWeather: {},
   milestones: [],
   flowerDays: [],
+  timeCapsules: {},
   accounts: [],
   records: []
 };
@@ -3635,6 +3731,33 @@ function mergeDefaults(raw) {
   merged.nextMilestoneId = Math.max(nextM, maxMileId + 1);
   const rawFlowers = Array.isArray(safeRaw.flowerDays) ? safeRaw.flowerDays : [];
   merged.flowerDays = [...new Set(rawFlowers.filter(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)))].sort();
+
+  const validWeathers = new Set(['sunny', 'calm', 'tired', 'spark']);
+  const cleanWeather = {};
+  if (safeRaw.dailyWeather && typeof safeRaw.dailyWeather === 'object' && !Array.isArray(safeRaw.dailyWeather)) {
+    Object.entries(safeRaw.dailyWeather).forEach(([k, v]) => {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(k) && typeof v === 'string' && validWeathers.has(v)) {
+        cleanWeather[k] = v;
+      }
+    });
+  }
+  merged.dailyWeather = cleanWeather;
+
+  const cleanCapsules = {};
+  if (safeRaw.timeCapsules && typeof safeRaw.timeCapsules === 'object' && !Array.isArray(safeRaw.timeCapsules)) {
+    Object.entries(safeRaw.timeCapsules).forEach(([ym, obj]) => {
+      if (!/^\d{4}-\d{2}$/.test(ym) || !obj || typeof obj !== 'object') return;
+      const text = typeof obj.text === 'string' ? obj.text.trim().slice(0, 40) : '';
+      if (!text) return;
+      cleanCapsules[ym] = {
+        text,
+        fromYm: (typeof obj.fromYm === 'string' && /^\d{4}-\d{2}$/.test(obj.fromYm)) ? obj.fromYm : '',
+        writtenAt: typeof obj.writtenAt === 'string' ? obj.writtenAt : '',
+        read: !!obj.read
+      };
+    });
+  }
+  merged.timeCapsules = cleanCapsules;
   return merged;
 }
 
@@ -3691,8 +3814,10 @@ function makeUndoSnap(src = state) {
     recurringBills: src.recurringBills || [], nextBillId: src.nextBillId || 1,
     wishJars: src.wishJars || [], nextWishId: src.nextWishId || 1,
     dailyNotes: src.dailyNotes || {},
+    dailyWeather: src.dailyWeather || {},
     milestones: src.milestones || [], nextMilestoneId: src.nextMilestoneId || 1,
-    flowerDays: src.flowerDays || []
+    flowerDays: src.flowerDays || [],
+    timeCapsules: src.timeCapsules || {}
   });
 }
 function pushUndo(snap = null) {
@@ -3812,6 +3937,8 @@ function undoLastAction() {
   if (Array.isArray(prev.milestones)) candidate.milestones = prev.milestones;
   if (prev.nextMilestoneId) candidate.nextMilestoneId = Math.max(candidate.nextMilestoneId || 1, prev.nextMilestoneId);
   if (Array.isArray(prev.flowerDays)) candidate.flowerDays = prev.flowerDays;
+  if (prev.dailyWeather && typeof prev.dailyWeather === 'object') candidate.dailyWeather = prev.dailyWeather;
+  if (prev.timeCapsules && typeof prev.timeCapsules === 'object') candidate.timeCapsules = prev.timeCapsules;
   candidate.rev = (candidate.rev || 1) + 1;
   candidate.savedAt = Date.now();
   if (!persistStateToDisk(candidate)) {
@@ -3931,10 +4058,20 @@ function updateLiveClockTime(force = false) {
   applyDaypartGlow(d.getHours());
   const td = todayStr();
   if (_lastClockDateStr && _lastClockDateStr !== td) {
+    const prevTd = _lastClockDateStr;
     _lastClockDateStr = td;
-    updateTodaySpendBadge();
-    updateTodayNavBadges();
-    updateEntryDateBadge();
+    if (!entryDatePinned) {
+      const eDate = document.getElementById('entryDate');
+      const mDate = document.getElementById('moveDate');
+      if (eDate && (!eDate.value || eDate.value === prevTd)) eDate.value = td;
+      if (mDate && (!mDate.value || mDate.value === prevTd)) mDate.value = td;
+    }
+    if (selectedCalDate === prevTd) {
+      selectedCalDate = td;
+      calYear = d.getFullYear();
+      calMonth = d.getMonth() + 1;
+    }
+    renderAll();
   } else if (!_lastClockDateStr) {
     _lastClockDateStr = td;
   }
@@ -4056,13 +4193,21 @@ function computeCompanionMessage(eventCtx = null) {
       if (eventCtx.isRecurring) {
         return `${who}划掉待办：固定账单「${eventCtx.note || eventCtx.cat}」已稳妥入账！`;
       }
+      const nowT = new Date();
+      const isLateNight = (nowT.getHours() === 23 && nowT.getMinutes() >= 30) || nowT.getHours() < 5;
       if (eventCtx.cat && (eventCtx.cat.includes('正餐') || eventCtx.cat.includes('外卖') || eventCtx.cat.includes('水果'))) {
-        return `${who}端来温水：好好吃饭最要紧啦，记好这一顿，吃饱饱才有力气呀 ✿`;
+        return isLateNight
+          ? `${who}亮起小夜灯：夜深啦，吃饱喝足就早点钻进被窝，明天的事明天再说～`
+          : `${who}端来温水：好好吃饭最要紧啦，记好这一顿，吃饱饱才有力气呀 ✿`;
       }
       if (eventCtx.cat && (eventCtx.cat.includes('地铁') || eventCtx.cat.includes('打车'))) {
-        return `${who}递上小毛毯：奔波辛苦啦，一路平安，到家好好歇一歇～`;
+        return isLateNight
+          ? `${who}递上暖手宝：这么晚还在路上辛苦啦，安全到家就早点洗漱休息哦～`
+          : `${who}递上小毛毯：奔波辛苦啦，一路平安，到家好好歇一歇～`;
       }
-      return `${who}在账本上盖了朵小印章：这笔 ${fmtMoney(eventCtx.amount, 0)} 收好啦，认真生活的样子真好 ✦`;
+      return isLateNight
+        ? `${who}轻轻合上笔帽：这笔 ${fmtMoney(eventCtx.amount, 0)} 记好啦，夜深了早点睡哦，晚安 ✦`
+        : `${who}在账本上盖了朵小印章：这笔 ${fmtMoney(eventCtx.amount, 0)} 收好啦，认真生活的样子真好 ✦`;
     }
   }
 
@@ -4151,13 +4296,11 @@ function applyAvatars() {
   const sh = document.getElementById('setHerImg'), ss = document.getElementById('setHisImg');
   if (sh) sh.src = AVATARS.her[herI];
   if (ss) ss.src = AVATARS.his[hisI];
-  const activeMsg = _companionEventMsg || computeCompanionMessage(null);
+  const unreadCap = getUnreadTimeCapsule();
+  const who = hisI === 0 ? '小老虎' : '小鸭子';
+  const activeMsg = _companionEventMsg || (unreadCap ? `${who}手里攥着一封上个月寄来的信…` : computeCompanionMessage(null));
   const msgEl = document.getElementById('companionMsg');
   if (msgEl) msgEl.textContent = activeMsg;
-  const stripAv = document.getElementById('havenStripAv');
-  if (stripAv) stripAv.src = AVATARS.his[hisI];
-  const stripTxt = document.getElementById('havenGreetText');
-  if (stripTxt) stripTxt.textContent = activeMsg;
   syncDailyFlowerButtons();
   syncCandyJarButtons();
 }
@@ -5030,14 +5173,16 @@ function renderCalendar() {
     if (isZeroDay) zeroDaysCount++;
     const stampHtml = isZeroDay ? `<span class="cal-zero-stamp" title="零消费自律印章">${ZERO_STAMP_SVG}</span>` : '';
     const dayNote = state.dailyNotes && state.dailyNotes[ds];
-    const noteDotHtml = dayNote ? `<span class="cal-note-dot" title="碎碎念：${escapeHtml(dayNote)}"></span>` : '';
+    const dayW = state.dailyWeather && state.dailyWeather[ds];
+    const wMeta = dayW && WEATHER_STAMP_META[dayW];
+    const dotTip = dayNote
+      ? `${wMeta ? wMeta.sym + ' ' : ''}${dayNote}`
+      : (wMeta ? `今日天候：${wMeta.label}` : '');
+    const noteDotHtml = (dayNote || wMeta) ? `<span class="cal-note-dot" title="${escapeHtml(dotTip)}"></span>` : '';
     const dayMiles = getMilestonesOnDate(ds, daysInMonth, d);
     const mileDotHtml = dayMiles.length
       ? `<span class="cal-mile-dot" style="background:${dayMiles[0].color};" title="盼头：${escapeHtml(dayMiles.map(x => x.name).join(' / '))}"></span>`
       : '';
-
-    const hasFlower = Array.isArray(state.flowerDays) && state.flowerDays.includes(ds);
-    const flowerMarkHtml = hasFlower ? `<span class="cal-flower-mark" title="这天领了一朵小红花 ✿">✿</span>` : '';
 
     html += `
       <div class="cal-cell ${heatCls} ${isSel ? 'selected' : ''} ${isToday ? 'today' : ''}" onclick="selectCalDay('${ds}')">
@@ -5046,7 +5191,6 @@ function renderCalendar() {
         <span class="cal-day">${d}${incC > 0 ? '<i class="cal-inc-dot"></i>' : ''}</span>
         <span class="cal-amt sensitive">${outC > 0 ? '-' + (outC < 1000 ? fromCents(outC).toFixed(outC % 10 === 0 ? 1 : 2) : Math.round(outC / 100)) : ''}</span>
         ${noteDotHtml}
-        ${flowerMarkHtml}
       </div>
     `;
   }
@@ -6799,14 +6943,14 @@ function exportSelfContainedHTML() {
   clone.querySelectorAll('.modal-backdrop, .fs-overlay').forEach(m => m.classList.remove('open'));
   const t = clone.querySelector('#toast'); if (t) { t.classList.remove('show', 'has-action'); t.textContent = '已保存'; }
   const wh = clone.querySelector('#entryWarmHint'); if (wh) { wh.classList.remove('show', 'warn'); wh.innerHTML = ''; }
-  clone.querySelectorAll('img[data-brand-logo="1"], #drillImg, #herAvatarImg, #hisAvatarImg, #ipadHerImg, #ipadHisImg, #setHerImg, #setHisImg, #recapExportPreviewImg, #havenStripAv, #mascotBubbleImg, #loungeHerImg, #loungeHisImg, #celMascotImg').forEach(img => img.setAttribute('src', ''));
+  clone.querySelectorAll('img[data-brand-logo="1"], #drillImg, #herAvatarImg, #hisAvatarImg, #ipadHerImg, #ipadHisImg, #setHerImg, #setHisImg, #recapExportPreviewImg, #mascotBubbleImg, #loungeHerImg, #loungeHisImg, #celMascotImg').forEach(img => img.setAttribute('src', ''));
   [
     '#recapTrack', '#ledgerTableBody', '#ledgerCardsBody', '#ledgerMultiCatBar',
     '#ledgerSearchHint', '#ledgerLoadMoreBar', '#walletTableBody', '#amortTableBody',
     '#wishGridBody', '#wishFulfilledWall', '#receiptDayList', '#calGrid',
     '#statsDonutSvg', '#statsRankList', '#trendBarSvg', '#drillTableBody',
     '#warmReviewList', '#recurringBannerList', '#manageTagList', '#manageRecurringList',
-    '#manageExpCatList', '#manageIncCatList', '#quickChipsWrap', '#entryCatGrid', '#noteSuggestRow', '#candyMemoryStrip', '#milestoneListBody', '#celConfettiLayer'
+    '#manageExpCatList', '#manageIncCatList', '#quickChipsWrap', '#entryCatGrid', '#noteSuggestRow', '#candyMemoryStrip', '#milestoneListBody', '#celConfettiLayer', '#loungeVaseSvg', '#loungeCapsuleBox'
   ].forEach(sel => { const node = clone.querySelector(sel); if (node) node.innerHTML = ''; });
   ['#recurringBanner', '#wishNudgeBanner', '#statsWarmReview', '#ledgerSearchHint', '#ledgerLoadMoreBar', '#trendTooltip', '#infoPopover', '#candyMemoryStrip', '#mascotBubble']
     .forEach(sel => { const node = clone.querySelector(sel); if (node) node.classList.remove('show'); });
@@ -8903,7 +9047,7 @@ function confirmWishMove() {
   const parsed = parseSafeAmountExpr(document.getElementById('wishMoveAmt')?.value);
   if (!parsed.valid || toCents(parsed.value) <= 0) return showToast('请输入大于 0 的有效金额', true);
   const deltaC = toCents(parsed.value);
-  let targetName = '', reachedNow = false;
+  let targetName = '', reachedNow = false, near80Pct = 0;
   const ok = commitAtomicChange(cand => {
     const w = (cand.wishJars || []).find(x => x.id === id);
     if (!w) return '未找到对应心愿罐';
@@ -8914,6 +9058,9 @@ function confirmWishMove() {
       const nextC = oldC + deltaC;
       w.saved = fromCents(nextC);
       if (tC > 0 && oldC < tC && nextC >= tC) reachedNow = true;
+      else if (tC > 0 && oldC < tC * 0.8 && nextC >= tC * 0.8 && nextC < tC) {
+        near80Pct = Math.round((nextC / tC) * 100);
+      }
     } else {
       if (deltaC > oldC) return `取回金额不能超过已攒金额（${fmtMoney(w.saved)}）`;
       w.saved = fromCents(oldC - deltaC);
@@ -8924,11 +9071,12 @@ function confirmWishMove() {
       const who = ((devicePrefs.hisAvIdx || 0) % AVATARS.his.length) === 0 ? '小老虎' : '小鸭子';
       const wMsg = reachedNow
         ? `${who}开心拍爪：心愿「${targetName}」满额啦，快去盖下圆梦印章吧 ✿`
-        : `${who}把这笔 ${fmtMoney(fromCents(deltaC), 0)} 轻轻存进「${targetName}」，离期待又近一步啦 ✦`;
+        : (near80Pct >= 80
+          ? `${who}眼睛亮晶晶：「${targetName}」已经攒到 ${near80Pct}% 啦，就差最后一点点，很快就能实现喽 ✦`
+          : `${who}把这笔 ${fmtMoney(fromCents(deltaC), 0)} 轻轻存进「${targetName}」，离期待又近一步啦 ✦`);
       _companionEventMsg = wMsg;
-      showToast(reachedNow ? `心愿「${targetName}」已达成目标！` : `已向「${targetName}」划入 ${fmtMoney(fromCents(deltaC))}`);
       showMascotBubble(wMsg);
-      spawnMorandiFlowers(document.getElementById('walletWishCard') || document.body, reachedNow ? 7 : 4);
+      spawnMorandiFlowers(document.getElementById('walletWishCard') || document.body, reachedNow ? 7 : (near80Pct >= 80 ? 6 : 4));
       if (_activeNudgeCtx) {
         if (_activeNudgeCtx.kind === 'refund') _pendingRefundNudge = null;
         else if (_activeNudgeCtx.kind === 'streak') {
@@ -9281,6 +9429,21 @@ function computeRecapData(mode, year, month) {
   const wishSavedC = wishJars.filter(w => !w.fulfilled).reduce((s, w) => s + toCents(w.saved), 0);
   const wishDoneCount = wishJars.filter(w => w.fulfilled || (toCents(w.target) > 0 && toCents(w.saved) >= toCents(w.target))).length;
   const fulfilledInPeriod = wishJars.filter(w => w.fulfilled && w.fulfilledAt && w.fulfilledAt.startsWith(prefix)).map(w => w.name);
+  const flowerCount = (Array.isArray(state.flowerDays) ? state.flowerDays : []).filter(d => d.startsWith(prefix)).length;
+
+  const joyDateSet = new Set(joyItems.map(r => r.date));
+  const noteEntries = Object.entries(state.dailyNotes || {})
+    .filter(([ds, txt]) => ds.startsWith(prefix) && typeof txt === 'string' && txt.trim())
+    .sort((a, b) => b[0].localeCompare(a[0]));
+  const joyNoteEntry = noteEntries.find(([ds]) => joyDateSet.has(ds)) || noteEntries[0] || null;
+  const featuredNote = joyNoteEntry
+    ? { date: joyNoteEntry[0], text: joyNoteEntry[1].trim(), weather: (state.dailyWeather && state.dailyWeather[joyNoteEntry[0]]) || '' }
+    : null;
+
+  const nextYmDate = isMonth ? new Date(year, month, 1) : new Date(now.getFullYear(), now.getMonth() + 1, 1);
+  const nextYm = `${nextYmDate.getFullYear()}-${pad2(nextYmDate.getMonth() + 1)}`;
+  const nextYmLabel = `${nextYmDate.getFullYear()}年${nextYmDate.getMonth() + 1}月`;
+  const existingCap = (state.timeCapsules && state.timeCapsules[nextYm]) || null;
 
   return {
     mode, year, month, periodLabel, recsCount: recs.length, days, isOngoing, isHistorical,
@@ -9291,7 +9454,8 @@ function computeRecapData(mode, year, month) {
     wdC, weC, wdPct, wePct, topCatEntry,
     budget, budgetState, budgetSummary,
     keyword, keywordSub, closingQuote: quoteParts.join(''),
-    netWorth, wishCount: wishJars.length, wishSavedC, wishDoneCount, fulfilledInPeriod
+    netWorth, wishCount: wishJars.length, wishSavedC, wishDoneCount, fulfilledInPeriod,
+    flowerCount, featuredNote, nextYm, nextYmLabel, existingCapText: existingCap ? existingCap.text : ''
   };
 }
 
@@ -9373,7 +9537,7 @@ function renderRecapModal() {
     <div class="recap-highlight-card" style="margin-bottom:0; font-size:12px; color:var(--text-muted);">
       ${data.drinkCount > 0
         ? `平均每杯快乐水 ${fmtRecapMoney(fromCents(data.drinkC) / data.drinkCount, 1)}，甜度与清醒刚刚好。`
-        : '当期零奶茶咖啡消费，清茶白水也很清爽～'}
+        : '当期零奶茶咖啡消费，清茶白水也很清爽～'}${data.flowerCount > 0 ? `<div style="margin-top:4px; color:var(--primary); font-weight:600;">✿ ${data.mode === 'month' ? '本月' : '今年'}在小窝插满 ${data.flowerCount} 枝莫兰迪小红花</div>` : ''}
     </div>
   </div></div>`;
 
@@ -9409,6 +9573,10 @@ function renderRecapModal() {
           <span>周末 ${fmtRecapMoney(fromCents(data.weC), 0)} (${data.wePct}%)</span>
         </div>
       </div>
+      ${data.featuredNote && !recapMasked ? `<div class="recap-sticky-note">
+        <small>${(data.featuredNote.weather && WEATHER_STAMP_META[data.featuredNote.weather]) ? WEATHER_STAMP_META[data.featuredNote.weather].sym + ' ' : '✎ '}${escapeHtml(data.featuredNote.date)} · 拾光便签</small>
+        「${escapeHtml(data.featuredNote.text)}」
+      </div>` : ''}
     </div>
   </div></div>`;
 
@@ -9455,6 +9623,13 @@ function renderRecapModal() {
         <div class="pol-frame"><img src="${AVATARS.duck}" alt="小鸭子" /><span>小鸭子</span></div>
       </div>
       <div class="recap-quote-box">${escapeHtml(data.closingQuote)}</div>
+      <div class="recap-capsule-wrap">
+        <div class="recap-capsule-label">
+          <span>✉ 时光慢递 · 写给 ${escapeHtml(data.nextYmLabel)} 的自己（选填）</span>
+          <span style="font-size:10px; opacity:0.75;">最多 40 字</span>
+        </div>
+        <input type="text" id="recapCapsuleInput" class="recap-capsule-input" maxlength="40" enterkeyhint="done" data-target-ym="${escapeHtml(data.nextYm)}" data-from-ym="${escapeHtml(data.mode === 'month' ? `${data.year}-${pad2(data.month)}` : todayStr().slice(0, 7))}" value="${escapeHtml(data.existingCapText || '')}" placeholder="如：别再熬夜点炸鸡啦，记得去公园看花呀…" onblur="saveRecapTimeCapsule()" onkeydown="if(!event.isComposing && event.keyCode!==229 && event.key==='Enter'){ event.preventDefault(); this.blur(); }" />
+      </div>
     </div>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:8px;">
       <button type="button" class="btn-primary" style="justify-content:center; padding:10px; font-weight:600;" onclick="exportRecapLongImage()">
@@ -9528,11 +9703,12 @@ function copyRecapText() {
     ``,
     `2. 舌尖与自律`,
     `• 奶茶/咖啡：${d.drinkCount} 杯（${fmtRecapMoney(fromCents(d.drinkC), 0)}）｜正餐外卖：${d.mealCount} 顿`,
-    `• 零消费星章：${d.zeroDays} 枚｜最长连胜：${d.maxStreak} 天`,
+    `• 零消费星章：${d.zeroDays} 枚｜最长连胜：${d.maxStreak} 天${d.flowerCount > 0 ? `｜小窝小红花：${d.flowerCount} 枝` : ''}`,
     ``,
     `3. 快乐与节奏`,
     `• 超值开心：${d.joyCount} 笔（${fmtRecapMoney(fromCents(d.joyC), 0)}）｜有点冲动：${d.impulseCount} 笔（${d.impulsePct}%）`,
-    `• 工作日 ${d.wdPct}% vs 周末 ${d.wePct}%`,
+    `• 工作日 ${d.wdPct}% vs 周末 ${d.wePct}%` + (d.featuredNote && !recapMasked ? `
+• 拾光便签（${d.featuredNote.date}）：「${d.featuredNote.text}」` : ''),
     ``,
     `4. 攒钱战绩`,
     `• 预算表现：${d.budgetSummary}`,
@@ -9601,7 +9777,9 @@ function canvasWrapText(ctx, text, x, y, maxW, lineH, maxLines = 4) {
 
 async function exportRecapLongImage() {
   const d = _lastRecapData || computeRecapData(recapMode, recapYear, recapMonth);
-  const W = 840, H = 1600;
+  const hasSticky = !!(d.featuredNote && !recapMasked);
+  const sOff = hasSticky ? 56 : 0;
+  const W = 840, H = 1600 + sOff;
   const canvas = document.createElement('canvas');
   canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext('2d');
@@ -9676,16 +9854,16 @@ async function exportRecapLongImage() {
   drawCard(306, 320, '#b98359');
   ctx.fillStyle = '#b98359'; ctx.font = `700 22px ${FONT}`;
   ctx.fillText('01  舌尖与自律', 82, 350);
-  ctx.fillStyle = '#8b7e74'; ctx.font = `500 20px ${FONT}`;
-  ctx.fillText(`共记账 ${d.recsCount} 笔 · 日均 ${fmtRecapMoney(d.dailyAvg, 1)}`, 460, 350);
+  ctx.fillStyle = '#8b7e74'; ctx.font = `500 19px ${FONT}`;
+  ctx.fillText(`共记账 ${d.recsCount} 笔${d.flowerCount > 0 ? ` · 小红花 ${d.flowerCount} 枝` : ` · 日均 ${fmtRecapMoney(d.dailyAvg, 1)}`}`, 412, 350);
   const bw = (W - 180) / 2;
   drawSubBox(82, 372, bw, 114, '奶茶 / 咖啡杯数', `${d.drinkCount} 杯`, `合计 ${fmtRecapMoney(fromCents(d.drinkC), 0)}`, '#b98359');
   drawSubBox(98 + bw, 372, bw, 114, '正餐 / 外卖顿数', `${d.mealCount} 顿`, `合计 ${fmtRecapMoney(fromCents(d.mealC), 0)}`, '#c28287');
   drawSubBox(82, 498, bw, 108, '零消费小星星', `${d.zeroDays} 枚`, '鼠尾草自律印章', '#789681');
   drawSubBox(98 + bw, 498, bw, 108, '最长零消费连胜', `${d.maxStreak} 天`, d.maxStreak >= 3 ? '自律节奏超稳' : '稳步积累中', '#789681');
 
-  // Section 2: Joy & Rhythm (y: 648..958)
-  drawCard(648, 310, '#728ea5');
+  // Section 2: Joy & Rhythm (y: 648..958+sOff)
+  drawCard(648, 310 + sOff, '#728ea5');
   ctx.fillStyle = '#728ea5'; ctx.font = `700 22px ${FONT}`;
   ctx.fillText('02  快乐与高光', 82, 692);
   drawSubBox(82, 714, bw, 110, '超值开心消费', fmtRecapMoney(fromCents(d.joyC), 0), `共 ${d.joyCount} 笔高光体验`, '#789681');
@@ -9708,36 +9886,46 @@ async function exportRecapLongImage() {
     const topNoteTxt = recapMasked ? (d.joyItems.length > 0 ? ' · 一次超值体验' : '') : (topH.note ? ' · ' + topH.note : '');
     canvasWrapText(ctx, `高光记忆：${topH.date} ${topH.cat}${topNoteTxt}（${fmtRecapMoney(topH.amount)}）`, 82, 938, W - 164, 24, 1);
   }
+  if (hasSticky) {
+    canvasRoundRect(ctx, 82, 956, W - 164, 42, 11);
+    ctx.fillStyle = '#faf2eb'; ctx.fill();
+    ctx.strokeStyle = 'rgba(185, 131, 89, 0.36)'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#6f6259'; ctx.font = `500 18px ${FONT}`;
+    const wSym = (d.featuredNote.weather && WEATHER_STAMP_META[d.featuredNote.weather]) ? WEATHER_STAMP_META[d.featuredNote.weather].sym + ' ' : '✎ ';
+    canvasWrapText(ctx, `${wSym}${d.featuredNote.date} 便签：「${d.featuredNote.text}」`, 98, 983, W - 196, 22, 1);
+  }
 
-  // Section 3: Savings & Wish Jars (y: 980..1264)
-  drawCard(980, 284, '#789681');
+  // Section 3: Savings & Wish Jars
+  const y3 = 980 + sOff;
+  drawCard(y3, 284, '#789681');
   ctx.fillStyle = '#789681'; ctx.font = `700 22px ${FONT}`;
-  ctx.fillText('03  攒钱战绩与心愿罐', 82, 1024);
+  ctx.fillText('03  攒钱战绩与心愿罐', 82, y3 + 44);
   ctx.fillStyle = '#6f6259'; ctx.font = `600 20px ${FONT}`;
-  ctx.fillText(d.budgetSummary, 82, 1060);
-  drawSubBox(82, 1084, bw, 114, '净支出 / 结余', fmtRecapMoney(fromCents(d.netOutC), 0), `结余 ${fmtRecapMoney(fromCents(d.netSaveC), 0)}${d.realIncC > 0 ? ` (${d.saveRate}%)` : ''}`, '#c66b6b');
-  drawSubBox(98 + bw, 1084, bw, 114, '退款回血 / 心愿罐', fmtRecapMoney(fromCents(d.refundC), 0), `心愿罐已攒 ${fmtRecapMoney(fromCents(d.wishSavedC), 0)}`, '#789681');
+  ctx.fillText(d.budgetSummary, 82, y3 + 80);
+  drawSubBox(82, y3 + 104, bw, 114, '净支出 / 结余', fmtRecapMoney(fromCents(d.netOutC), 0), `结余 ${fmtRecapMoney(fromCents(d.netSaveC), 0)}${d.realIncC > 0 ? ` (${d.saveRate}%)` : ''}`, '#c66b6b');
+  drawSubBox(98 + bw, y3 + 104, bw, 114, '退款回血 / 心愿罐', fmtRecapMoney(fromCents(d.refundC), 0), `心愿罐已攒 ${fmtRecapMoney(fromCents(d.wishSavedC), 0)}`, '#789681');
   ctx.fillStyle = '#8b7e74'; ctx.font = `500 18px ${FONT}`;
   const wishDoneStr = d.fulfilledInPeriod?.length ? (recapMasked ? `  ·  ✦ 本期达成 ${d.fulfilledInPeriod.length} 个心愿` : `  ·  ✦ 本期圆梦：${d.fulfilledInPeriod.slice(0, 3).join(' / ')}`) : '';
-  canvasWrapText(ctx, `当前账面净资产${d.isHistorical ? '（截至查看日）' : ''}：${fmtRecapMoney(d.netWorth, 0)}${wishDoneStr}`, 82, 1236, W - 164, 24, 1);
+  canvasWrapText(ctx, `当前账面净资产${d.isHistorical ? '（截至查看日）' : ''}：${fmtRecapMoney(d.netWorth, 0)}${wishDoneStr}`, 82, y3 + 256, W - 164, 24, 1);
 
-  // Section 4: Twin Mascot Closing Letter (y: 1286..1532)
-  drawCard(1286, 246, themePrimary);
+  // Section 4: Twin Mascot Closing Letter
+  const y4 = 1286 + sOff;
+  drawCard(y4, 246, themePrimary);
   if (tigerImg) {
-    ctx.save(); canvasRoundRect(ctx, 82, 1326, 92, 92, 20); ctx.clip(); ctx.drawImage(tigerImg, 82, 1326, 92, 92); ctx.restore();
+    ctx.save(); canvasRoundRect(ctx, 82, y4 + 40, 92, 92, 20); ctx.clip(); ctx.drawImage(tigerImg, 82, y4 + 40, 92, 92); ctx.restore();
   }
   if (duckImg) {
-    ctx.save(); canvasRoundRect(ctx, 82, 1428, 92, 92, 20); ctx.clip(); ctx.drawImage(duckImg, 82, 1428, 92, 92); ctx.restore();
+    ctx.save(); canvasRoundRect(ctx, 82, y4 + 142, 92, 92, 20); ctx.clip(); ctx.drawImage(duckImg, 82, y4 + 142, 92, 92); ctx.restore();
   }
   ctx.fillStyle = themePrimary; ctx.font = `700 22px ${FONT}`;
-  ctx.fillText('小老虎 & 小鸭子的温柔评语', 198, 1344);
+  ctx.fillText('小老虎 & 小鸭子的温柔评语', 198, y4 + 58);
   ctx.fillStyle = '#352d28'; ctx.font = `500 22px ${FONT}`;
-  canvasWrapText(ctx, d.closingQuote, 198, 1384, W - 270, 34, 4);
+  canvasWrapText(ctx, d.closingQuote, 198, y4 + 98, W - 270, 34, 4);
 
   // Footer
   ctx.fillStyle = '#9e9188'; ctx.font = `500 18px ${FONT}`;
   ctx.textAlign = 'center';
-  ctx.fillText(`猪猪拾光账本 v3.8.8 · 生成于 ${todayStr()}`, W / 2, 1574);
+  ctx.fillText(`猪猪拾光账本 v3.8.9 · 生成于 ${todayStr()}`, W / 2, H - 26);
   ctx.textAlign = 'left';
 
   const fileName = `猪猪拾光_${d.periodLabel}手账卡${recapMasked ? '_脱敏' : ''}.png`;
@@ -10070,6 +10258,15 @@ function computeReceiptFootnote(targetDate, dayRecs, earliest) {
   return '✦ 认真记录的每一天，都在慢慢发光';
 }
 
+const WEATHER_STAMP_ORDER = ['', 'sunny', 'calm', 'tired', 'spark'];
+const WEATHER_STAMP_META = {
+  sunny: { sym: '☀', label: '晴朗', cls: 'w-sunny' },
+  calm:  { sym: '☁', label: '平淡', cls: 'w-calm' },
+  tired: { sym: '🌧', label: '累了', cls: 'w-tired' },
+  spark: { sym: '✦', label: '闪光', cls: 'w-spark' }
+};
+let _weatherReactTimer = null;
+
 function renderReceiptFooterMeta(targetDate, dayRecs, earliest) {
   const fnEl = document.getElementById('receiptFootnote');
   if (fnEl) fnEl.textContent = computeReceiptFootnote(targetDate, dayRecs, earliest);
@@ -10080,7 +10277,86 @@ function renderReceiptFooterMeta(targetDate, dayRecs, earliest) {
     if (document.activeElement !== inp) inp.value = savedNote;
     inp.placeholder = targetDate === todayStr() ? '记一句今天的小事…' : `记一句 ${targetDate.slice(5)} 的小事…`;
   }
+  const wBtn = document.getElementById('receiptWeatherBtn');
+  if (wBtn) {
+    wBtn.dataset.date = targetDate;
+    const wKey = (state.dailyWeather && state.dailyWeather[targetDate]) || '';
+    const meta = WEATHER_STAMP_META[wKey];
+    wBtn.textContent = meta ? meta.sym : '✎';
+    wBtn.className = 'receipt-weather-btn' + (meta ? ` stamped ${meta.cls}` : '');
+    wBtn.title = meta
+      ? `今日天候：${meta.label}（轻点切换下一枚印章）`
+      : '轻点盖今日天候印章（晴朗 / 平淡 / 累了 / 闪光）';
+  }
+  const nav = document.getElementById('receiptNoteNav');
+  if (nav) {
+    const ym = targetDate.slice(0, 7);
+    const noteDays = getMonthJournalDays(ym);
+    nav.classList.toggle('show', noteDays.length >= 2);
+  }
   syncCandyJarButtons();
+}
+
+function getMonthJournalDays(ym) {
+  const set = new Set();
+  Object.keys(state.dailyNotes || {}).forEach(d => { if (d.startsWith(ym) && state.dailyNotes[d]) set.add(d); });
+  Object.keys(state.dailyWeather || {}).forEach(d => { if (d.startsWith(ym) && state.dailyWeather[d]) set.add(d); });
+  return [...set].sort();
+}
+
+function stepMonthDailyNote(dir) {
+  const curDs = selectedCalDate || todayStr();
+  const ym = `${calYear}-${String(calMonth).padStart(2, '0')}`;
+  const days = getMonthJournalDays(ym);
+  if (days.length < 2) return;
+  let idx = days.indexOf(curDs);
+  if (idx === -1) idx = dir > 0 ? 0 : days.length - 1;
+  else idx = (idx + dir + days.length) % days.length;
+  selectedCalDate = days[idx];
+  ledgerScope = 'day';
+  ledgerRenderLimit = LEDGER_PAGE_SIZE;
+  renderCalendar();
+  renderLedgerList();
+}
+
+function cycleReceiptWeather() {
+  const btn = document.getElementById('receiptWeatherBtn');
+  const ds = (btn && btn.dataset.date) || selectedCalDate || todayStr();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) return;
+  const cur = (state.dailyWeather && state.dailyWeather[ds]) || '';
+  const next = WEATHER_STAMP_ORDER[(WEATHER_STAMP_ORDER.indexOf(cur) + 1) % WEATHER_STAMP_ORDER.length];
+  const ok = commitAtomicChange(cand => {
+    if (!cand.dailyWeather || typeof cand.dailyWeather !== 'object') cand.dailyWeather = {};
+    if (next) cand.dailyWeather[ds] = next;
+    else delete cand.dailyWeather[ds];
+  }, null);
+  if (!ok) return;
+  renderCalendar();
+  clearTimeout(_weatherReactTimer);
+  if (!next) return;
+  _weatherReactTimer = setTimeout(() => {
+    const { who } = getActiveMascotMeta();
+    const hr = new Date().getHours(), min = new Date().getMinutes();
+    const late = (hr === 23 && min >= 30) || hr < 5;
+    let msg = '';
+    if (next === 'tired') {
+      msg = late
+        ? `${who}替你拉上小夜灯：今天辛苦啦，阴天不用硬撑，洗个热水澡早点钻进被窝吧 🌧`
+        : `${who}轻轻拍拍你的背：今天辛苦啦，阴天也不用硬撑，回家泡杯热饮好好歇一歇吧 🌧`;
+    } else if (next === 'spark') {
+      msg = `${who}眼睛亮亮的：叮咚～捕获一枚闪光时刻！已经帮你把这份好心情别在票根上啦 ✦`;
+      spawnMorandiFlowers(document.getElementById('receiptWeatherBtn') || document.body, 5);
+    } else if (next === 'sunny') {
+      msg = `${who}伸了个暖暖的懒腰：晴朗的好天气配好心情，今天也会顺顺利利的呀 ☀`;
+    } else if (next === 'calm') {
+      msg = `${who}端来一杯温白开：平平淡淡的日子，其实最让人安心啦 ☁`;
+    }
+    if (msg) {
+      _companionEventMsg = msg;
+      applyAvatars();
+      showMascotBubble(msg);
+    }
+  }, 550);
 }
 
 function commitReceiptDailyNote() {
@@ -10095,7 +10371,7 @@ function commitReceiptDailyNote() {
     if (!cand.dailyNotes || typeof cand.dailyNotes !== 'object') cand.dailyNotes = {};
     if (nextVal) cand.dailyNotes[ds] = nextVal;
     else delete cand.dailyNotes[ds];
-  }, nextVal ? '已留存这天的小碎碎念' : '已清空当日碎碎念');
+  }, nextVal ? null : '已清空当日碎碎念');
   if (ok) {
     renderCalendar();
     if (nextVal) {
@@ -10138,10 +10414,8 @@ function getCandyPool() {
 
 function syncCandyJarButtons() {
   const hasCandy = getCandyPool().length > 0;
-  ['sbCandyBtn', 'receiptCandyBtn'].forEach(id => {
-    const btn = document.getElementById(id);
-    if (btn) btn.classList.toggle('show', hasCandy);
-  });
+  const btn = document.getElementById('receiptCandyBtn');
+  if (btn) btn.classList.toggle('show', hasCandy);
   if (!hasCandy) closeCandyMemory();
 }
 
@@ -10479,15 +10753,155 @@ function triggerHopAnim(el) {
   el.classList.add('hop');
 }
 
-function patMascotQuick(ev) {
-  if (ev) ev.stopPropagation();
+let _selectedVaseDate = '';
+
+function getUnreadTimeCapsule(ym = todayStr().slice(0, 7)) {
+  const cap = state.timeCapsules && state.timeCapsules[ym];
+  return (cap && cap.text && !cap.read) ? { ym, ...cap } : null;
+}
+
+function getCurrentMonthCapsule(ym = todayStr().slice(0, 7)) {
+  const cap = state.timeCapsules && state.timeCapsules[ym];
+  return (cap && cap.text) ? { ym, ...cap } : null;
+}
+
+function saveRecapTimeCapsule() {
+  const inp = document.getElementById('recapCapsuleInput');
+  if (!inp) return;
+  const targetYm = inp.dataset.targetYm || '';
+  const fromYm = inp.dataset.fromYm || todayStr().slice(0, 7);
+  if (!/^\d{4}-\d{2}$/.test(targetYm)) return;
+  const text = (inp.value || '').trim().slice(0, 40);
+  const prev = (state.timeCapsules && state.timeCapsules[targetYm] && state.timeCapsules[targetYm].text) || '';
+  if (text === prev) return;
+  const ok = commitAtomicChange(cand => {
+    if (!cand.timeCapsules || typeof cand.timeCapsules !== 'object') cand.timeCapsules = {};
+    if (text) {
+      cand.timeCapsules[targetYm] = { text, fromYm, writtenAt: todayStr(), read: false };
+    } else {
+      delete cand.timeCapsules[targetYm];
+    }
+  }, text ? `✉ 已封存给 ${targetYm.replace('-', '年')}月 的小纸条` : '已撤回时光慢递纸条');
+  if (ok) applyAvatars();
+}
+
+function renderLoungeCapsule() {
+  const box = document.getElementById('loungeCapsuleBox');
+  if (!box) return;
+  const cap = getCurrentMonthCapsule();
+  if (!cap) {
+    box.classList.remove('show', 'opened');
+    box.innerHTML = '';
+    return;
+  }
   const { who } = getActiveMascotMeta();
-  const tpl = MASCOT_PAT_LINES[(_patIdx++) % MASCOT_PAT_LINES.length];
-  const msg = tpl.replace('{who}', who);
+  const fromLabel = cap.fromYm ? `${Number(cap.fromYm.slice(5, 7))}月` : '上个月';
+  box.classList.add('show');
+  if (!cap.read) {
+    box.classList.remove('opened');
+    box.innerHTML = `<div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+      <span><strong>✉ ${escapeHtml(who)}递来一封慢递信</strong><br/><span style="font-size:11px; color:var(--text-muted);">${escapeHtml(fromLabel)}的你偷偷塞了张纸条给你，点一下拆开 ›</span></span>
+      <span class="badge" style="background:var(--caramel); color:#fff;">未拆</span>
+    </div>`;
+  } else {
+    box.classList.add('opened');
+    box.innerHTML = `<div style="font-size:11px; color:var(--caramel); font-weight:600; margin-bottom:2px;">✉ ${escapeHtml(fromLabel)}的自己寄来的纸条</div>
+      <div>「${escapeHtml(cap.text)}」</div>`;
+  }
+}
+
+function openTimeCapsuleInLounge() {
+  const cap = getUnreadTimeCapsule();
+  if (!cap) return;
+  const ok = commitAtomicChange(cand => {
+    if (cand.timeCapsules && cand.timeCapsules[cap.ym]) {
+      cand.timeCapsules[cap.ym].read = true;
+    }
+  }, null);
+  if (!ok) return;
+  const { who } = getActiveMascotMeta();
+  const fromLabel = cap.fromYm ? `${Number(cap.fromYm.slice(5, 7))}月` : '上个月';
+  const msg = `${who}小心拆开火漆印：${fromLabel}的你曾写下「${cap.text}」，愿这个月依然温柔顺遂 ✦`;
   _companionEventMsg = msg;
+  const ls = document.getElementById('loungeSpeechText');
+  if (ls) ls.textContent = msg;
+  renderLoungeCapsule();
   applyAvatars();
-  triggerHopAnim(document.getElementById('havenStripAv'));
-  spawnMorandiFlowers(ev || document.getElementById('havenPatBtn'), 5);
+  spawnMorandiFlowers(document.getElementById('loungeCapsuleBox') || document.body, 6);
+}
+
+function renderLoungeVase() {
+  const svg = document.getElementById('loungeVaseSvg');
+  const cap = document.getElementById('loungeVaseCap');
+  if (!svg) return;
+  const ym = todayStr().slice(0, 7);
+  const monthFlowers = (Array.isArray(state.flowerDays) ? state.flowerDays : []).filter(d => d.startsWith(ym)).sort();
+  if (cap) cap.textContent = monthFlowers.length ? `本月 ${monthFlowers.length} 枝干花` : '空瓶待插花';
+
+  const pal = ['#c28287', '#789681', '#b98359', '#728ea5', '#d16b86', '#e3a857', '#9b72b0'];
+  const stemsHtml = monthFlowers.map((ds, idx) => {
+    const n = monthFlowers.length;
+    const spread = Math.min(62, 16 + n * 4.5);
+    const ratio = n === 1 ? 0 : (idx / (n - 1) - 0.5) * 2;
+    const angleDeg = ratio * (spread / 2) + (((idx * 17) % 7) - 3) * 1.4;
+    const rad = (angleDeg - 90) * Math.PI / 180;
+    const len = 34 + ((idx * 13) % 18) + (Math.abs(ratio) < 0.35 ? 5 : 0);
+    const bx = 52 + ratio * 6;
+    const by = 66;
+    const tx = bx + Math.cos(rad) * len;
+    const ty = by + Math.sin(rad) * len;
+    const cx = (bx + tx) / 2 + (idx % 2 === 0 ? -4 : 4);
+    const cy = (by + ty) / 2;
+    const col = pal[idx % pal.length];
+    const isLeaf = idx % 4 === 3;
+    const isSel = _selectedVaseDate === ds;
+    const head = isLeaf
+      ? `<ellipse cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" rx="4.2" ry="2.4" transform="rotate(${(angleDeg - 28).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)})" fill="#789681" opacity="0.92"/>
+         <ellipse cx="${(tx - Math.cos(rad)*7).toFixed(1)}" cy="${(ty - Math.sin(rad)*7).toFixed(1)}" rx="3.6" ry="2.1" transform="rotate(${(angleDeg + 34).toFixed(1)} ${(tx - Math.cos(rad)*7).toFixed(1)} ${(ty - Math.sin(rad)*7).toFixed(1)})" fill="#8bb096" opacity="0.88"/>`
+      : `<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${isSel ? 5.2 : 4.2}" fill="${col}" opacity="0.95"/>
+         <circle cx="${(tx - 2.3).toFixed(1)}" cy="${(ty - 1.6).toFixed(1)}" r="2.2" fill="${col}" opacity="0.72"/>
+         <circle cx="${(tx + 2.3).toFixed(1)}" cy="${(ty - 1.3).toFixed(1)}" r="2.1" fill="${col}" opacity="0.72"/>
+         <circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="1.4" fill="#f9f6f1"/>`;
+    return `<g class="vase-stem-group ${isSel ? 'active-stem' : ''}" onclick="inspectVaseFlower('${ds}', event)">
+      <path d="M ${bx.toFixed(1)} ${by} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}" fill="none" stroke="#789681" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+      ${head}
+      <circle class="vase-stem-hit" cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="12" fill="transparent"/>
+    </g>`;
+  }).join('');
+
+  svg.innerHTML = `
+    <ellipse cx="52" cy="87" rx="22" ry="3.5" fill="rgba(139,126,116,0.16)"/>
+    ${stemsHtml}
+    <path d="M 42 52 L 42 58 C 34 62 32 72 34 81 C 35.5 86 43 87 52 87 C 61 87 68.5 86 70 81 C 72 72 70 62 62 58 L 62 52 Z" fill="rgba(255,255,255,0.48)" stroke="rgba(139,126,116,0.42)" stroke-width="1.4"/>
+    <ellipse cx="52" cy="52" rx="10" ry="2.4" fill="rgba(255,255,255,0.68)" stroke="rgba(139,126,116,0.45)" stroke-width="1.2"/>
+    <path d="M 38 68 C 37 74 38 80 41 82" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2" stroke-linecap="round"/>
+  `;
+}
+
+function inspectVaseFlower(ds, ev) {
+  if (ev) ev.stopPropagation();
+  _selectedVaseDate = ds;
+  renderLoungeVase();
+  const { who } = getActiveMascotMeta();
+  const dLabel = `${Number(ds.slice(5, 7))}月${Number(ds.slice(8, 10))}日`;
+  const note = state.dailyNotes && state.dailyNotes[ds];
+  const wKey = state.dailyWeather && state.dailyWeather[ds];
+  const wSym = (wKey && WEATHER_STAMP_META[wKey]) ? `${WEATHER_STAMP_META[wKey].sym} ` : '';
+  let msg = '';
+  if (note) {
+    msg = `${who}轻抚这枝 ${dLabel} 的干花：那天你写下「${wSym}${note}」✿`;
+  } else {
+    const hadOut = state.records.some(r => r.type === 'out' && r.date === ds);
+    const earliest = getEarliestRecordDate();
+    if (!hadOut && earliest && ds >= earliest && ds < todayStr()) {
+      msg = `${who}闻了闻这枝 ${dLabel} 的干花：那天还是零消费自律日，稳稳攒下了小底气 ✦`;
+    } else {
+      msg = `${who}点点这枝 ${dLabel} 的干花：那天虽然没留碎碎念，但也是认真生活的一天呀 ❀`;
+    }
+  }
+  const ls = document.getElementById('loungeSpeechText');
+  if (ls) ls.textContent = msg;
+  spawnMorandiFlowers(ev || document.getElementById('loungeVaseSvg'), 3);
 }
 
 function syncDailyFlowerButtons() {
@@ -10496,24 +10910,26 @@ function syncDailyFlowerButtons() {
   const days = Array.isArray(state.flowerDays) ? state.flowerDays : [];
   const claimedToday = days.includes(td);
   const monthCount = days.filter(d => d.startsWith(ym)).length;
+  const unreadCap = !!getUnreadTimeCapsule(ym);
 
-  const qBtn = document.getElementById('havenFlowerQuickBtn');
-  if (qBtn) {
-    qBtn.classList.toggle('flower-done', claimedToday);
-    qBtn.textContent = claimedToday ? `✿ 已领(${monthCount})` : '❀ 小红花';
-    qBtn.title = claimedToday ? `今天已领小红花，本月累计 ${monthCount} 朵` : '点一下领今天的莫兰迪小红花';
-  }
+  ['sbHavenDot', 'topHavenDot'].forEach(id => {
+    const dot = document.getElementById(id);
+    if (!dot) return;
+    dot.classList.toggle('show', unreadCap || !claimedToday);
+    dot.classList.toggle('letter', unreadCap);
+  });
+
   const lBtn = document.getElementById('loungeFlowerBtn');
   if (lBtn) {
     lBtn.classList.toggle('flower-got', claimedToday);
-    lBtn.textContent = claimedToday ? '✿ 今日小红花已别好' : '❀ 领今日小红花';
+    lBtn.textContent = claimedToday ? '✿ 今日干花已入瓶' : '❀ 领今日小红花';
   }
   const lSum = document.getElementById('loungeFlowerSummary');
-  if (lSum) lSum.textContent = `本月已攒 ${monthCount} 朵小红花 · 累计 ${days.length} 朵`;
+  if (lSum) lSum.textContent = `本月花瓶已插 ${monthCount} 枝 · 累计 ${days.length} 枝`;
   const lStr = document.getElementById('loungeStreakText');
   if (lStr) {
     const streak = getZeroSpendStreak();
-    lStr.textContent = streak >= 2 ? `零消费连胜 ${streak} 天` : '认真生活每一天';
+    lStr.textContent = streak >= 2 ? `零消费连胜 ${streak} 天` : '轻点花枝翻看那天';
   }
 }
 
@@ -10525,13 +10941,12 @@ function claimDailyFlower(ev) {
   const days = Array.isArray(state.flowerDays) ? state.flowerDays : [];
   if (days.includes(td)) {
     const mCnt = days.filter(d => d.startsWith(ym)).length;
-    const msg = `${who}指指你衣领上的干花：今天这朵已经别好啦（本月第 ${mCnt} 朵），明天再来领新的呀 ✿`;
+    const msg = `${who}指指玻璃花瓶：今天这枝干花已经插好啦（本月第 ${mCnt} 枝），轻点花枝可以翻看往日小事哦 ✿`;
     _companionEventMsg = msg;
     applyAvatars();
     const ls = document.getElementById('loungeSpeechText');
     if (ls) ls.textContent = msg;
-    spawnMorandiFlowers(ev || document.getElementById('havenFlowerQuickBtn'), 4);
-    showToast('今天的小红花已经别好啦 ✿');
+    spawnMorandiFlowers(ev || document.getElementById('loungeFlowerBtn'), 4);
     return;
   }
   let mCnt = 0;
@@ -10540,16 +10955,17 @@ function claimDailyFlower(ev) {
     if (!cand.flowerDays.includes(td)) cand.flowerDays.push(td);
     cand.flowerDays.sort();
     mCnt = cand.flowerDays.filter(d => d.startsWith(ym)).length;
-  }, () => `✿ 领到本月第 ${mCnt} 朵小红花，已别在今天日历上！`);
+  }, null);
   if (!ok) return;
-  const msg = `${who}把一朵莫兰迪小干花别在你衣领上：今天也好好生活啦，送你本月第 ${mCnt} 朵小红花 ✿`;
+  _selectedVaseDate = td;
+  const msg = `${who}把一枝莫兰迪小干花插进玻璃瓶：今天也好好生活啦，收获本月第 ${mCnt} 枝小红花 ✿`;
   _companionEventMsg = msg;
   renderAll();
+  renderLoungeVase();
   const ls = document.getElementById('loungeSpeechText');
   if (ls) ls.textContent = msg;
-  triggerHopAnim(document.getElementById('havenStripAv'));
   triggerHopAnim(document.getElementById('loungeHisPol'));
-  spawnMorandiFlowers(ev || document.getElementById('havenFlowerQuickBtn'), 7);
+  spawnMorandiFlowers(ev || document.getElementById('loungeVaseSvg') || document.getElementById('loungeFlowerBtn'), 7);
 }
 
 function openMascotLounge() {
@@ -10564,6 +10980,8 @@ function openMascotLounge() {
   if (hisName) hisName.textContent = meta.who;
   if (speech) speech.textContent = _companionEventMsg || computeCompanionMessage(null);
   syncDailyFlowerButtons();
+  renderLoungeVase();
+  renderLoungeCapsule();
   document.getElementById('mascotLoungeModal').classList.add('open');
 }
 function closeMascotLounge() {
